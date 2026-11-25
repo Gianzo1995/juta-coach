@@ -62,13 +62,13 @@ def copia_vendor(dest, con_modello):
 
 AVATAR = QUI / "avatar"                       # avatar dimostrativo 3D ("Come si fa")
 VENDOR_AVATAR = [VENDOR / "three" / "three.min.js", VENDOR / "three" / "OrbitControls.js",
-                 VENDOR / "three" / "GLTFLoader.js", AVATAR / "manichino.js", AVATAR / "avatar.js"]
+                 VENDOR / "three" / "GLTFLoader.js", AVATAR / "corpo.js", AVATAR / "manichino.js", AVATAR / "avatar.js"]
 
 
 def leggi_avatar(ids):
     """Voci dell'avatar (esercizi/avatar.json): solo esercizi presenti nel catalogo e schemi conosciuti."""
     dati = json.loads((RADICE / "esercizi" / "avatar.json").read_text(encoding="utf-8"))
-    schemi = {"accosciata", "piegamenti"}
+    schemi = {"accosciata", "piegamenti", "stacco_rumeno", "affondo", "lento", "curl", "ponte", "chest_press"}
     for a in dati["esercizi"]:
         if a["id"] not in ids:
             raise SystemExit(f"ERRORE in avatar.json: {a['id']} non è nel catalogo")

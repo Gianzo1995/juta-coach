@@ -1465,7 +1465,7 @@ const AVATAR = typeof AVATAR_ESERCIZI !== "undefined" ? Object.fromEntries(AVATA
 let avatarAttivo = null, avatarScript = null;
 function caricaScript(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.head.append(s); }); }
 function caricaAvatar() {
-  if (!avatarScript) avatarScript = ["three.min.js", "OrbitControls.js", "GLTFLoader.js", "manichino.js", "avatar.js"]
+  if (!avatarScript) avatarScript = ["three.min.js", "OrbitControls.js", "GLTFLoader.js", "corpo.js", "manichino.js", "avatar.js"]
     .reduce((p, f) => p.then(() => caricaScript("avatar/" + f)), Promise.resolve()).catch(e => { avatarScript = null; throw e; });
   return avatarScript;
 }

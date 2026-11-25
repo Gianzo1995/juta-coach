@@ -233,13 +233,24 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
 
 ## Avatar dimostrativo 3D ("Come si fa")
 
-- `web/avatar/manichino.js`: manichino articolato **costruito nel codice** (nessun file di terzi, nessuna licenza esterna).
-  Scheletro con i nomi Mixamo (`mixamorig…`), segmenti rigidi attaccati alle ossa.
+- Tutto **costruito nel codice** (nessun file di terzi, nessuna licenza esterna). Scheletro con i nomi Mixamo (`mixamorig…`),
+  rivolto verso +z, sinistra = +x, alto ~1,78 m.
+- `web/avatar/manichino.js`: `crea()` = manichino a pezzi rigidi (giunture verdi, perni sulle cerniere);
+  `creaUmano()` = **corpo con pelle** (default nell'app): una superficie unica con skinning, vestiti disegnati dallo
+  shader a partire dalle "zone" di ogni vertice, punti verdi sulle articolazioni che si illuminano quando lavorano.
+- `web/avatar/corpo.js`: dati del corpo con pelle, **generato** da `web/avatar/genera_corpo.py` partendo da
+  `web/avatar/scheletro_legame.json` (non modificarlo a mano; richiede numpy, scikit-image, trimesh, fast-simplification).
 - `web/avatar/avatar.js`: motore. Ogni esercizio = uno **schema** di movimento + parametri. Schemi: `accosciata`
-  (corpo libero o `attrezzo: "bilanciere_schiena"`, inclinazione del busto calcolata per tenere il bilanciere sul
-  metà piede), `piegamenti`. La posa si imposta per direzioni nel mondo (`punta`), braccia con IK a due segmenti.
-- `esercizi/avatar.json`: quali esercizi hanno l'avatar (`id`, `schema`, `parametri`, testi per fase). File separato
-  dal catalogo, come `integrazioni.json`. `costruisci.py` controlla che id e schema esistano.
+  (corpo libero o `attrezzo: "bilanciere_schiena"`), `piegamenti`, `stacco_rumeno`, `affondo`, `lento`, `curl`, `ponte`,
+  `chest_press` (macchina stilizzata sul modello della sala, senza marchi). La posa si imposta per direzioni nel mondo
+  (`punta`); IK a due segmenti (`ik2`, `ik`, `gamba`, `ikScegli` che sceglie il gomito con una funzione di costo);
+  mani con `mano(...)`. `posa(t)`: t=0 partenza, t=1 punto più profondo / fine corsa.
+- `esercizi/avatar.json`: quali esercizi hanno l'avatar (`id`, `schema`, `parametri`, testi per fase, `durate` delle 4 fasi
+  dal "tempo" della scheda). File separato dal catalogo, come `integrazioni.json`. `costruisci.py` controlla id e schema.
 - `web/vendor/three/`: three.js r128 (licenza MIT), caricato solo quando si apre una scheda con avatar.
-- Prove: aprire la scheda con Playwright (Chrome con `--use-gl=swiftshader`) e guardare gli screenshot.
-- Stato 16/11/2026: QUA-001, QUA-016, PET-001. Testi e tecnica da rivedere con gli istruttori.
+- Prove: Playwright (Chrome con `--use-gl=swiftshader`): screenshot di partenza e punto più profondo da più viste,
+  primi piani su mani e attrezzo, e **misura degli angoli** sullo scheletro (`C._rig.wp(osso)`) contro la scheda.
+- Stato 25/11/2026: 11 esercizi (QUA-001, QUA-016, PET-001, PET-003, TRI-001, FEM-003, QUA-007, DEA-008, BIC-002,
+  GLU-001, PET-056), corretti dopo una revisione tecnica indipendente. Testi e tecnica da confermare con gli istruttori;
+  da decidere con loro: angolo del ginocchio negli squat, gomito in partenza nel lento, lunghezza del passo nell'affondo.
+  Limite noto: braccio (spalla-gomito) un po' corto rispetto all'avambraccio, si vede nel lento e in basso nei piegamenti.

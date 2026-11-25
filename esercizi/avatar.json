@@ -1,38 +1,215 @@
 {
-  "_nota": "Avatar dimostrativo nella scheda 'Come si fa'. Ogni voce: id dell'esercizio, schema di movimento (web/avatar/avatar.js), parametri e testi per fase. I testi sono una prima proposta: da rivedere con gli istruttori.",
+  "_nota": "Avatar dimostrativo nella scheda 'Come si fa'. Ogni voce: id dell'esercizio, schema di movimento (web/avatar/avatar.js), parametri e testi per fase. I testi sono una prima proposta: da rivedere con gli istruttori. \"durate\": secondi delle 4 fasi a velocità 1x (partenza, andata, tenuta, ritorno), presi dal tempo della scheda; la pausa in partenza è di 0,5 s per rendere leggibile la ripetizione.",
   "esercizi": [
     {
       "id": "QUA-001",
       "schema": "accosciata",
-      "parametri": { "profondita": 100, "inclinazione_busto": 44 },
+      "parametri": {
+        "profondita": 87,
+        "inclinazione_busto": 44
+      },
       "fasi": {
-        "In piedi": "Piedi larghezza spalle, punte leggermente aperte, petto alto e addome attivo.",
-        "Discesa": "Spingi le anche indietro e piega le ginocchia nella direzione delle punte.",
-        "Fondo": "Anca al livello del ginocchio (linea gialla), talloni a terra, schiena neutra.",
-        "Risalita": "Spingi dal metà piede, anche e spalle salgono insieme, espira."
-      }
+        "In piedi": "Piedi alla larghezza delle spalle, punte leggermente aperte, petto alto e addome attivo.",
+        "Discesa": "Inspira e scendi piegando insieme anche e ginocchia: il bacino scende tra i talloni, ginocchia nella direzione delle punte, petto alto.",
+        "Fondo": "Anca all'altezza del ginocchio o appena sotto (linea gialla), talloni a terra, schiena neutra.",
+        "Risalita": "Spingi dal metà piede, anche e spalle salgono insieme. Espira salendo."
+      },
+      "durate": [
+        0.5,
+        2,
+        1,
+        1
+      ]
     },
     {
       "id": "QUA-016",
       "schema": "accosciata",
-      "parametri": { "attrezzo": "bilanciere_schiena", "profondita": 100 },
+      "parametri": {
+        "attrezzo": "bilanciere_schiena",
+        "profondita": 87
+      },
       "fasi": {
-        "In piedi": "Bilanciere sui trapezi, presa poco più larga delle spalle, gomiti verso il basso. Inspira e blocca l'addome.",
-        "Discesa": "Anche indietro e ginocchia avanti insieme, nella direzione delle punte. Il bilanciere scende in verticale sul metà piede.",
-        "Fondo": "Anca al livello del ginocchio (linea gialla), talloni a terra, schiena neutra, petto aperto.",
-        "Risalita": "Spingi il pavimento, anche e spalle salgono insieme, il bilanciere resta sulla linea grigia. Espira in alto."
-      }
+        "In piedi": "Bilanciere sui trapezi, presa poco più larga delle spalle, gomiti verso il basso. Piedi alla larghezza delle spalle, punte leggermente aperte. Inspira e blocca l'addome.",
+        "Discesa": "Anche indietro e ginocchia avanti insieme, nella direzione delle punte. Il bilanciere scende in verticale sul metà piede (linea grigia).",
+        "Fondo": "Anca all'altezza del ginocchio o appena sotto (linea gialla), talloni a terra, schiena neutra, petto aperto.",
+        "Risalita": "Spingi il pavimento, anche e spalle salgono insieme, il bilanciere resta sulla linea grigia. Espira superato il punto più duro."
+      },
+      "durate": [
+        0.5,
+        2,
+        1,
+        1
+      ]
     },
     {
       "id": "PET-001",
       "schema": "piegamenti",
-      "parametri": { "larghezza_mani": 0.1, "gomiti": 45 },
+      "parametri": {
+        "larghezza_mani": 0.1,
+        "gomiti_fuori": 0.025
+      },
       "fasi": {
-        "In alto": "Mani sotto le spalle, poco più larghe. Corpo dritto dalla testa ai talloni (linea gialla), glutei e addome attivi.",
-        "Discesa": "Scendi in controllo, gomiti a circa 45° dal busto, il corpo resta un blocco unico.",
-        "In basso": "Petto a pochi centimetri da terra, bacino che non cede, sguardo verso il pavimento.",
-        "Spinta": "Spingi il pavimento via da te, spalle e bacino salgono insieme. Espira."
-      }
+        "In alto": "Mani sotto le spalle, poco più larghe. Braccia distese senza bloccare i gomiti, corpo dritto dalla testa ai talloni (linea gialla), glutei e addome attivi.",
+        "Discesa": "Inspira e scendi in controllo: gomiti a circa 45° dal busto, avambracci quasi verticali, il corpo resta un blocco unico.",
+        "In basso": "Petto a pochi centimetri da terra, bacino che non cede, testa in linea con il busto.",
+        "Spinta": "Spingi il pavimento via da te, spalle e bacino salgono insieme. Espira spingendo."
+      },
+      "durate": [
+        0.5,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "PET-003",
+      "schema": "piegamenti",
+      "parametri": {
+        "larghezza_mani": 0.21,
+        "gomiti_fuori": -0.02
+      },
+      "fasi": {
+        "In alto": "Mani più larghe delle spalle, braccia distese senza bloccare i gomiti, corpo dritto dalla testa ai talloni (linea gialla), addome e glutei attivi.",
+        "Discesa": "Inspira e scendi in controllo: i gomiti si aprono di più (circa 60-75°), gli avambracci restano quasi verticali.",
+        "In basso": "Petto vicino a terra, bacino in linea, spalle lontane dalle orecchie.",
+        "Spinta": "Spingi il pavimento via da te, corpo che sale come un blocco unico. Espira spingendo."
+      },
+      "durate": [
+        0.5,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "TRI-001",
+      "schema": "piegamenti",
+      "parametri": {
+        "larghezza_mani": 0.0,
+        "gomiti_fuori": 0.0
+      },
+      "fasi": {
+        "In alto": "Mani sotto le spalle, braccia distese senza bloccare i gomiti, corpo dritto dalla testa ai talloni (linea gialla).",
+        "Discesa": "Inspira e scendi: i gomiti restano vicini al busto e vanno verso i piedi, gli avambracci restano quasi verticali.",
+        "In basso": "Petto vicino a terra, breve pausa, gomiti stretti e sollevati da terra.",
+        "Spinta": "Spingi fino a braccia distese, senza aprire i gomiti. Espira spingendo."
+      },
+      "durate": [
+        0.5,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "FEM-003",
+      "schema": "stacco_rumeno",
+      "parametri": {
+        "inclinazione_busto": 80
+      },
+      "fasi": {
+        "In piedi": "Bilanciere in presa prona davanti alle cosce, ginocchia morbide, petto aperto. Inspira e blocca l'addome.",
+        "Discesa": "Spingi il bacino indietro e inclina il busto con la schiena dritta (linea gialla). Le ginocchia restano morbide e ferme, il bilanciere scivola lungo le gambe sopra il metà piede (linea grigia).",
+        "In basso": "Bilanciere poco sotto il ginocchio, braccia tese, tensione dietro le cosce, schiena neutra e testa in linea.",
+        "Risalita": "Porta il bacino in avanti e stringi i glutei fino a tornare dritto, senza inarcare la schiena. Espira tornando in piedi."
+      },
+      "durate": [
+        0.5,
+        3,
+        0.25,
+        1
+      ]
+    },
+    {
+      "id": "QUA-007",
+      "schema": "affondo",
+      "parametri": {
+        "passo": 0.95
+      },
+      "fasi": {
+        "In piedi": "Piedi alla larghezza delle anche, busto dritto, mani sui fianchi.",
+        "Passo e discesa": "Inspira, fai un passo avanti lungo e scendi piegando entrambe le ginocchia, busto verticale. Il tallone dietro si alza.",
+        "In basso": "Entrambe le ginocchia a circa 90°: ginocchio davanti sopra il piede (linea gialla), ginocchio dietro che sfiora il pavimento senza appoggiarlo.",
+        "Ritorno": "Spingi con il tallone del piede davanti e torna alla posizione di partenza. Espira salendo."
+      },
+      "durate": [
+        0.5,
+        2,
+        0.25,
+        1
+      ]
+    },
+    {
+      "id": "DEA-008",
+      "schema": "lento",
+      "parametri": {
+        "presa": 0.25
+      },
+      "fasi": {
+        "Partenza": "Bilanciere sulle clavicole, presa poco più larga delle spalle, polsi sopra i gomiti e gomiti leggermente avanti. Glutei e addome contratti. Inspira e blocca l'addome.",
+        "Spinta": "Spingi in verticale (linea grigia), avambracci verticali sotto il bilanciere: la testa va appena indietro per lasciarlo passare, poi torna avanti.",
+        "In alto": "Braccia distese, bilanciere sopra la testa in linea con orecchie e metà piede. Espira.",
+        "Discesa": "Inspira e riporta il bilanciere alle clavicole in controllo, spostando di nuovo appena indietro la testa."
+      },
+      "durate": [
+        0.5,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "BIC-002",
+      "schema": "curl",
+      "parametri": {},
+      "fasi": {
+        "Braccia distese": "In piedi, bilanciere in presa supina alla larghezza delle spalle, braccia quasi distese lungo i fianchi, bilanciere che sfiora le cosce.",
+        "Salita": "Espira e piega i gomiti portando il bilanciere verso le spalle. I gomiti restano fermi (linea gialla), il busto non oscilla.",
+        "In alto": "Breve pausa stringendo i bicipiti, polsi dritti.",
+        "Discesa": "Inspira e scendi lentamente fino a braccia quasi distese, senza lasciar cadere il peso."
+      },
+      "durate": [
+        0.5,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "GLU-001",
+      "schema": "ponte",
+      "parametri": {},
+      "fasi": {
+        "Giù": "Sdraiato sulla schiena, ginocchia piegate, piedi a terra alla larghezza delle anche, braccia lungo il corpo.",
+        "Salita": "Espira e spingi con i talloni sollevando il bacino, costole basse e addome attivo.",
+        "In alto": "Spalle, anche e ginocchia in linea (linea gialla), ginocchia a circa 90°. Stringi i glutei per 2 secondi senza inarcare la schiena.",
+        "Discesa": "Inspira e riporta il bacino a terra in controllo."
+      },
+      "durate": [
+        0.5,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "PET-056",
+      "schema": "chest_press",
+      "parametri": {
+        "inclinazione_schienale": 12
+      },
+      "fasi": {
+        "Maniglie al petto": "Seduta regolata con le maniglie all'altezza della parte media-bassa del petto (linea gialla). Schiena e testa sullo schienale, scapole indietro e in basso, piedi a terra.",
+        "Spinta": "Spingi le maniglie in avanti fino a braccia quasi tese, polsi dritti, scapole che restano sullo schienale. Espira.",
+        "Braccia distese": "Breve pausa a braccia quasi tese, senza bloccare i gomiti di colpo.",
+        "Ritorno": "Torna lentamente verso il petto, senza portare i gomiti molto dietro il busto e senza far toccare i pesi. Inspira."
+      },
+      "durate": [
+        0.5,
+        2,
+        1,
+        3
+      ]
     }
   ]
 }
