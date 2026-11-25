@@ -359,6 +359,19 @@ def posa_plank(abbassa_bacino=0.0, terra=False, in_piedi=False):
     return posa
 
 
+def posa_flessione(t):
+    """In piedi visto di fronte, busto piegato di lato di t gradi: positivo = verso la destra della persona
+    (spalla destra piu' bassa), negativo = verso la sinistra."""
+    posa = posa_fronte_gambe(90.3)
+    r = math.radians(t)
+    c, mezza = (500, 260), 80
+    for lato, verso in (("dx", -1), ("sx", 1)):
+        x = c[0] + verso * mezza * math.cos(r)
+        y = c[1] - verso * mezza * math.sin(r)
+        posa[f"spalla_{lato}"] = (x, y, 0.95)
+    return posa
+
+
 def ripetizione(fn_posa, inizio, fondo, secondi=2.0, **extra_fondo):
     """Genera una ripetizione: da 'inizio' a 'fondo' e ritorno, piu' una pausa."""
     n = int(secondi * FPS)
@@ -760,6 +773,18 @@ def main():
     ok = not any(e["tipo"] == "ripetizione" for e in ev)
     risultati.append(ok)
     print(f"{'OK ' if ok else 'ERRORE'}  Front lever DOR-064: sdraiati con le braccia lungo il corpo non parte il cronometro")
+
+    # Flessioni laterali OBL-014: conta solo il lato scelto (prima superare la verticale dall'altro lato contava)
+    fl = lambda t, **kw: posa_flessione(t)
+    fr = ([fl(2.3)] * FPS + ripetizione_fasi(fl, 2.3, 25.2, 1.5, 0, 1) + ripetizione_fasi(fl, 2.3, 14.4, 3, 0, 1)
+          + ripetizione_fasi(fl, 2.3, -25.2, 1.5, 0, 1))
+    scelte = es["OBL-014"]["impostazioni"][0]["opzioni"]
+    risultati.append(verifica("Flessioni laterali OBL-014 (carico a destra)",
+                              esegui(Analizzatore(applica_impostazioni(es["OBL-014"], scelte[0]["imposta"])), fr), [[], ["ampiezza"]]))
+    ev = esegui(Analizzatore(applica_impostazioni(es["OBL-014"], scelte[1]["imposta"])), fr)
+    n = sum(e["tipo"] == "ripetizione" for e in ev)
+    risultati.append(n == 1)
+    print(f"{'OK ' if n == 1 else 'ERRORE'}  Flessioni laterali OBL-014 (carico a sinistra): {n} ripetizione (attesa 1, quella a sinistra)")
 
     # Ogni esercizio analizzabile deve girare senza bloccarsi su una posa completa (tutti i punti, naso con lato)
     bloccati = []

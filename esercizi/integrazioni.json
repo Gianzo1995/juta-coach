@@ -13015,5 +13015,421 @@
    "avviso_sicurezza": "Sollevamento olimpico: tecnica complessa e carichi importanti, da imparare e praticare solo con l'istruttore. L'app non lo analizza."
   },
   "motivo": "Non analizzato per scelta di sicurezza (note per il motore §5): avviso ben visibile."
+ },
+ {
+  "id": "OBL-002",
+  "imposta": {
+   "errori.troppo_veloce.misura": "salita",
+   "errori.troppo_veloce.minore_di": 0.8
+  },
+  "motivo": "'Scendi più lentamente': misurata direttamente la fase lenta (salita del motore), almeno il 40% dei 2 s previsti dal tempo 1-1-2-0."
+ },
+ {
+  "id": "OBL-010",
+  "imposta": {
+   "errori.troppo_veloce.misura": "discesa",
+   "errori.troppo_veloce.minore_di": 0.8
+  },
+  "motivo": "'Scendi più lentamente': misurata direttamente la fase lenta (discesa del motore), almeno il 40% dei 2 s previsti dal tempo 2-0-1-1."
+ },
+ {
+  "id": "OBL-014",
+  "imposta": {
+   "errori.troppo_veloce.misura": "discesa",
+   "errori.troppo_veloce.minore_di": 0.8
+  },
+  "motivo": "'Piegati più lentamente': misurata direttamente la fase lenta (discesa del motore), almeno il 40% dei 2 s previsti dal tempo 2-0-1-1."
+ },
+ {
+  "id": "OBL-018",
+  "imposta": {
+   "errori.troppo_veloce.misura": "salita",
+   "errori.troppo_veloce.minore_di": 0.4
+  },
+  "motivo": "'Tieni due secondi': misurata direttamente la fase lenta (salita del motore), almeno il 40% dei 1 s previsti dal tempo 1-2-1-1."
+ },
+ {
+  "id": "OBL-024",
+  "imposta": {
+   "errori.troppo_veloce.misura": "discesa",
+   "errori.troppo_veloce.minore_di": 0.8
+  },
+  "motivo": "'Piegati più lentamente': misurata direttamente la fase lenta (discesa del motore), almeno il 40% dei 2 s previsti dal tempo 2-0-1-1."
+ },
+ {
+  "id": "OBL-027",
+  "imposta": {
+   "errori.troppo_veloce.misura": "salita",
+   "errori.troppo_veloce.minore_di": 0.4
+  },
+  "motivo": "'Tieni due secondi': misurata direttamente la fase lenta (salita del motore), almeno il 40% dei 1 s previsti dal tempo 1-2-1-1."
+ },
+ {
+  "id": "OBL-029",
+  "imposta": {
+   "errori.troppo_veloce.misura": "salita",
+   "errori.troppo_veloce.minore_di": 0.8
+  },
+  "motivo": "'Torna più lentamente': misurata direttamente la fase lenta (salita del motore), almeno il 40% dei 2 s previsti dal tempo 1-1-2-0."
+ },
+ {
+  "id": "OBL-033",
+  "imposta": {
+   "errori.troppo_veloce.misura": "salita",
+   "errori.troppo_veloce.minore_di": 0.8
+  },
+  "motivo": "'Scendi più lentamente': misurata direttamente la fase lenta (salita del motore), almeno il 40% dei 2 s previsti dal tempo 1-1-2-0."
+ },
+ {
+  "id": "OBL-014",
+  "imposta": {
+   "lato": "dx",
+   "impostazioni": [
+    {
+     "id": "lato",
+     "domanda": "Da che lato tieni il carico?",
+     "opzioni": [
+      {
+       "etichetta": "Destra",
+       "imposta": {
+        "misure.flessione": {
+         "tipo": "inclinazione",
+         "punti": [
+          "spalla_sx",
+          "spalla_dx"
+         ]
+        }
+       }
+      },
+      {
+       "etichetta": "Sinistra",
+       "imposta": {
+        "misure.flessione": {
+         "tipo": "inclinazione",
+         "punti": [
+          "spalla_dx",
+          "spalla_sx"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "misure.flessione": {
+    "tipo": "inclinazione",
+    "punti": [
+     "spalla_sx",
+     "spalla_dx"
+    ]
+   },
+   "ripetizione": {
+    "misura": "flessione",
+    "direzione": "aumenta",
+    "posizione_iniziale": 98,
+    "inizio_movimento": 104
+   },
+   "errori.ampiezza.misura": "flessione",
+   "errori.ampiezza.minore_di": 110
+  },
+  "motivo": "Flessione misurata sulla linea delle spalle, che ha un verso (90 = spalle dritte, oltre 90 = spalla del lato del carico più bassa): si conta solo il lato scelto, quindi superare la verticale dall'altro lato non fa più contare una ripetizione in più (nota §6). Soglie convertite, da tarare."
+ },
+ {
+  "id": "OBL-024",
+  "imposta": {
+   "lato": "dx",
+   "impostazioni": [
+    {
+     "id": "lato",
+     "domanda": "Da che lato tieni il carico?",
+     "opzioni": [
+      {
+       "etichetta": "Destra",
+       "imposta": {
+        "misure.flessione": {
+         "tipo": "inclinazione",
+         "punti": [
+          "spalla_sx",
+          "spalla_dx"
+         ]
+        }
+       }
+      },
+      {
+       "etichetta": "Sinistra",
+       "imposta": {
+        "misure.flessione": {
+         "tipo": "inclinazione",
+         "punti": [
+          "spalla_dx",
+          "spalla_sx"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "misure.flessione": {
+    "tipo": "inclinazione",
+    "punti": [
+     "spalla_sx",
+     "spalla_dx"
+    ]
+   },
+   "ripetizione": {
+    "misura": "flessione",
+    "direzione": "aumenta",
+    "posizione_iniziale": 98,
+    "inizio_movimento": 104
+   },
+   "errori.ampiezza.misura": "flessione",
+   "errori.ampiezza.minore_di": 110
+  },
+  "motivo": "Flessione misurata sulla linea delle spalle, che ha un verso (90 = spalle dritte, oltre 90 = spalla del lato del carico più bassa): si conta solo il lato scelto, quindi superare la verticale dall'altro lato non fa più contare una ripetizione in più (nota §6). Soglie convertite, da tarare."
+ },
+ {
+  "id": "OBL-010",
+  "imposta": {
+   "misure.corpo.tipo": "angolo_orientato",
+   "misure.corpo.ancora": "spalla",
+   "modalita": null
+  },
+  "motivo": "Angolo con verso (richiesta del catalogo): conta solo il fianco che scende sotto la linea spalla-caviglia, non il bacino che sale sopra la linea. Non eredita la modalità tenuta del plank laterale OBL-008: qui si contano le ripetizioni."
+ },
+ {
+  "id": "OBL-008",
+  "imposta": {
+   "analizzabilita": "parziale",
+   "modalita": "isometrica",
+   "vista_camera": "frontale",
+   "lato": "auto",
+   "messaggio_posizione": "Camera davanti a te, all'altezza del bacino, corpo intero visibile",
+   "messaggio_ok": "Ottima tenuta!",
+   "messaggio_tenuta": "Tieni, bacino alto",
+   "misure": {
+    "orizzontale": {
+     "tipo": "inclinazione",
+     "punti": [
+      "caviglia",
+      "spalla"
+     ]
+    },
+    "braccio": {
+     "tipo": "inclinazione",
+     "punti": [
+      "gomito",
+      "spalla"
+     ]
+    },
+    "corpo": {
+     "tipo": "angolo_orientato",
+     "punti": [
+      "spalla",
+      "anca",
+      "caviglia"
+     ],
+     "ancora": "spalla"
+    }
+   },
+   "ripetizione": {
+    "misura": "orizzontale",
+    "tenuta_minimo": 55,
+    "tenuta_massimo": 105,
+    "tenuta_anche": [
+     {
+      "misura": "braccio",
+      "minimo": 0,
+      "massimo": 35
+     }
+    ]
+   },
+   "errori": [
+    {
+     "id": "bacino_cede",
+     "messaggio": "Bacino su, corpo in linea",
+     "gravita": "giallo",
+     "momento": "durante",
+     "misura": "corpo",
+     "minore_di": 163
+    }
+   ],
+   "testi_errori": {
+    "bacino_cede": {
+     "cosa_succede": "Il fianco scende sotto la linea tra spalla e piedi.",
+     "perche_conta": "Con il fianco basso gli obliqui smettono di lavorare e la spalla si carica.",
+     "come_correggere": "Spingi il fianco verso l'alto fino ad avere il corpo dritto; se non ci riesci, appoggia le ginocchia.",
+     "frase_da_ricordare": "Bacino su, corpo in linea."
+    }
+   },
+   "motivo": "Modalità isometrica come il plank ADM-016, vista di fronte: cronometro della tenuta e bacino che cede. Da sdraiati di fianco la posa è meno affidabile: da provare in sala prima dell'uso.",
+   "non_rilevabili": [
+    {
+     "errore": "Busto che ruota in avanti",
+     "motivo": "La rotazione del busto non si misura con una camera sola."
+    },
+    {
+     "errore": "Gomito lontano dalla spalla",
+     "motivo": "Controllato solo in parte: il cronometro parte con l'avambraccio sotto la spalla."
+    }
+   ]
+  },
+  "motivo": "Reso analizzabile con la modalità isometrica (richiesta del catalogo). Regole proposte dall'app."
+ },
+ {
+  "id": "OBL-009",
+  "imposta": {
+   "analizzabilita": "parziale",
+   "modalita": "isometrica",
+   "vista_camera": "frontale",
+   "lato": "auto",
+   "messaggio_posizione": "Camera davanti a te, all'altezza del bacino, corpo intero visibile",
+   "messaggio_ok": "Ottima tenuta!",
+   "messaggio_tenuta": "Tieni, bacino alto",
+   "misure": {
+    "orizzontale": {
+     "tipo": "inclinazione",
+     "punti": [
+      "ginocchio",
+      "spalla"
+     ]
+    },
+    "braccio": {
+     "tipo": "inclinazione",
+     "punti": [
+      "gomito",
+      "spalla"
+     ]
+    },
+    "corpo": {
+     "tipo": "angolo_orientato",
+     "punti": [
+      "spalla",
+      "anca",
+      "ginocchio"
+     ],
+     "ancora": "spalla"
+    }
+   },
+   "ripetizione": {
+    "misura": "orizzontale",
+    "tenuta_minimo": 55,
+    "tenuta_massimo": 105,
+    "tenuta_anche": [
+     {
+      "misura": "braccio",
+      "minimo": 0,
+      "massimo": 35
+     }
+    ]
+   },
+   "errori": [
+    {
+     "id": "bacino_cede",
+     "messaggio": "Bacino su, corpo in linea",
+     "gravita": "giallo",
+     "momento": "durante",
+     "misura": "corpo",
+     "minore_di": 163
+    }
+   ],
+   "testi_errori": {
+    "bacino_cede": {
+     "cosa_succede": "Il fianco scende sotto la linea tra spalla e piedi.",
+     "perche_conta": "Con il fianco basso gli obliqui smettono di lavorare e la spalla si carica.",
+     "come_correggere": "Spingi il fianco verso l'alto fino ad avere il corpo dritto; se non ci riesci, appoggia le ginocchia.",
+     "frase_da_ricordare": "Bacino su, corpo in linea."
+    }
+   },
+   "motivo": "Modalità isometrica come il plank ADM-016, vista di fronte: cronometro della tenuta e bacino che cede. Da sdraiati di fianco la posa è meno affidabile: da provare in sala prima dell'uso.",
+   "non_rilevabili": [
+    {
+     "errore": "Busto che ruota in avanti",
+     "motivo": "La rotazione del busto non si misura con una camera sola."
+    },
+    {
+     "errore": "Gomito lontano dalla spalla",
+     "motivo": "Controllato solo in parte: il cronometro parte con l'avambraccio sotto la spalla."
+    }
+   ]
+  },
+  "motivo": "Come OBL-008 sulle ginocchia: la linea del corpo è spalla-anca-ginocchio. Regole proposte dall'app."
+ },
+ {
+  "id": "OBL-019",
+  "imposta": {
+   "analizzabilita": "parziale",
+   "modalita": "isometrica",
+   "vista_camera": "laterale",
+   "lato": "auto",
+   "messaggio_posizione": "Camera di lato, corpo intero e braccia visibili",
+   "messaggio_ok": "Ottima tenuta!",
+   "messaggio_tenuta": "Tieni, busto fermo",
+   "misure": {
+    "gomito": {
+     "tipo": "angolo",
+     "punti": [
+      "spalla",
+      "gomito",
+      "polso"
+     ]
+    },
+    "braccia": {
+     "tipo": "angolo",
+     "punti": [
+      "anca",
+      "spalla",
+      "polso"
+     ]
+    },
+    "busto": {
+     "tipo": "inclinazione",
+     "punti": [
+      "anca",
+      "spalla"
+     ]
+    }
+   },
+   "ripetizione": {
+    "misura": "gomito",
+    "tenuta_minimo": 150,
+    "tenuta_anche": [
+     {
+      "misura": "braccia",
+      "minimo": 60,
+      "massimo": 120
+     }
+    ]
+   },
+   "errori": [
+    {
+     "id": "busto",
+     "messaggio": "Busto dritto e fermo",
+     "gravita": "giallo",
+     "momento": "durante",
+     "misura": "busto",
+     "maggiore_di": 15
+    }
+   ],
+   "motivo": "Modalità isometrica: il cronometro parte con le braccia distese davanti al petto (non con le braccia lungo i fianchi). Soglie stimate, da tarare in sala.",
+   "non_rilevabili": [
+    {
+     "errore": "Busto che ruota verso il cavo",
+     "motivo": "La rotazione del busto non si misura con una camera sola."
+    },
+    {
+     "errore": "Apnea",
+     "motivo": "Il respiro non è visibile."
+    }
+   ]
+  },
+  "motivo": "Reso analizzabile con la modalità isometrica (richiesta del catalogo). Regole proposte dall'app."
+ },
+ {
+  "id": "OBL-016",
+  "imposta": {
+   "avviso_sicurezza": "Kettlebell sopra la testa mentre ci si piega: rischio per spalla e schiena. Solo con l'istruttore e carichi leggeri. L'app non lo analizza."
+  },
+  "motivo": "Non analizzato per scelta di sicurezza (note per il motore §5): avviso ben visibile."
  }
 ]

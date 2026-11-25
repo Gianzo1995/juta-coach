@@ -16,7 +16,7 @@ Gianluca, titolare di Juta. **Non è uno sviluppatore.**
 
 | Percorso | Cosa contiene |
 |---|---|
-| `esercizi/catalogo/*.json` | **Catalogo esercizi**: regole (`config_app`) + scheda tecnica (`scheda`). Fonte unica per PC e telefono. La vecchia `panca` è stata sostituita da PET-012, la vecchia `lat_machine` da DOR-020. Cataloghi: base, PETTORALI 001-080, DORSALI 001-064, SPALLE DEA/DEL/DEP (gruppo «Spalle»), GAMBE GLU/QUA/FEM/ADD/ABD/POL (gruppi Glutei, Quadricipiti, Femorali, Adduttori, Abduttori, Polpacci), BRACCIA BIC/TRI/AVA (Bicipiti, Tricipiti, Avambracci), ADDOMINALI ADM 001-053 (Addominali), TOTALBODY TOT 001-052 (Total body). Lo `squat` di `base.json` è solo un banco di prova del motore: sul telefono è nascosto (`NASCOSTI` in `costruisci.py`) e si usa QUA-016, con le stesse regole. |
+| `esercizi/catalogo/*.json` | **Catalogo esercizi**: regole (`config_app`) + scheda tecnica (`scheda`). Fonte unica per PC e telefono. La vecchia `panca` è stata sostituita da PET-012, la vecchia `lat_machine` da DOR-020. Cataloghi: base, PETTORALI 001-080, DORSALI 001-064, SPALLE DEA/DEL/DEP (gruppo «Spalle»), GAMBE GLU/QUA/FEM/ADD/ABD/POL (gruppi Glutei, Quadricipiti, Femorali, Adduttori, Abduttori, Polpacci), BRACCIA BIC/TRI/AVA (Bicipiti, Tricipiti, Avambracci), ADDOMINALI ADM 001-053 (Addominali), TOTALBODY TOT 001-052 (Total body), OBLIQUI OBL 001-033 (Obliqui). Lo `squat` di `base.json` è solo un banco di prova del motore: sul telefono è nascosto (`NASCOSTI` in `costruisci.py`) e si usa QUA-016, con le stesse regole. |
 | `motore/regole.py` | Motore delle regole (Python, versione PC). |
 | `web/motore.js` | Lo stesso motore in JavaScript (telefono). **Deve restare identico a `regole.py`.** |
 | `web/app.html` | Interfaccia telefono: live, manichino digitale, revisione, ricerca esercizi, "Come si fa". |
@@ -197,6 +197,13 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
 
 ## Stato attuale e come riprendere (aggiornato 11/11/2026)
 
+- **Obliqui (25/11/2026)**: 33 esercizi OBL (gruppo «Obliqui»), 11 analizzabili (9 del catalogo + plank laterale OBL-008/009
+  e Pallof isometrico OBL-019 in modalità isometrica, regole proposte dall'app). Flessioni laterali OBL-014/024: misura
+  `flessione` = inclinazione della linea delle spalle (spalla opposta → spalla del lato del carico, 90 = dritte), con scelta
+  "Da che lato tieni il carico?": conta solo quel lato (nota §6: prima l'altro lato contava una ripetizione in più).
+  OBL-010 con `angolo_orientato` e senza la modalità tenuta ereditata da OBL-008. 9 controlli di velocità convertiti,
+  avviso rosso OBL-016 windmill. Solo scheda: rotazioni del busto (servono due camere o camera dall'alto), esercizi su un fianco.
+  Totale: 612 esercizi sul telefono, 473 analizzabili, 534 integrazioni. Note: `NOTE_PER_IL_MOTORE` versione 7.
 - **Total body (17/11/2026)**: 52 esercizi TOT (gruppo «Total body»), 15 analizzabili come da catalogo; integrazioni:
   4 controlli di velocità convertiti, modalità balistica su burpee (TOT-001 e varianti), girata con kettlebell TOT-035
   (con scelta della mano) e wall ball TOT-045, scelta del braccio su renegade row TOT-031 (non alternato: di lato si vede
