@@ -180,6 +180,28 @@ canvas { display: block; width: 100%; height: 100%; }
 .numeri b { display: block; font: 700 30px/1 var(--display); font-variant-numeric: tabular-nums; }
 .numeri span { font-size: 12px; color: var(--muted); }
 #ai { white-space: pre-wrap; background: var(--panel-2); border-radius: 10px; padding: 12px; margin: 0; }
+/* ---------------- Schede ---------------- */
+#schede { overflow-y: auto; }
+.btn-schede { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-schede .btn { padding: 13px 8px; }
+.domanda { display: grid; gap: 8px; }
+.domanda > b { font-weight: 600; }
+.chips-scelta.verticale { flex-direction: column; }
+.chips-scelta.verticale button { text-align: left; border-radius: 10px; }
+.giornata { display: grid; gap: 6px; }
+.giornata h3 { margin: 0; }
+.riga-es { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.riga-es .titolo-es { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.riga-es .titolo-es .link-es { font-weight: 600; }
+.riga-es small { color: var(--muted); }
+.riga-es .x { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; color: var(--muted); flex: none; }
+.campi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.campi label { display: grid; gap: 3px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.campi input, .campo-nome, .cerca-agg { font: 500 16px/1.2 var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; width: 100%; }
+.lista-agg { display: grid; gap: 4px; }
+.lista-agg button { text-align: left; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.mia { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.mia small { color: var(--muted); display: block; }
 @media (prefers-reduced-motion: reduce) { #stato { transition: none; } }
 </style>
 
@@ -188,6 +210,10 @@ canvas { display: block; width: 100%; height: 100%; }
     <div class="marchio">Juta Health &amp; Fitness · Beta 0.9</div>
     <h1>Allenati con un <span>occhio in più</span></h1>
     <p>Appoggia il telefono a 2–3 metri e allenati: ti corregge a voce mentre ti muovi, poi rivedi la serie con il manichino che ti mostra la posizione giusta.</p>
+    <div class="btn-schede">
+      <button id="b-schede-pronte" class="btn">Schede pronte</button>
+      <button id="b-mie-schede" class="btn">Le mie schede</button>
+    </div>
     <div class="catalogo">
       <label class="cerca" for="cerca">Esercizio
         <input id="cerca" type="search" placeholder="Cerca: squat, piegamenti, petto…" autocomplete="off" spellcheck="false"></label>
@@ -238,6 +264,14 @@ canvas { display: block; width: 100%; height: 100%; }
   </nav>
 </section>
 
+<section id="schede" class="vista" hidden>
+  <header class="testata">
+    <button id="sc-indietro">Indietro</button>
+    <div><b id="sc-titolo">Schede</b><small id="sc-sotto"></small></div>
+  </header>
+  <div id="sc-corpo" class="corpo-come"></div>
+</section>
+
 <section id="come" class="vista" hidden>
   <header class="testata">
     <button id="come-indietro">Indietro</button>
@@ -280,6 +314,7 @@ canvas { display: block; width: 100%; height: 100%; }
 <script>
 /*__CATALOGO__*/
 /*__MOTORE__*/
+/*__SCHEDE__*/
 const CATALOGO = costruisciCatalogo(CATALOGO_GREZZO);
 const ESERCIZI = CATALOGO.esercizi;              // config in uso (con le impostazioni scelte prima della serie)
 const ESERCIZI_BASE = JSON.parse(JSON.stringify(ESERCIZI));
@@ -388,7 +423,7 @@ const perf = { fps: 0, elab: 0, ritardo: null, tPrec: 0, fasi: null, modello: "f
 
 function mostraVista(nome) {
   vista = nome;
-  for (const v of ["inizio", "sessione", "revisione", "come"]) $(v).hidden = v !== nome;
+  for (const v of ["inizio", "sessione", "revisione", "come", "schede"]) $(v).hidden = v !== nome;
 }
 function mostraErrore(e) {
   const testo = e?.name === "NotAllowedError" ? "Permesso fotocamera negato. Consentilo nelle impostazioni del browser per questo sito e riprova."
@@ -1559,6 +1594,149 @@ $("linea").addEventListener("pointerdown", e => {
   orologio.pausa(); orologio.vai(fr * rv.durata);
   if (rv.sel !== -1) { rv.sel = -1; rv.ia = null; mostraSchedaSerie(); aggiornaNaviga(); document.querySelectorAll(".segno").forEach(b => b.setAttribute("aria-current", "false")); }
 });
+
+// ---------------- Schede pronte e "Le mie schede" ----------------
+// Le schede pronte arrivano da esercizi/schede_pronte.json (costruisci.py controlla che ogni esercizio sia nel catalogo).
+// Le schede del cliente restano solo su questo telefono (memoria del browser), niente viene inviato.
+const CHIAVE_MIE = "juta-mie-schede";
+let risposte = {}, schedaAperta = null, ritornoSchede = null;
+function leggiMie() { try { return JSON.parse(localStorage.getItem(CHIAVE_MIE) || "[]"); } catch { return memoriaMie; } }
+let memoriaMie = [];
+function salvaMie(lista) { memoriaMie = lista; try { localStorage.setItem(CHIAVE_MIE, JSON.stringify(lista)); } catch {} aggiornaContoMie(); }
+function aggiornaContoMie() { const n = leggiMie().length; $("b-mie-schede").textContent = n ? `Le mie schede (${n})` : "Le mie schede"; }
+function avvisoScheda() { return el("p", { className: "avviso-rosso", textContent: SCHEDE_PRONTE.avviso }); }
+function apriSchede(cosa) {
+  mostraVista("schede");
+  if (cosa === "pronte") disegnaDomande(); else if (cosa === "mie") disegnaMie(); else disegnaMia(cosa);
+  $("schede").scrollTo(0, 0);
+}
+function disegnaDomande() {
+  ritornoSchede = null;
+  $("sc-titolo").textContent = "Schede pronte"; $("sc-sotto").textContent = "Rispondi a 3 domande";
+  const parti = [el("p", { textContent: "Ti proponiamo una scheda di esempio adatta a te. Poi puoi copiarla nelle tue schede e modificarla." })];
+  for (const d of SCHEDE_PRONTE.domande) {
+    const box = el("div", { className: "chips-scelta verticale" });
+    for (const [valore, testo] of d.opzioni) {
+      const b = el("button", { textContent: testo });
+      b.setAttribute("aria-pressed", String(risposte[d.id] === valore));
+      b.onclick = () => { risposte[d.id] = valore; disegnaDomande(); };
+      box.append(b);
+    }
+    parti.push(el("div", { className: "domanda" }, el("b", { textContent: d.testo }), box));
+  }
+  const pronte = SCHEDE_PRONTE.domande.every(d => d.id in risposte);
+  const b = el("button", { className: "btn primario", textContent: "Mostrami la scheda" });
+  b.disabled = !pronte; b.onclick = disegnaProposta;
+  parti.push(b);
+  $("sc-corpo").replaceChildren(...parti);
+}
+function disegnaProposta() {
+  ritornoSchede = disegnaDomande;
+  const s = SCHEDE_PRONTE.schede.find(x => x.obiettivo === risposte.obiettivo && x.livello === risposte.livello && x.giorni === risposte.giorni);
+  $("sc-titolo").textContent = s ? s.titolo : "Scheda in preparazione";
+  $("sc-sotto").textContent = s ? `${s.giornate.length} giornate · ${s.durata_settimane} settimane` : "";
+  if (!s) {
+    $("sc-corpo").replaceChildren(el("p", { textContent: "Per questo obiettivo le schede pronte non sono ancora disponibili: per ora ci sono solo quelle per il dimagrimento. Chiedi a un istruttore Juta." }));
+    return;
+  }
+  const parti = [avvisoScheda(), el("p", { textContent: s.note }), el("p", { className: "nota", textContent: s.nota_cardio })];
+  for (const g of s.giornate) {
+    const giorno = el("div", { className: "giornata" }, el("h3", { textContent: "Giornata " + g.nome }));
+    for (const e of g.esercizi) giorno.append(rigaEsercizio(e, null));
+    parti.push(giorno);
+  }
+  const usa = el("button", { className: "btn primario", textContent: "Usa questa scheda" });
+  usa.onclick = () => {
+    const copia = { id: "mia-" + Date.now(), da: s.id, nome: s.titolo, creata: new Date().toISOString().slice(0, 10),
+      note: s.note, nota_cardio: s.nota_cardio, giornate: JSON.parse(JSON.stringify(s.giornate)) };
+    salvaMie([copia, ...leggiMie()]);
+    disegnaMia(copia.id);
+  };
+  parti.push(usa);
+  $("sc-corpo").replaceChildren(...parti);
+}
+function disegnaMie() {
+  ritornoSchede = null;
+  const mie = leggiMie();
+  $("sc-titolo").textContent = "Le mie schede"; $("sc-sotto").textContent = mie.length ? `${mie.length} salvate su questo telefono` : "";
+  const parti = [];
+  if (!mie.length) parti.push(el("p", { textContent: "Non hai ancora schede. Scegline una tra le schede pronte e premi «Usa questa scheda»." }));
+  for (const m of mie) {
+    const b = el("button", { className: "mia" }, el("span", {}, el("b", { textContent: m.nome }), el("small", { textContent: `${m.giornate.length} giornate · creata il ${m.creata.split("-").reverse().join("/")}` })), el("span", { textContent: "›" }));
+    b.onclick = () => disegnaMia(m.id);
+    parti.push(b);
+  }
+  const p = el("button", { className: "btn", textContent: "Scegli una scheda pronta" });
+  p.onclick = disegnaDomande;
+  parti.push(p, el("p", { className: "nota", textContent: "Le schede restano solo in questo browser: se cambi telefono o cancelli i dati del sito vanno perse." }));
+  $("sc-corpo").replaceChildren(...parti);
+}
+function disegnaMia(id) {
+  ritornoSchede = disegnaMie; schedaAperta = id;
+  const mie = leggiMie(), m = mie.find(x => x.id === id);
+  if (!m) { disegnaMie(); return; }
+  const salva = () => salvaMie(mie);
+  $("sc-titolo").textContent = m.nome; $("sc-sotto").textContent = "Modifica e si salva da sola";
+  const nome = el("input", { className: "campo-nome", value: m.nome, ariaLabel: "Nome della scheda" });
+  nome.onchange = () => { m.nome = nome.value.trim() || m.nome; $("sc-titolo").textContent = m.nome; salva(); };
+  const parti = [];
+  if (m.da) parti.push(avvisoScheda());
+  parti.push(el("label", { className: "cerca" }, "Nome della scheda", nome));
+  if (m.note) parti.push(el("p", { textContent: m.note }));
+  if (m.nota_cardio) parti.push(el("p", { className: "nota", textContent: m.nota_cardio }));
+  m.giornate.forEach(g => {
+    const giorno = el("div", { className: "giornata" }, el("h3", { textContent: "Giornata " + g.nome }));
+    g.esercizi.forEach((e, i) => giorno.append(rigaEsercizio(e, {
+      cambia: (campo, valore) => { e[campo] = valore; salva(); },
+      togli: () => { g.esercizi.splice(i, 1); salva(); disegnaMia(id); } })));
+    const cerca = el("input", { className: "cerca-agg", type: "search", placeholder: "+ Aggiungi esercizio: cerca…", autocomplete: "off" });
+    const lista = el("div", { className: "lista-agg" });
+    cerca.oninput = () => {
+      const parole = normalizza(cerca.value).trim().split(/\s+/).filter(Boolean);
+      lista.replaceChildren();
+      if (!parole.length) return;
+      for (const v of CATALOGO.elenco.filter(v => parole.every(p => testoRicerca(v).includes(p))).slice(0, 6)) {
+        const b = el("button", { textContent: `${v.nome} · ${v.gruppo}` });
+        b.onclick = () => { g.esercizi.push({ id: v.id, nome: v.nome, serie: 3, ripetizioni: "12", recupero: "60\"" }); salva(); disegnaMia(id); };
+        lista.append(b);
+      }
+    };
+    giorno.append(cerca, lista);
+    parti.push(giorno);
+  });
+  const elimina = el("button", { className: "btn", textContent: "Elimina questa scheda" });
+  elimina.onclick = () => {
+    if (elimina.dataset.conferma) { salvaMie(mie.filter(x => x.id !== id)); disegnaMie(); return; }
+    elimina.dataset.conferma = "1"; elimina.textContent = "Tocca di nuovo per eliminarla";
+  };
+  parti.push(elimina);
+  $("sc-corpo").replaceChildren(...parti);
+}
+function rigaEsercizio(e, modifica) {
+  const v = VOCE_CATALOGO[e.id];
+  const nome = el("button", { className: "link-es", textContent: v ? v.nome : e.nome });
+  nome.onclick = () => { if (!v) return; scegli(e.id); mostraVista("inizio"); aggiornaInizio(); $("inizio").scrollTo(0, 0); };
+  const testa = el("div", { className: "titolo-es" }, nome);
+  const riga = el("div", { className: "riga-es" }, testa);
+  if (!modifica) {
+    riga.append(el("small", { textContent: `${e.serie} serie × ${e.ripetizioni} · recupero ${e.recupero}${e.nota ? " · " + e.nota : ""}` }));
+    return riga;
+  }
+  const x = el("button", { className: "x", textContent: "Togli", ariaLabel: "Togli " + (v ? v.nome : e.nome) });
+  x.onclick = modifica.togli; testa.append(x);
+  const campo = (etichetta, chiave) => {
+    const i = el("input", { value: String(e[chiave] ?? "") });
+    i.onchange = () => modifica.cambia(chiave, chiave === "serie" && /^\d+$/.test(i.value.trim()) ? Number(i.value) : i.value.trim());
+    return el("label", {}, etichetta, i);
+  };
+  riga.append(el("div", { className: "campi" }, campo("Serie", "serie"), campo("Ripetizioni", "ripetizioni"), campo("Recupero", "recupero")));
+  if (e.nota) riga.append(el("small", { textContent: e.nota }));
+  return riga;
+}
+$("b-schede-pronte").addEventListener("click", () => apriSchede("pronte"));
+$("b-mie-schede").addEventListener("click", () => apriSchede("mie"));
+$("sc-indietro").addEventListener("click", () => { if (ritornoSchede) ritornoSchede(); else { mostraVista("inizio"); aggiornaInizio(); } $("schede").scrollTo(0, 0); });
+aggiornaContoMie();
 
 try { const salvato = localStorage.getItem("juta-esercizio"); if (salvato && VOCE_CATALOGO[salvato]) esercizio = salvato; } catch {}
 aggiornaInizio();

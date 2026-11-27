@@ -1,0 +1,957 @@
+{
+  "versione": "0.1-prova",
+  "descrizione": "Schede pronte Juta – prima tranche (solo dimagrimento) da far controllare agli istruttori.",
+  "avviso": "Scheda di esempio: chiedi a un istruttore Juta prima di iniziare",
+  "domande": [
+    {
+      "id": "obiettivo",
+      "testo": "Qual è il tuo obiettivo?",
+      "opzioni": [
+        [
+          "dimagrimento",
+          "Dimagrimento"
+        ],
+        [
+          "massa",
+          "Aumento massa muscolare"
+        ],
+        [
+          "forza",
+          "Forza"
+        ],
+        [
+          "tonificazione",
+          "Tonificazione e benessere"
+        ],
+        [
+          "postura",
+          "Postura e mobilità"
+        ]
+      ]
+    },
+    {
+      "id": "livello",
+      "testo": "Da quanto ti alleni in sala pesi?",
+      "opzioni": [
+        [
+          1,
+          "Sto iniziando ora o da meno di 6 mesi"
+        ],
+        [
+          2,
+          "Da 6 mesi a 2 anni, con costanza"
+        ],
+        [
+          3,
+          "Da più di 2 anni e conosco bene la tecnica"
+        ]
+      ]
+    },
+    {
+      "id": "giorni",
+      "testo": "Quante volte a settimana puoi venire?",
+      "opzioni": [
+        [
+          2,
+          "2 volte"
+        ],
+        [
+          3,
+          "3 volte"
+        ]
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "DIM-L1-2G",
+      "obiettivo": "dimagrimento",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 2,
+      "titolo": "Dimagrimento – Base – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Movimento lento e controllato (2\" in discesa). Prime 2 settimane: carico leggero, imparare la tecnica.",
+      "nota_cardio": "Cardio a fine seduta (20-30 min, intensità moderata) a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-046",
+              "nome": "Leg press orizzontale",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 2,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-058",
+              "nome": "Chest press inclinata alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "QUA-051",
+              "nome": "Leg extension",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-033",
+              "nome": "Lat pulldown alla macchina",
+              "serie": 2,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-L1-3G",
+      "obiettivo": "dimagrimento",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 3,
+      "titolo": "Dimagrimento – Base – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Movimento lento e controllato (2\" in discesa). Prime 2 settimane: carico leggero, imparare la tecnica.",
+      "nota_cardio": "Cardio a fine seduta (20-30 min, intensità moderata) a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-046",
+              "nome": "Leg press orizzontale",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 2,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-058",
+              "nome": "Chest press inclinata alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "QUA-051",
+              "nome": "Leg extension",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-033",
+              "nome": "Lat pulldown alla macchina",
+              "serie": 2,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-060",
+              "nome": "Pectoral machine",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-038",
+              "nome": "High row alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADD-007",
+              "nome": "Adductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "POL-010",
+              "nome": "Calf raise in piedi alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-025",
+              "nome": "Torso rotation machine",
+              "serie": 2,
+              "ripetizioni": "12 per lato",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-L2-2G",
+      "obiettivo": "dimagrimento",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 2,
+      "titolo": "Dimagrimento – Intermedio – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri; core a corpo libero. Ritmo sostenuto, recuperi brevi.",
+      "nota_cardio": "Cardio a fine seduta (20-30 min, intensità moderata) a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "POL-007",
+              "nome": "Calf raise con manubri",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-016",
+              "nome": "Plank",
+              "serie": 3,
+              "ripetizioni": "30\"",
+              "recupero": "30\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-034",
+              "nome": "Affondi indietro con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "GLU-018",
+              "nome": "Hip thrust con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "30\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-L2-3G",
+      "obiettivo": "dimagrimento",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 3,
+      "titolo": "Dimagrimento – Intermedio – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri; core a corpo libero. Ritmo sostenuto, recuperi brevi.",
+      "nota_cardio": "Cardio a fine seduta (20-30 min, intensità moderata) a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ADM-016",
+              "nome": "Plank",
+              "serie": 3,
+              "ripetizioni": "30\"",
+              "recupero": "30\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-034",
+              "nome": "Affondi indietro con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "30\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-037",
+              "nome": "Step-up con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-036",
+              "nome": "Panca inclinata con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-026",
+              "nome": "Pulley basso",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "GLU-018",
+              "nome": "Hip thrust con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-008",
+              "nome": "Plank laterale",
+              "serie": 3,
+              "ripetizioni": "20\" per lato",
+              "recupero": "30\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-L3-2G",
+      "obiettivo": "dimagrimento",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 2,
+      "titolo": "Dimagrimento – Avanzato – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi, con superserie e circuito metabolico finale.",
+      "nota_cardio": "Cardio a fine seduta (20-30 min, intensità moderata) a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-004",
+              "nome": "Rematore con bilanciere",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "GLU-019",
+              "nome": "Kettlebell swing",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "TOT-026",
+              "nome": "Thruster con manubri",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "ADM-026",
+              "nome": "Mountain climber",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "TOT-001",
+              "nome": "Burpee",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "1'30\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "FEM-003",
+              "nome": "Stacco rumeno con bilanciere",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-035",
+              "nome": "Affondi camminati con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEA-019",
+              "nome": "Lento con manubri in piedi",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-041",
+              "nome": "Trazioni assistite alla macchina",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "TOT-045",
+              "nome": "Wall ball",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "TOT-046",
+              "nome": "Slam con palla medica",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "QUA-002",
+              "nome": "Squat jump",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "ADM-020",
+              "nome": "Plank up-down",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "1'30\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIM-L3-3G",
+      "obiettivo": "dimagrimento",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 3,
+      "titolo": "Dimagrimento – Avanzato – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi, con superserie e circuito metabolico finale.",
+      "nota_cardio": "Cardio a fine seduta (20-30 min, intensità moderata) a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-004",
+              "nome": "Rematore con bilanciere",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "GLU-019",
+              "nome": "Kettlebell swing",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "TOT-026",
+              "nome": "Thruster con manubri",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "ADM-026",
+              "nome": "Mountain climber",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "TOT-001",
+              "nome": "Burpee",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "1'30\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "FEM-003",
+              "nome": "Stacco rumeno con bilanciere",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-035",
+              "nome": "Affondi camminati con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEA-019",
+              "nome": "Lento con manubri in piedi",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-041",
+              "nome": "Trazioni assistite alla macchina",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "TOT-045",
+              "nome": "Wall ball",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "TOT-046",
+              "nome": "Slam con palla medica",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "QUA-002",
+              "nome": "Squat jump",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "ADM-020",
+              "nome": "Plank up-down",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "1'30\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "GLU-008",
+              "nome": "Hip thrust con bilanciere",
+              "serie": 4,
+              "ripetizioni": "10",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-036",
+              "nome": "Bulgarian split squat con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "PET-001",
+              "nome": "Piegamenti sulle braccia",
+              "serie": 3,
+              "ripetizioni": "max controllate",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-045",
+              "nome": "Rematore al TRX",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "TOT-031",
+              "nome": "Renegade row",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "GLU-019",
+              "nome": "Kettlebell swing",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "TOT-040",
+              "nome": "Farmer walk con kettlebell",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "20\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            },
+            {
+              "id": "OBL-012",
+              "nome": "Mountain climber incrociato",
+              "serie": 4,
+              "ripetizioni": "40\"",
+              "recupero": "1'30\"",
+              "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

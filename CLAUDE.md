@@ -197,6 +197,12 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
 
 ## Stato attuale e come riprendere (aggiornato 11/11/2026)
 
+- **Schede pronte e "Le mie schede" (27/11/2026)**: `esercizi/schede_pronte.json` (domande, avviso, schede; per ora solo
+  6 schede dimagrimento 3 livelli × 2/3 giorni, in prova con gli istruttori; mancano massa, forza, tonificazione, postura).
+  `costruisci.py` lo incorpora come `SCHEDE_PRONTE` e si ferma se un esercizio non è nel catalogo. In app: pulsanti in home,
+  vista `schede` (3 domande → proposta con avviso rosso → "Usa questa scheda" = copia in "Le mie schede"). Le mie schede:
+  localStorage `juta-mie-schede`, solo su quel browser; modifica serie/ripetizioni/recupero, togli/aggiungi esercizi,
+  nome, elimina; tocco sul nome → sceglie l'esercizio in home. Il catalogo non ha cardio né stretching/mobilità.
 - **Lombari (27/11/2026)**: 14 esercizi LOM (gruppo «Lombari»), 10 analizzabili (7 del catalogo + tenute LOM-002 superman
   isometrico, LOM-006 plank inverso, LOM-011 Sorensen hold, regole proposte dall'app). Iperestensioni LOM-007/008/009/010 e
   back extension su fitball LOM-013: anca con `angolo_orientato` [spalla, anca, ginocchio] (180 = in linea, >180 = piegati,

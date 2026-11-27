@@ -64,10 +64,16 @@ def main():
     # lo squat di base resta solo come banco di prova del motore: sul telefono c'e' QUA-016, con le stesse regole
     voci = [v for v in leggi_catalogo() if v["id"] not in NASCOSTI]
     catalogo = "const CATALOGO_GREZZO = " + json.dumps(voci, ensure_ascii=False) + ";"
+    schede = json.loads((RADICE / "esercizi" / "schede_pronte.json").read_text(encoding="utf-8"))
+    ids = {v["id"] for v in voci}
+    mancanti = [(s["id"], e["id"]) for s in schede["schede"] for g in s["giornate"] for e in g["esercizi"] if e["id"] not in ids]
+    if mancanti:
+        raise SystemExit(f"Schede pronte: esercizi non presenti nel catalogo: {mancanti}")
     app = (QUI / "app.html").read_text(encoding="utf-8")
     motore = (QUI / "motore.js").read_text(encoding="utf-8")
     corpo = (app.replace("/*__CATALOGO__*/", catalogo).replace("/*__MOTORE__*/", motore)
-             .replace("/*__FONTI__*/", fonti_incorporate()))
+             .replace("/*__FONTI__*/", fonti_incorporate())
+             .replace("/*__SCHEDE__*/", "const SCHEDE_PRONTE = " + json.dumps(schede, ensure_ascii=False) + ";"))
 
     # --- versione online ---
     sito = RADICE / "sito"
