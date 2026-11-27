@@ -211,12 +211,12 @@ SCHEMI.accosciata = (R, par, scena) => {
       R.punta("Neck", "Head", su(a3 * .42)); R.ruotaRiposo("Head", X, a3 * .1);
       if (conBil) {
         const bc = sulBil(R.wp("Neck"), a3); bil.position.copy(bc);
-        const fd = su(a3).addScaledVector(dietro(a3), .2).normalize(), nm = dietro(a3).negate().addScaledVector(su(a3), .2).normalize();
+        const fd = su(a3).addScaledVector(dietro(a3), .45).normalize(), nm = dietro(a3).negate().addScaledVector(su(a3), .45).normalize();
         ["Left", "Right"].forEach(l => { const s = l === "Left" ? 1 : -1;
-          // la mano segue un po' l'inclinazione dell'avambraccio (che sale verso l'esterno): polso dritto, sbarra un po' di traverso nel palmo
-          const fdl = fd.clone().add(V(s * .45, 0, 0)).normalize();
+          // gomiti in basso e sotto le mani (non stretti contro la schiena), avambraccio quasi verticale, polso dritto
+          const fdl = fd.clone().add(V(s * .1, 0, 0)).normalize();
           R.ik(l, bc.clone().add(V(s * (par.presa ?? .3), 0, 0)).addScaledVector(nm, -.034).addScaledVector(fdl, -.07),
-            su(a3).multiplyScalar(-.8).addScaledVector(dietro(a3), .6).add(V(s * .2, 0, 0)));
+            su(a3).multiplyScalar(-.8).addScaledVector(dietro(a3), .5).add(V(s * .55, 0, 0)));
           R.mano(l, fdl, nm, true); });
       } else {
         // braccia avanti per l'equilibrio: salgono e si fermano dolcemente; gomiti quasi distesi (~176°), piegati nel verso giusto
@@ -506,7 +506,7 @@ SCHEMI.chest_press = (R, par, scena) => {
   // a braccia distese il polso arriva al 99% della lunghezza del braccio: gomito a circa 165° (scheda: 160-175°, senza bloccare)
   const yM = sp.y - .13, reach = R.braccia * .997;
   const man = (s, z) => V(s * mezza, yM, z);
-  const zIn = pet.z + .28, zOut = sp.z + Math.sqrt(reach * reach - (mezza + .03 - sp.x) ** 2 - (yM - sp.y) ** 2) + .075;
+  const zIn = pet.z + .247, zOut = sp.z + Math.sqrt(reach * reach - (mezza + .03 - sp.x) ** 2 - (yM - sp.y) ** 2) + .075;
 
   // --- macchina: nero opaco, accenti verdi
   const m = (hex, o = {}) => { const x = new THREE.MeshStandardMaterial(Object.assign({ roughness: .62, metalness: .2 }, o)); x.color.setHex(hex).convertSRGBToLinear(); return x; };
@@ -571,9 +571,18 @@ SCHEMI.chest_press = (R, par, scena) => {
       seduto();
       ["Left", "Right"].forEach(l => { const v = leve[l], s = v.s;
         const dir = v.d0.clone().lerp(v.d1, t).normalize(), M = v.perno.clone().addScaledVector(dir, v.Lng);
-        const nm = nmL(s);
-        R.ik(l, M.clone().addScaledVector(nm, -.03).addScaledVector(fd, -.075), V(s * .55, -1, lerp(-.35, -.05, t)));   // gomiti a ~40-45° dal busto
-        R.mano(l, fd, nm, true);
+        // gomiti in fuori e appena sotto le spalle (braccio a ~60° dal busto), avambraccio orizzontale in linea con la spinta
+        const polo = V(s, -.4, lerp(-.3, -.05, t));
+        // presa neutra sull'impugnatura verticale: la mano segue la direzione dell'avambraccio (polso dritto);
+        // la direzione si affina in due passaggi perché la posizione della mano dipende da quella dell'avambraccio
+        let f = fd.clone(), nm = nmL(s);
+        for (let k = 0; k < 3; k++) {
+          R.ik(l, M.clone().addScaledVector(nm, -.03).addScaledVector(f, -.075), polo);
+          const av = R.wp(l + "Hand").sub(R.wp(l + "ForeArm")).setY(0).normalize();
+          f = fd.clone().lerp(av, .85).normalize(); nm = f.clone().cross(V(0, 1, 0)).multiplyScalar(s).normalize();
+        }
+        R.ik(l, M.clone().addScaledVector(nm, -.03).addScaledVector(f, -.075), polo);
+        R.mano(l, f, nm, true);
         // leva: dal perno scende all'esterno, piega in avanti e arriva sopra l'impugnatura
         const top = M.clone().add(V(0, .09, 0)), E = M.clone().add(V(s * .17, .2, -.05)), K = V(v.perno.x, (v.perno.y + E.y) / 2, (v.perno.z + E.z) / 2 - .06);
         v.braccio.posa(v.perno, K); v.gomito.posa(K, E); v.ponte.posa(E, top);

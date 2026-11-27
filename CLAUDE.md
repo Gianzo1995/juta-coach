@@ -257,7 +257,7 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
 - Stato 27/11/2026 (controllo anatomico): `R.allinea` ruota il braccio sul proprio asse perché la cerniera del gomito stia
   nel piano della piega (con `polo` dall'IK, stabile anche a braccio dritto); `R.ripartisci` divide la pronazione metà
   avambraccio e metà mano (la pelle non si attorciglia al polso). Corretti: ponte (gomiti al contrario, ora braccia distese a
-  terra), squat con bilanciere (gomito, polso, sbarra appoggiata sui trapezi), lento (nessuno scatto in alto), piegamenti
-  (caviglia ~quasi neutra), affondo (mani in vita senza entrare nei fianchi, discesa senza pausa), squat libero (gomiti ~176°).
+  terra), squat con bilanciere (gomiti in basso sotto le mani, polso dritto, sbarra appoggiata sui trapezi), lento (nessuno scatto in alto), piegamenti
+  (caviglia ~quasi neutra), chest press (gomiti in fuori ~60°, avambraccio orizzontale, polso dritto), affondo (mani in vita senza entrare nei fianchi, discesa senza pausa), squat libero (gomiti ~176°).
   Restano: suole ~5 mm sotto il pavimento, piega della scarpa nei piegamenti, polso ~105° in alto nei piegamenti,
   gomito 152° in partenza nel lento (da decidere con gli istruttori, legato al braccio corto).
