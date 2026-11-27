@@ -197,8 +197,8 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
 
 ## Stato attuale e come riprendere (aggiornato 11/11/2026)
 
-- **Schede pronte e "Le mie schede" (27/11/2026)**: `esercizi/schede_pronte.json` (domande, avviso, schede; per ora solo
-  6 schede dimagrimento 3 livelli × 2/3 giorni, in prova con gli istruttori; mancano massa, forza, tonificazione, postura).
+- **Schede pronte e "Le mie schede" (27/11/2026)**: `esercizi/schede_pronte.json` (domande, avviso, schede; 30 schede:
+  5 obiettivi × 3 livelli × 2/3 giorni, proposte dall'app e da far controllare agli istruttori; generate con uno script fuori dal repo).
   `costruisci.py` lo incorpora come `SCHEDE_PRONTE` e si ferma se un esercizio non è nel catalogo. In app: pulsanti in home,
   vista `schede` (3 domande → proposta con avviso rosso → "Usa questa scheda" = copia in "Le mie schede"). Le mie schede:
   localStorage `juta-mie-schede`, solo su quel browser; modifica serie/ripetizioni/recupero, togli/aggiungi esercizi,

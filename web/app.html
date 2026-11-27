@@ -1636,7 +1636,7 @@ function disegnaProposta() {
   $("sc-titolo").textContent = s ? s.titolo : "Scheda in preparazione";
   $("sc-sotto").textContent = s ? `${s.giornate.length} giornate · ${s.durata_settimane} settimane` : "";
   if (!s) {
-    $("sc-corpo").replaceChildren(el("p", { textContent: "Per questo obiettivo le schede pronte non sono ancora disponibili: per ora ci sono solo quelle per il dimagrimento. Chiedi a un istruttore Juta." }));
+    $("sc-corpo").replaceChildren(el("p", { textContent: "Per queste risposte non c'è ancora una scheda pronta. Chiedi a un istruttore Juta." }));
     return;
   }
   const parti = [avvisoScheda(), el("p", { textContent: s.note }), el("p", { className: "nota", textContent: s.nota_cardio })];

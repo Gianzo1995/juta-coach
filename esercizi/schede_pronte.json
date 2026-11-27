@@ -1,6 +1,6 @@
 {
-  "versione": "0.1-prova",
-  "descrizione": "Schede pronte Juta – prima tranche (solo dimagrimento) da far controllare agli istruttori.",
+  "versione": "0.2-prova",
+  "descrizione": "Schede pronte Juta: 30 schede (5 obiettivi × 3 livelli × 2/3 giorni), da far controllare agli istruttori.",
   "avviso": "Scheda di esempio: chiedi a un istruttore Juta prima di iniziare",
   "domande": [
     {
@@ -948,6 +948,3147 @@
               "ripetizioni": "40\"",
               "recupero": "1'30\"",
               "nota": "Circuito: 40\" lavoro / 20\" pausa, 1'30\" tra un giro e l'altro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAS-L1-2G",
+      "obiettivo": "massa",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 2,
+      "titolo": "Massa – Base – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Carico che permette di chiudere le ripetizioni con 2 di riserva; quando arrivi al numero più alto in tutte le serie, aumenta il peso.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "BIC-031",
+              "nome": "Curl alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "TRI-033",
+              "nome": "Tricep extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-047",
+              "nome": "Hack squat",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-058",
+              "nome": "Chest press inclinata alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-051",
+              "nome": "Leg extension",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEL-018",
+              "nome": "Alzate laterali alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "POL-010",
+              "nome": "Calf raise in piedi alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAS-L1-3G",
+      "obiettivo": "massa",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 3,
+      "titolo": "Massa – Base – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Carico che permette di chiudere le ripetizioni con 2 di riserva; quando arrivi al numero più alto in tutte le serie, aumenta il peso.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-058",
+              "nome": "Chest press inclinata alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-060",
+              "nome": "Pectoral machine",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEL-018",
+              "nome": "Alzate laterali alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "TRI-033",
+              "nome": "Tricep extension alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-038",
+              "nome": "High row alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEP-011",
+              "nome": "Pectoral machine inversa",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "BIC-031",
+              "nome": "Curl alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-051",
+              "nome": "Leg extension",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "60\""
+            },
+            {
+              "id": "POL-010",
+              "nome": "Calf raise in piedi alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAS-L2-2G",
+      "obiettivo": "massa",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 2,
+      "titolo": "Massa – Intermedio – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri. 2 giornate: corpo intero; 3 giornate: spinta / tirata / gambe.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-027",
+              "nome": "Squat al multipower",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "BIC-013",
+              "nome": "Curl con manubri",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "TRI-023",
+              "nome": "Pushdown con corda",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-036",
+              "nome": "Panca inclinata con manubri",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 4,
+              "ripetizioni": "8-10 per braccio",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "BIC-016",
+              "nome": "Hammer curl",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "TRI-016",
+              "nome": "Estensione sopra la testa con manubrio",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAS-L2-3G",
+      "obiettivo": "massa",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 3,
+      "titolo": "Massa – Intermedio – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri. 2 giornate: corpo intero; 3 giornate: spinta / tirata / gambe.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-036",
+              "nome": "Panca inclinata con manubri",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-039",
+              "nome": "Croci su panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "TRI-023",
+              "nome": "Pushdown con corda",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 4,
+              "ripetizioni": "8-10 per braccio",
+              "recupero": "90\""
+            },
+            {
+              "id": "DOR-026",
+              "nome": "Pulley basso",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "60\""
+            },
+            {
+              "id": "BIC-013",
+              "nome": "Curl con manubri",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "BIC-016",
+              "nome": "Hammer curl",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-027",
+              "nome": "Squat al multipower",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 4,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "QUA-036",
+              "nome": "Bulgarian split squat con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "90\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "POL-007",
+              "nome": "Calf raise con manubri",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAS-L3-2G",
+      "obiettivo": "massa",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 2,
+      "titolo": "Massa – Avanzato – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi, con drop set e rest-pause sull'ultima serie dove indicato. 2 giornate: parte alta / gambe; 3 giornate: spinta / tirata / gambe.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "PET-012",
+              "nome": "Panca piana con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-004",
+              "nome": "Rematore con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'"
+            },
+            {
+              "id": "DEA-008",
+              "nome": "Military press in piedi",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-050",
+              "nome": "Trazioni alla sbarra",
+              "serie": 3,
+              "ripetizioni": "max controllate",
+              "recupero": "2'"
+            },
+            {
+              "id": "PET-050",
+              "nome": "Croci ai cavi medi",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\"",
+              "nota": "Ultima serie: drop set (scala il carico del 20-30% e continua fino a cedimento tecnico)."
+            },
+            {
+              "id": "BIC-002",
+              "nome": "Curl con bilanciere",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "60\""
+            },
+            {
+              "id": "TRI-011",
+              "nome": "French press con EZ",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "60\"",
+              "nota": "Ultima serie: rest-pause (15\" di pausa e altre ripetizioni fino a cedimento tecnico)."
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "FEM-003",
+              "nome": "Stacco rumeno con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "GLU-008",
+              "nome": "Hip thrust con bilanciere",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "QUA-036",
+              "nome": "Bulgarian split squat con manubri",
+              "serie": 3,
+              "ripetizioni": "8 per gamba",
+              "recupero": "90\""
+            },
+            {
+              "id": "FEM-014",
+              "nome": "Leg curl sdraiato",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\"",
+              "nota": "Ultima serie: drop set (scala il carico del 20-30% e continua fino a cedimento tecnico)."
+            },
+            {
+              "id": "POL-010",
+              "nome": "Calf raise in piedi alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ADM-031",
+              "nome": "Crunch al cavo in ginocchio",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAS-L3-3G",
+      "obiettivo": "massa",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 3,
+      "titolo": "Massa – Avanzato – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi, con drop set e rest-pause sull'ultima serie dove indicato. 2 giornate: parte alta / gambe; 3 giornate: spinta / tirata / gambe.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "PET-012",
+              "nome": "Panca piana con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'"
+            },
+            {
+              "id": "PET-036",
+              "nome": "Panca inclinata con manubri",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEA-008",
+              "nome": "Military press in piedi",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'"
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\"",
+              "nota": "Ultima serie: drop set (scala il carico del 20-30% e continua fino a cedimento tecnico)."
+            },
+            {
+              "id": "PET-048",
+              "nome": "Croci ai cavi alti",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "TRI-022",
+              "nome": "Pushdown con barra",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\"",
+              "nota": "Ultima serie: rest-pause (15\" di pausa e altre ripetizioni fino a cedimento tecnico)."
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "DOR-050",
+              "nome": "Trazioni alla sbarra",
+              "serie": 4,
+              "ripetizioni": "max controllate",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-004",
+              "nome": "Rematore con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-026",
+              "nome": "Pulley basso",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "60\""
+            },
+            {
+              "id": "BIC-002",
+              "nome": "Curl con bilanciere",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "60\"",
+              "nota": "Ultima serie: rest-pause (15\" di pausa e altre ripetizioni fino a cedimento tecnico)."
+            },
+            {
+              "id": "BIC-016",
+              "nome": "Hammer curl",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "FEM-003",
+              "nome": "Stacco rumeno con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6-8",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "90\"",
+              "nota": "Ultima serie: drop set (scala il carico del 20-30% e continua fino a cedimento tecnico)."
+            },
+            {
+              "id": "GLU-008",
+              "nome": "Hip thrust con bilanciere",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "FEM-014",
+              "nome": "Leg curl sdraiato",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "POL-010",
+              "nome": "Calf raise in piedi alla macchina",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FOR-L1-2G",
+      "obiettivo": "forza",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 2,
+      "titolo": "Forza – Base – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Prime 2 settimane per imparare il movimento, poi aumenta il carico ogni settimana se la tecnica resta pulita.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-033",
+              "nome": "Lat pulldown alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "90\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-047",
+              "nome": "Hack squat",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-041",
+              "nome": "Trazioni assistite alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FOR-L1-3G",
+      "obiettivo": "forza",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 3,
+      "titolo": "Forza – Base – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Prime 2 settimane per imparare il movimento, poi aumenta il carico ogni settimana se la tecnica resta pulita.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-033",
+              "nome": "Lat pulldown alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "90\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-047",
+              "nome": "Hack squat",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-041",
+              "nome": "Trazioni assistite alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-046",
+              "nome": "Leg press orizzontale",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "PET-058",
+              "nome": "Chest press inclinata alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-038",
+              "nome": "High row alla macchina",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "TRI-032",
+              "nome": "Dip machine",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "2'"
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FOR-L2-2G",
+      "obiettivo": "forza",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 2,
+      "titolo": "Forza – Intermedio – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri. Carichi pesanti con 1-2 ripetizioni di riserva: mai fino al cedimento.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-027",
+              "nome": "Squat al multipower",
+              "serie": 5,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 5,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 4,
+              "ripetizioni": "6 per braccio",
+              "recupero": "2'"
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 3,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "ADM-016",
+              "nome": "Plank",
+              "serie": 3,
+              "ripetizioni": "30\"",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-043",
+              "nome": "Leg press 45°",
+              "serie": 5,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 4,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 4,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "GLU-017",
+              "nome": "Hip thrust al multipower",
+              "serie": 3,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "TOT-032",
+              "nome": "Farmer walk con manubri",
+              "serie": 3,
+              "ripetizioni": "30 m",
+              "recupero": "90\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FOR-L2-3G",
+      "obiettivo": "forza",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 3,
+      "titolo": "Forza – Intermedio – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri. Carichi pesanti con 1-2 ripetizioni di riserva: mai fino al cedimento.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-027",
+              "nome": "Squat al multipower",
+              "serie": 5,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 5,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 4,
+              "ripetizioni": "6 per braccio",
+              "recupero": "2'"
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "8",
+              "recupero": "90\""
+            },
+            {
+              "id": "ADM-016",
+              "nome": "Plank",
+              "serie": 3,
+              "ripetizioni": "30\"",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "PET-027",
+              "nome": "Panca piana al multipower",
+              "serie": 5,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 4,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 4,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "TRI-032",
+              "nome": "Dip machine",
+              "serie": 3,
+              "ripetizioni": "8",
+              "recupero": "90\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 4,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "GLU-017",
+              "nome": "Hip thrust al multipower",
+              "serie": 4,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "QUA-036",
+              "nome": "Bulgarian split squat con manubri",
+              "serie": 3,
+              "ripetizioni": "6 per gamba",
+              "recupero": "2'"
+            },
+            {
+              "id": "TOT-032",
+              "nome": "Farmer walk con manubri",
+              "serie": 3,
+              "ripetizioni": "30 m",
+              "recupero": "90\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FOR-L3-2G",
+      "obiettivo": "forza",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 2,
+      "titolo": "Forza – Avanzato – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Bilanciere sui fondamentali (squat, panca, stacco, military press). Serie pesanti con 1 ripetizione di riserva; carico concordato con l'istruttore.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "PET-012",
+              "nome": "Panca piana con bilanciere",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "DOR-004",
+              "nome": "Rematore con bilanciere",
+              "serie": 4,
+              "ripetizioni": "5",
+              "recupero": "2'"
+            },
+            {
+              "id": "ADM-021",
+              "nome": "Plank zavorrato",
+              "serie": 3,
+              "ripetizioni": "30\"",
+              "recupero": "90\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "GLU-011",
+              "nome": "Stacco da terra",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "DEA-008",
+              "nome": "Military press in piedi",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "DOR-054",
+              "nome": "Trazioni zavorrate",
+              "serie": 4,
+              "ripetizioni": "4-6",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "GLU-008",
+              "nome": "Hip thrust con bilanciere",
+              "serie": 3,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "TOT-032",
+              "nome": "Farmer walk con manubri",
+              "serie": 3,
+              "ripetizioni": "30 m",
+              "recupero": "2'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FOR-L3-3G",
+      "obiettivo": "forza",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 3,
+      "titolo": "Forza – Avanzato – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Bilanciere sui fondamentali (squat, panca, stacco, military press). Serie pesanti con 1 ripetizione di riserva; carico concordato con l'istruttore.",
+      "nota_cardio": "Riscaldamento 5-10 min e serie di avvicinamento a scelta dell'istruttore.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "PET-012",
+              "nome": "Panca piana con bilanciere",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "DOR-004",
+              "nome": "Rematore con bilanciere",
+              "serie": 4,
+              "ripetizioni": "5",
+              "recupero": "2'"
+            },
+            {
+              "id": "ADM-021",
+              "nome": "Plank zavorrato",
+              "serie": 3,
+              "ripetizioni": "30\"",
+              "recupero": "90\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "GLU-011",
+              "nome": "Stacco da terra",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "DEA-008",
+              "nome": "Military press in piedi",
+              "serie": 5,
+              "ripetizioni": "3-5",
+              "recupero": "3'"
+            },
+            {
+              "id": "DOR-054",
+              "nome": "Trazioni zavorrate",
+              "serie": 4,
+              "ripetizioni": "4-6",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "ADM-029",
+              "nome": "Ab wheel rollout",
+              "serie": 3,
+              "ripetizioni": "8-10",
+              "recupero": "90\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-021",
+              "nome": "Front squat",
+              "serie": 4,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "TRI-007",
+              "nome": "Panca presa stretta",
+              "serie": 4,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "FEM-003",
+              "nome": "Stacco rumeno con bilanciere",
+              "serie": 4,
+              "ripetizioni": "6",
+              "recupero": "2'"
+            },
+            {
+              "id": "DOR-007",
+              "nome": "Pendlay row",
+              "serie": 4,
+              "ripetizioni": "5",
+              "recupero": "2'30\""
+            },
+            {
+              "id": "TOT-032",
+              "nome": "Farmer walk con manubri",
+              "serie": 3,
+              "ripetizioni": "30 m",
+              "recupero": "2'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TON-L1-2G",
+      "obiettivo": "tonificazione",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 2,
+      "titolo": "Tonificazione e benessere – Base – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Carico moderato, movimento controllato: alla fine di ogni serie devono restarti 3 ripetizioni.",
+      "nota_cardio": "Cardio leggero 10-20 min a fine seduta (facoltativo), a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-046",
+              "nome": "Leg press orizzontale",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADD-007",
+              "nome": "Adductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-025",
+              "nome": "Torso rotation machine",
+              "serie": 2,
+              "ripetizioni": "12 per lato",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TON-L1-3G",
+      "obiettivo": "tonificazione",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 3,
+      "titolo": "Tonificazione e benessere – Base – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Solo macchinari. Carico moderato, movimento controllato: alla fine di ogni serie devono restarti 3 ripetizioni.",
+      "nota_cardio": "Cardio leggero 10-20 min a fine seduta (facoltativo), a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-046",
+              "nome": "Leg press orizzontale",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-056",
+              "nome": "Chest press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADD-007",
+              "nome": "Adductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-037",
+              "nome": "Shoulder press alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-025",
+              "nome": "Torso rotation machine",
+              "serie": 2,
+              "ripetizioni": "12 per lato",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-051",
+              "nome": "Leg extension",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-060",
+              "nome": "Pectoral machine",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-038",
+              "nome": "High row alla macchina",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-011",
+              "nome": "Pectoral machine inversa",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "60\""
+            },
+            {
+              "id": "POL-010",
+              "nome": "Calf raise in piedi alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TON-L2-2G",
+      "obiettivo": "tonificazione",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 2,
+      "titolo": "Tonificazione e benessere – Intermedio – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri; core a corpo libero. Ritmo regolare, recuperi brevi.",
+      "nota_cardio": "Cardio leggero 10-20 min a fine seduta (facoltativo), a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "GLU-018",
+              "nome": "Hip thrust con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "30\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-034",
+              "nome": "Affondi indietro con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-008",
+              "nome": "Plank laterale",
+              "serie": 3,
+              "ripetizioni": "20\" per lato",
+              "recupero": "30\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TON-L2-3G",
+      "obiettivo": "tonificazione",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 3,
+      "titolo": "Tonificazione e benessere – Intermedio – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e manubri; core a corpo libero. Ritmo regolare, recuperi brevi.",
+      "nota_cardio": "Cardio leggero 10-20 min a fine seduta (facoltativo), a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "GLU-018",
+              "nome": "Hip thrust con manubrio",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "30\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-034",
+              "nome": "Affondi indietro con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEA-018",
+              "nome": "Lento con manubri seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-008",
+              "nome": "Plank laterale",
+              "serie": 3,
+              "ripetizioni": "20\" per lato",
+              "recupero": "30\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "QUA-037",
+              "nome": "Step-up con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "60\""
+            },
+            {
+              "id": "PET-036",
+              "nome": "Panca inclinata con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-026",
+              "nome": "Pulley basso",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "GLU-001",
+              "nome": "Ponte glutei",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-016",
+              "nome": "Plank",
+              "serie": 3,
+              "ripetizioni": "30\"",
+              "recupero": "30\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TON-L3-2G",
+      "obiettivo": "tonificazione",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 2,
+      "titolo": "Tonificazione e benessere – Avanzato – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi, con superserie. Carico medio, tecnica sempre pulita.",
+      "nota_cardio": "Cardio leggero 10-20 min a fine seduta (facoltativo), a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-045",
+              "nome": "Rematore al TRX",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "GLU-008",
+              "nome": "Hip thrust con bilanciere",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "60\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "ADM-020",
+              "nome": "Plank up-down",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "FEM-003",
+              "nome": "Stacco rumeno con bilanciere",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-035",
+              "nome": "Affondi camminati con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEA-019",
+              "nome": "Lento con manubri in piedi",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "ABD-008",
+              "nome": "Camminata laterale con elastico",
+              "serie": 3,
+              "ripetizioni": "12 passi per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TON-L3-3G",
+      "obiettivo": "tonificazione",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 3,
+      "titolo": "Tonificazione e benessere – Avanzato – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi, con superserie. Carico medio, tecnica sempre pulita.",
+      "nota_cardio": "Cardio leggero 10-20 min a fine seduta (facoltativo), a scelta dell'istruttore: non è nel catalogo esercizi.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "QUA-016",
+              "nome": "Squat con bilanciere",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "90\""
+            },
+            {
+              "id": "PET-030",
+              "nome": "Panca piana con manubri",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-045",
+              "nome": "Rematore al TRX",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "GLU-008",
+              "nome": "Hip thrust con bilanciere",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEL-005",
+              "nome": "Alzate laterali con manubri",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "60\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "ADM-020",
+              "nome": "Plank up-down",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "FEM-003",
+              "nome": "Stacco rumeno con bilanciere",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-035",
+              "nome": "Affondi camminati con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEA-019",
+              "nome": "Lento con manubri in piedi",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "ABD-008",
+              "nome": "Camminata laterale con elastico",
+              "serie": 3,
+              "ripetizioni": "12 passi per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "GLU-019",
+              "nome": "Kettlebell swing",
+              "serie": 4,
+              "ripetizioni": "15",
+              "recupero": "60\""
+            },
+            {
+              "id": "QUA-036",
+              "nome": "Bulgarian split squat con manubri",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "PET-001",
+              "nome": "Piegamenti sulle braccia",
+              "serie": 3,
+              "ripetizioni": "max controllate",
+              "recupero": "—",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "75\"",
+              "nota": "Superserie: i due esercizi uno dopo l'altro, recupero alla fine."
+            },
+            {
+              "id": "TOT-040",
+              "nome": "Farmer walk con kettlebell",
+              "serie": 3,
+              "ripetizioni": "30 m",
+              "recupero": "60\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "30\""
+            },
+            {
+              "id": "OBL-008",
+              "nome": "Plank laterale",
+              "serie": 3,
+              "ripetizioni": "30\" per lato",
+              "recupero": "30\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POS-L1-2G",
+      "obiettivo": "postura",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 2,
+      "titolo": "Postura e mobilità – Base – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e cavi. Lento e controllato (2\" in discesa, 1\" fermo), postura curata in ogni ripetizione.",
+      "nota_cardio": "Mobilità e allungamento a fine seduta (10 min) guidati dall'istruttore: gli esercizi di stretching non sono ancora nel catalogo.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-011",
+              "nome": "Pectoral machine inversa",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "DOR-033",
+              "nome": "Lat pulldown alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-031",
+              "nome": "Pulldown a braccia tese",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "45\""
+            },
+            {
+              "id": "QUA-046",
+              "nome": "Leg press orizzontale",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POS-L1-3G",
+      "obiettivo": "postura",
+      "livello": 1,
+      "livello_nome": "Base",
+      "giorni": 3,
+      "titolo": "Postura e mobilità – Base – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari e cavi. Lento e controllato (2\" in discesa, 1\" fermo), postura curata in ogni ripetizione.",
+      "nota_cardio": "Mobilità e allungamento a fine seduta (10 min) guidati dall'istruttore: gli esercizi di stretching non sono ancora nel catalogo.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "DOR-035",
+              "nome": "Rematore alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-011",
+              "nome": "Pectoral machine inversa",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "GLU-025",
+              "nome": "Hip thrust alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "ABD-006",
+              "nome": "Abductor machine",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "DOR-033",
+              "nome": "Lat pulldown alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-031",
+              "nome": "Pulldown a braccia tese",
+              "serie": 3,
+              "ripetizioni": "12-15",
+              "recupero": "45\""
+            },
+            {
+              "id": "QUA-046",
+              "nome": "Leg press orizzontale",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-016",
+              "nome": "Leg curl seduto",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-033",
+              "nome": "Crunch alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "DOR-038",
+              "nome": "High row alla macchina",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-012",
+              "nome": "Pectoral inversa unilaterale",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADD-007",
+              "nome": "Adductor machine",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "OBL-021",
+              "nome": "Woodchop al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "POL-011",
+              "nome": "Calf raise seduto alla macchina",
+              "serie": 2,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "LOM-012",
+              "nome": "Back extension alla macchina",
+              "serie": 2,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POS-L2-2G",
+      "obiettivo": "postura",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 2,
+      "titolo": "Postura e mobilità – Intermedio – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari, manubri, corpo libero ed elastico. Controllo del movimento prima del carico.",
+      "nota_cardio": "Mobilità e allungamento a fine seduta (10 min) guidati dall'istruttore: gli esercizi di stretching non sono ancora nel catalogo.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "LOM-004",
+              "nome": "Bird dog",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "GLU-001",
+              "nome": "Ponte glutei",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "45\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-005",
+              "nome": "Alzate posteriori su panca inclinata",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "45\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-013",
+              "nome": "Pull-apart con elastico",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "30\""
+            },
+            {
+              "id": "OBL-008",
+              "nome": "Plank laterale",
+              "serie": 3,
+              "ripetizioni": "20\" per lato",
+              "recupero": "30\""
+            },
+            {
+              "id": "ABD-002",
+              "nome": "Clamshell",
+              "serie": 2,
+              "ripetizioni": "12 per lato",
+              "recupero": "30\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POS-L2-3G",
+      "obiettivo": "postura",
+      "livello": 2,
+      "livello_nome": "Intermedio",
+      "giorni": 3,
+      "titolo": "Postura e mobilità – Intermedio – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Macchinari, manubri, corpo libero ed elastico. Controllo del movimento prima del carico.",
+      "nota_cardio": "Mobilità e allungamento a fine seduta (10 min) guidati dall'istruttore: gli esercizi di stretching non sono ancora nel catalogo.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "LOM-004",
+              "nome": "Bird dog",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-024",
+              "nome": "Dead bug",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            },
+            {
+              "id": "GLU-001",
+              "nome": "Ponte glutei",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "45\""
+            },
+            {
+              "id": "DOR-012",
+              "nome": "Rematore con manubrio a un braccio",
+              "serie": 3,
+              "ripetizioni": "12 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-005",
+              "nome": "Alzate posteriori su panca inclinata",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "45\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "FEM-007",
+              "nome": "Stacco rumeno con manubri",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DOR-020",
+              "nome": "Lat machine avanti",
+              "serie": 3,
+              "ripetizioni": "10-12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-013",
+              "nome": "Pull-apart con elastico",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "30\""
+            },
+            {
+              "id": "OBL-008",
+              "nome": "Plank laterale",
+              "serie": 3,
+              "ripetizioni": "20\" per lato",
+              "recupero": "30\""
+            },
+            {
+              "id": "ABD-002",
+              "nome": "Clamshell",
+              "serie": 2,
+              "ripetizioni": "12 per lato",
+              "recupero": "30\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "TOT-008",
+              "nome": "Inchworm",
+              "serie": 3,
+              "ripetizioni": "8",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADD-004",
+              "nome": "Cossack squat",
+              "serie": 3,
+              "ripetizioni": "6 per lato",
+              "recupero": "60\""
+            },
+            {
+              "id": "GLU-002",
+              "nome": "Ponte glutei monopodalico",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "45\""
+            },
+            {
+              "id": "DOR-026",
+              "nome": "Pulley basso",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "LOM-001",
+              "nome": "Superman",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "45\""
+            },
+            {
+              "id": "OBL-019",
+              "nome": "Pallof isometrico",
+              "serie": 3,
+              "ripetizioni": "20\" per lato",
+              "recupero": "30\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POS-L3-2G",
+      "obiettivo": "postura",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 2,
+      "titolo": "Postura e mobilità – Avanzato – 2 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi: esercizi di controllo, stabilità e carichi portati.",
+      "nota_cardio": "Mobilità e allungamento a fine seduta (10 min) guidati dall'istruttore: gli esercizi di stretching non sono ancora nel catalogo.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "TOT-034",
+              "nome": "Turkish get-up",
+              "serie": 3,
+              "ripetizioni": "2 per lato",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "8",
+              "recupero": "75\"",
+              "nota": "Pausa di 2\" in basso."
+            },
+            {
+              "id": "FEM-008",
+              "nome": "Stacco rumeno a una gamba con manubri",
+              "serie": 3,
+              "ripetizioni": "8 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "DOR-045",
+              "nome": "Rematore al TRX",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "TOT-039",
+              "nome": "Halo con kettlebell",
+              "serie": 2,
+              "ripetizioni": "6 per verso",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-022",
+              "nome": "Hollow body hold",
+              "serie": 3,
+              "ripetizioni": "20-30\"",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "ADD-005",
+              "nome": "Cossack squat con kettlebell",
+              "serie": 3,
+              "ripetizioni": "6 per lato",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEA-029",
+              "nome": "Bottoms-up press",
+              "serie": 3,
+              "ripetizioni": "8 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "TOT-033",
+              "nome": "Camminata con manubri sopra la testa",
+              "serie": 3,
+              "ripetizioni": "20 m",
+              "recupero": "75\""
+            },
+            {
+              "id": "DOR-057",
+              "nome": "Trazioni scapolari",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "60\""
+            },
+            {
+              "id": "TOT-010",
+              "nome": "Hindu push-up",
+              "serie": 3,
+              "ripetizioni": "8",
+              "recupero": "60\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POS-L3-3G",
+      "obiettivo": "postura",
+      "livello": 3,
+      "livello_nome": "Avanzato",
+      "giorni": 3,
+      "titolo": "Postura e mobilità – Avanzato – 3 giorni",
+      "durata_settimane": 6,
+      "note": "Tutti gli attrezzi: esercizi di controllo, stabilità e carichi portati.",
+      "nota_cardio": "Mobilità e allungamento a fine seduta (10 min) guidati dall'istruttore: gli esercizi di stretching non sono ancora nel catalogo.",
+      "giornate": [
+        {
+          "nome": "A",
+          "esercizi": [
+            {
+              "id": "TOT-034",
+              "nome": "Turkish get-up",
+              "serie": 3,
+              "ripetizioni": "2 per lato",
+              "recupero": "90\""
+            },
+            {
+              "id": "QUA-030",
+              "nome": "Goblet squat con manubrio",
+              "serie": 3,
+              "ripetizioni": "8",
+              "recupero": "75\"",
+              "nota": "Pausa di 2\" in basso."
+            },
+            {
+              "id": "FEM-008",
+              "nome": "Stacco rumeno a una gamba con manubri",
+              "serie": 3,
+              "ripetizioni": "8 per gamba",
+              "recupero": "75\""
+            },
+            {
+              "id": "DOR-045",
+              "nome": "Rematore al TRX",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-008",
+              "nome": "Face pull",
+              "serie": 3,
+              "ripetizioni": "15",
+              "recupero": "45\""
+            },
+            {
+              "id": "TOT-039",
+              "nome": "Halo con kettlebell",
+              "serie": 2,
+              "ripetizioni": "6 per verso",
+              "recupero": "45\""
+            },
+            {
+              "id": "ADM-022",
+              "nome": "Hollow body hold",
+              "serie": 3,
+              "ripetizioni": "20-30\"",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "B",
+          "esercizi": [
+            {
+              "id": "ADD-005",
+              "nome": "Cossack squat con kettlebell",
+              "serie": 3,
+              "ripetizioni": "6 per lato",
+              "recupero": "75\""
+            },
+            {
+              "id": "DEA-029",
+              "nome": "Bottoms-up press",
+              "serie": 3,
+              "ripetizioni": "8 per braccio",
+              "recupero": "60\""
+            },
+            {
+              "id": "TOT-033",
+              "nome": "Camminata con manubri sopra la testa",
+              "serie": 3,
+              "ripetizioni": "20 m",
+              "recupero": "75\""
+            },
+            {
+              "id": "DOR-057",
+              "nome": "Trazioni scapolari",
+              "serie": 3,
+              "ripetizioni": "10",
+              "recupero": "60\""
+            },
+            {
+              "id": "TOT-010",
+              "nome": "Hindu push-up",
+              "serie": 3,
+              "ripetizioni": "8",
+              "recupero": "60\""
+            },
+            {
+              "id": "OBL-018",
+              "nome": "Pallof press al cavo",
+              "serie": 3,
+              "ripetizioni": "10 per lato",
+              "recupero": "45\""
+            }
+          ]
+        },
+        {
+          "nome": "C",
+          "esercizi": [
+            {
+              "id": "TOT-008",
+              "nome": "Inchworm",
+              "serie": 3,
+              "ripetizioni": "6",
+              "recupero": "45\""
+            },
+            {
+              "id": "GLU-005",
+              "nome": "Hip thrust monopodalico",
+              "serie": 3,
+              "ripetizioni": "10 per gamba",
+              "recupero": "60\""
+            },
+            {
+              "id": "DEP-017",
+              "nome": "Croci inverse al TRX",
+              "serie": 3,
+              "ripetizioni": "12",
+              "recupero": "45\""
+            },
+            {
+              "id": "TOT-007",
+              "nome": "Bear crawl",
+              "serie": 3,
+              "ripetizioni": "20 m",
+              "recupero": "60\""
+            },
+            {
+              "id": "OBL-015",
+              "nome": "Suitcase carry",
+              "serie": 3,
+              "ripetizioni": "20 m per lato",
+              "recupero": "60\""
+            },
+            {
+              "id": "AVA-001",
+              "nome": "Appeso alla sbarra",
+              "serie": 3,
+              "ripetizioni": "20-30\"",
+              "recupero": "60\""
             }
           ]
         }
