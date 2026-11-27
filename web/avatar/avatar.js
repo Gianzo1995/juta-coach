@@ -65,15 +65,44 @@ function creaRig(gltf) {
     R.punta(a, b, E.clone().sub(S));
     R.punta(b, c, T.clone().sub(wp(b)));
   };
-  R.ik = (l, T, polo) => R.ik2(l + "Arm", l + "ForeArm", l + "Hand", T, polo);
+  // gomito: il braccio ruota sul proprio asse (come fa la spalla vera) finché la cerniera del gomito sta nel piano
+  // in cui il gomito si piega; così il gomito si piega sempre in avanti, mai al contrario o di lato.
+  // Con il braccio quasi dritto la cerniera non conta: la correzione sfuma (da 4° a 16° di piega).
+  const cerniera0 = {};
+  ["Left", "Right"].forEach(l => { const a0 = pRiposo[l + "ForeArm"].clone().sub(pRiposo[l + "Arm"]).normalize(), n0 = V(0, 0, 1);
+    cerniera0[l] = a0.clone().cross(n0.addScaledVector(a0, -n0.dot(a0))).normalize(); });
+  // polo = da che parte punta il gomito (come nell'IK): decide la cerniera anche a braccio dritto, senza salti.
+  // Senza polo la cerniera si ricava dalla piega e la correzione sfuma a braccio quasi dritto (da 4° a 16° di piega).
+  R.allinea = (l, polo) => {
+    const S = wp(l + "Arm"), E = wp(l + "ForeArm"), W = wp(l + "Hand"), u = E.clone().sub(S).normalize(), f = W.clone().sub(E).normalize();
+    let D, peso = 1;
+    if (polo) { const dir = W.clone().sub(S).normalize(), p = polo.clone().addScaledVector(dir, -polo.dot(dir)); if (p.lengthSq() < 1e-8) return; D = p.normalize().cross(dir).normalize(); }
+    else { peso = Math.min(1, Math.max(0, (u.angleTo(f) - rad(4)) / rad(12))); if (peso <= 0) return; D = u.clone().cross(f).normalize(); }
+    const C = cerniera0[l].clone().applyQuaternion(wq(l + "Arm").multiply(qRiposo[l + "Arm"].clone().invert()));
+    C.addScaledVector(u, -C.dot(u)).normalize();
+    const ang = Math.atan2(u.dot(C.clone().cross(D)), C.dot(D)) * peso;
+    R.ruota(l + "Arm", u, ang); R.punta(l + "ForeArm", l + "Hand", W.clone().sub(wp(l + "ForeArm")));
+  };
+  R.ik = (l, T, polo) => { R.ik2(l + "Arm", l + "ForeArm", l + "Hand", T, polo); R.allinea(l, polo); };
+  // rotazione dell'avambraccio (pronazione/supinazione): metà la fa l'avambraccio e metà il polso, come nel corpo vero,
+  // così la pelle non si attorciglia tutta in un punto. La mano resta esattamente dov'è.
+  R.ripartisci = l => {
+    const qH = wq(l + "Hand"), ax = wp(l + "Hand").sub(wp(l + "ForeArm")).normalize();
+    const dF = wq(l + "ForeArm").multiply(qRiposo[l + "ForeArm"].clone().invert()), dH = qH.clone().multiply(qRiposo[l + "Hand"].clone().invert());
+    const rel = dF.clone().invert().multiply(dH), a0 = pRiposo[l + "Hand"].clone().sub(pRiposo[l + "ForeArm"]).normalize();
+    const tw = 2 * Math.atan2(V(rel.x, rel.y, rel.z).dot(a0), rel.w);
+    R.ruota(l + "ForeArm", ax, tw / 2); R.setQ(l + "Hand", qH);
+  };
   // come ik, ma il gomito si sceglie tra tutte le posizioni possibili: quella con il costo più basso, costo(E) con E = gomito
   R.ikScegli = (l, T, costo) => {
     const S = wp(l + "Arm"), d = T.clone().sub(S), L = Math.max(Math.abs(la - lf) + .001, Math.min(d.length(), la + lf - .001)), dir = d.clone().normalize();
     const co = Math.max(-1, Math.min(1, (la * la + L * L - lf * lf) / (2 * la * L))), C = S.clone().addScaledVector(dir, la * co), r = la * Math.sqrt(1 - co * co);
     const u = Math.abs(dir.y) < .9 ? V(0, 1, 0).cross(dir).normalize() : V(1, 0, 0).cross(dir).normalize(), w = dir.clone().cross(u);
-    let best = null, bc = Infinity;
-    for (let i = 0; i < 96; i++) { const f = i / 96 * Math.PI * 2, E = C.clone().addScaledVector(u, r * Math.cos(f)).addScaledVector(w, r * Math.sin(f));
-      const c = costo(E); if (c < bc) { bc = c; best = E; } }
+    let best = null, bc = Infinity, fb = 0;
+    const prova = f => { const E = C.clone().addScaledVector(u, r * Math.cos(f)).addScaledVector(w, r * Math.sin(f)), c = costo(E); if (c < bc) { bc = c; best = E; fb = f; } };
+    for (let i = 0; i < 96; i++) prova(i / 96 * Math.PI * 2);
+    // rifinitura attorno al migliore: niente piccoli salti del gomito tra un fotogramma e l'altro
+    const f0 = fb; for (let i = -20; i <= 20; i++) prova(f0 + i / 20 * Math.PI * 2 / 96);
     R.ik(l, T, best.sub(C));
   };
   R.gamba = (l, T, polo) => { R.ik2(l + "UpLeg", l + "Leg", l + "Foot", T, polo); };
@@ -91,7 +120,7 @@ function creaRig(gltf) {
     let pn = R.palmo(l); const f = fdir.clone().normalize();
     const p1 = pn.clone().addScaledVector(f, -pn.dot(f)).normalize(), p2 = nrm.clone().addScaledVector(f, -nrm.dot(f)).normalize();
     R.setQ(l + "Hand", new THREE.Quaternion().setFromUnitVectors(p1, p2).multiply(wq(l + "Hand")));
-    if (!chiusa) return;
+    if (!chiusa) { R.ripartisci(l); return; }
     pn = R.palmo(l);
     const piega = { Index: [1.25, 1.45, .9], Middle: [1.3, 1.5, .9], Ring: [1.3, 1.5, .9], Pinky: [1.3, 1.45, .9], Thumb: [.35, .5, .4] };
     // asse di piegatura fisso (di traverso alla mano): se lo si ricalcola dopo la prima falange diventa casuale
@@ -100,6 +129,7 @@ function creaRig(gltf) {
       const n = l + "Hand" + d + i, dd = wp(l + "Hand" + d + (i + 1)).sub(wp(n)).normalize();
       R.ruota(n, d === "Thumb" ? V().crossVectors(dd, pn).normalize() : asse, piega[d][i - 1]);
     }
+    R.ripartisci(l);
   };
   return R;
 }
@@ -143,7 +173,7 @@ SCHEMI.accosciata = (R, par, scena) => {
   const tibiaMax = par.tibia ?? 34;
   const prof = par.profondita ?? 87, busto = par.inclinazione_busto ?? 44;
   const su = a => V(0, Math.cos(a), Math.sin(a)), dietro = a => V(0, Math.sin(a), -Math.cos(a));
-  const sulBil = (n, a) => n.clone().addScaledVector(su(a), -.075).addScaledVector(dietro(a), .075);
+  const sulBil = (n, a) => n.clone().addScaledVector(su(a), -.065).addScaledVector(dietro(a), .116);   // sbarra appoggiata sui trapezi, appena sotto la base del collo
   const HjR = P.LeftUpLeg.clone().add(P.RightUpLeg).multiplyScalar(.5), bR = sulBil(P.Neck, 0);
   const Du = bR.y - HjR.y, Db = HjR.z - bR.z, RR = Math.hypot(Du, Db), PHI = Math.atan2(Db, Du);
   const bil = conBil ? bilanciere() : null; if (bil) scena.add(bil);
@@ -183,14 +213,18 @@ SCHEMI.accosciata = (R, par, scena) => {
         const bc = sulBil(R.wp("Neck"), a3); bil.position.copy(bc);
         const fd = su(a3).addScaledVector(dietro(a3), .2).normalize(), nm = dietro(a3).negate().addScaledVector(su(a3), .2).normalize();
         ["Left", "Right"].forEach(l => { const s = l === "Left" ? 1 : -1;
-          R.ik(l, bc.clone().add(V(s * (par.presa ?? .3), 0, 0)).addScaledVector(nm, -.034).addScaledVector(fd, -.07),
+          // la mano segue un po' l'inclinazione dell'avambraccio (che sale verso l'esterno): polso dritto, sbarra un po' di traverso nel palmo
+          const fdl = fd.clone().add(V(s * .45, 0, 0)).normalize();
+          R.ik(l, bc.clone().add(V(s * (par.presa ?? .3), 0, 0)).addScaledVector(nm, -.034).addScaledVector(fdl, -.07),
             su(a3).multiplyScalar(-.8).addScaledVector(dietro(a3), .6).add(V(s * .2, 0, 0)));
-          R.mano(l, fd, nm, true); });
+          R.mano(l, fdl, nm, true); });
       } else {
-        const b = rad(lerp(8, 90, Math.min(1, t * 1.2)));
+        // braccia avanti per l'equilibrio: salgono e si fermano dolcemente; gomiti quasi distesi (~176°), piegati nel verso giusto
+        const k = ease(Math.min(1, t * 1.2)), b = rad(lerp(8, 90, k)), xb = lerp(.22, .1, k);
         ["Left", "Right"].forEach(l => { const s = l === "Left" ? 1 : -1;
-          R.punta(l + "Arm", l + "ForeArm", V(s * lerp(.22, .1, t), -Math.cos(b), Math.sin(b)));
-          R.punta(l + "ForeArm", l + "Hand", V(s * lerp(.12, .04, t), -Math.cos(b + .12), Math.sin(b + .12))); });
+          R.punta(l + "Arm", l + "ForeArm", V(s * xb, -Math.cos(b), Math.sin(b)));
+          R.punta(l + "ForeArm", l + "Hand", V(s * (xb - .02), -Math.cos(b + .07), Math.sin(b + .07)));
+          R.allinea(l); });
       }
       gProf.visible = mostra && t > .8;
       gProf.imposta(V(-.35, pos.Left.K.y, (pos.Left.H.z + pos.Left.K.z) / 2), V(.35, pos.Left.K.y, (pos.Left.H.z + pos.Left.K.z) / 2));
@@ -215,7 +249,9 @@ SCHEMI.piegamenti = (R, par, scena) => {
     R.punta("Neck", "Head", V(0, Math.sin(th) + .22, Math.cos(th))); R.ruotaRiposo("Head", X, Math.PI / 2 - th - .12);   // testa in linea col busto, sguardo a terra poco avanti
     ["Left", "Right"].forEach(l => { const s = l === "Left" ? 1 : -1, D = U.clone().negate().add(V(-s * .012, 0, 0));
       R.punta(l + "UpLeg", l + "Leg", D); R.punta(l + "Leg", l + "Foot", D);
-      R.punta(l + "Foot", l + "ToeBase", V(0, -1, .75)); R.punta(l + "ToeBase", l + "Toe_End", V(0, -.04, 1)); });
+      // caviglia quasi neutra (piede perpendicolare alla gamba, appena in punta: ~15°), dita appoggiate a terra
+      R.punta(l + "Foot", l + "ToeBase", V(0, -Math.cos(th), Math.sin(th)).addScaledVector(U, Math.tan(rad(8))));
+      R.punta(l + "ToeBase", l + "Toe_End", V(0, -.04, 1)); });
     const tb = R.wp("LeftToeBase").add(R.wp("RightToeBase")).multiplyScalar(.5);
     R.sposta("Hips", R.wp("Hips").add(V(0, .028 - tb.y, -tb.z)));
     return R.wp("LeftArm");
@@ -336,9 +372,10 @@ SCHEMI.affondo = (R, par, scena) => {
     guide(v) { mostra = v; },
     posa(t) {
       R.azzera();
-      const u = Math.min(1, t / .38), w = Math.max(0, (t - .38) / .62), eu = ease(u), ew = ease(w);
+      // passo e discesa si sovrappongono un poco: il corpo comincia a scendere mentre il piede appoggia, senza fermarsi a metà
+      const u = Math.min(1, t / .38), w = Math.max(0, (t - .28) / .72), eu = ease(u), ew = ease(w);
       // piede davanti: avanza radente (al massimo ~3 cm da terra), poi resta a terra
-      const Af = Af0.clone().lerp(AfF, eu); Af.y += Math.sin(Math.PI * u) * .03;
+      const Af = Af0.clone().lerp(AfF, eu); Af.y += Math.sin(Math.PI * u) ** 2 * .03;   // si alza e si posa dolcemente
       // tallone dietro che si alza ruotando sulla punta
       const ht = rad(lerp(0, 38, ew)), lp = puntaB.clone().sub(Ab), ang = new THREE.Quaternion().setFromAxisAngle(X, ht);
       const AbT = puntaB.clone().sub(lp.clone().applyQuaternion(ang));
@@ -353,7 +390,7 @@ SCHEMI.affondo = (R, par, scena) => {
       busto(R, rad(lerp(1, 4, ew)), .3);
       // mani sui fianchi
       ["Left", "Right"].forEach(l => { const s = l === "Left" ? 1 : -1, hp = R.wp("Hips");
-        R.ik(l, V(s * .17, hp.y + .08, hp.z + .01), V(s, -.2, -.6)); R.mano(l, V(-s * .2, -1, .5).normalize(), V(-s, 0, 0), false); });
+        R.ik(l, V(s * .2, hp.y + .13, hp.z + .01), V(s, -.2, -.6)); R.mano(l, V(-s * .15, -.35, 1).normalize(), V(-s, 0, 0), false); });   // mani in vita, dita in avanti
       gGin.visible = mostra && t > .3;
     },
   };
@@ -375,7 +412,8 @@ SCHEMI.lento = (R, par, scena) => {
       R.azzera(); busto(R, rad(-1.5), 0);
       const sp = R.wp("LeftArm"), zW = MIDZ - .02 - .05 - sp.z;
       const alto = sp.y + Math.sqrt((R.braccia * .9993) ** 2 - (mezza - sp.x) ** 2 - zW * zW) + .0761;   // in alto braccia distese (~177°)
-      const y = lerp(1.46, alto, t), viso = Math.max(0, 1 - Math.abs(y - 1.62) / .2);
+      // verso l'alto il bilanciere rallenta: il gomito si distende in modo regolare, senza scatto finale
+      const y = lerp(1.46, alto, 1 - (1 - t) * (1 - t) * (1 - .35 * t)), viso = Math.max(0, 1 - Math.abs(y - 1.62) / .2);
       const z = y < 1.62 ? .1 : lerp(.1, MIDZ - .02, (y - 1.62) / (alto - 1.62));
       // la testa va appena indietro mentre il bilanciere passa davanti al viso
       R.ruota("Neck", X, -viso * .22); R.ruota("Head", X, -viso * .1);
@@ -438,7 +476,7 @@ SCHEMI.ponte = (R, par, scena) => {
       ["Left", "Right"].forEach(l => { const s = l === "Left" ? 1 : -1;
         R.gamba(l, V(s * FX, FY, FZ), V(s * .1, 1, .3)); R.setQ(l + "Foot", R.qRiposo[l + "Foot"]); R.setQ(l + "ToeBase", R.qRiposo[l + "ToeBase"]);
         const sp = R.wp(l + "Arm");
-        R.ik(l, V(s * .3, .045, sp.z + R.braccia * .9), V(0, 1, 0)); R.mano(l, V(0, -.05, 1), V(0, -1, 0), false); });
+        R.ik(l, V(s * .3, .045, sp.z + R.braccia * .975), V(0, -1, 0)); R.mano(l, V(0, -.05, 1), V(0, -1, 0), false); });   // braccia quasi distese a terra, gomito verso il pavimento
       const sh = R.wp("LeftArm"), kn = R.wp("LeftLeg");
       gLinea.imposta(V(.33, sh.y - .03, sh.z), V(.33, kn.y + (kn.y - sh.y) * .05, kn.z + (kn.z - sh.z) * .05));
       gLinea.visible = mostra && t > .7;
