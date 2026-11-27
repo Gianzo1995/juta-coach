@@ -73,7 +73,8 @@ def main():
     motore = (QUI / "motore.js").read_text(encoding="utf-8")
     corpo = (app.replace("/*__CATALOGO__*/", catalogo).replace("/*__MOTORE__*/", motore)
              .replace("/*__FONTI__*/", fonti_incorporate())
-             .replace("/*__SCHEDE__*/", "const SCHEDE_PRONTE = " + json.dumps(schede, ensure_ascii=False) + ";"))
+             .replace("/*__SCHEDE__*/", "const SCHEDE_PRONTE = " + json.dumps(schede, ensure_ascii=False) + ";")
+             .replace("/*__MIE_SCHEDE__*/", (QUI / "schede.js").read_text(encoding="utf-8")))   # "Le mie schede"
 
     # --- versione online ---
     sito = RADICE / "sito"

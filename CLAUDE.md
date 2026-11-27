@@ -200,9 +200,18 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
 - **Schede pronte e "Le mie schede" (27/11/2026)**: `esercizi/schede_pronte.json` (domande, avviso, schede; 30 schede:
   5 obiettivi × 3 livelli × 2/3 giorni, proposte dall'app e da far controllare agli istruttori; generate con uno script fuori dal repo).
   `costruisci.py` lo incorpora come `SCHEDE_PRONTE` e si ferma se un esercizio non è nel catalogo. In app: pulsanti in home,
-  vista `schede` (3 domande → proposta con avviso rosso → "Usa questa scheda" = copia in "Le mie schede"). Le mie schede:
-  localStorage `juta-mie-schede`, solo su quel browser; modifica serie/ripetizioni/recupero, togli/aggiungi esercizi,
-  nome, elimina; tocco sul nome → sceglie l'esercizio in home. Il catalogo non ha cardio né stretching/mobilità.
+  vista `schede` (3 domande → proposta con avviso rosso → "Usa questa scheda" = `JutaSchede.usaPronta`). Il catalogo non ha
+  cardio né stretching/mobilità.
+- **"Le mie schede" (`web/schede.js`, vista `mie-schede`)**: script normale inserito da `costruisci.py` al posto di
+  `/*__MIE_SCHEDE__*/`, avviato da app.html con `JutaSchede.avvia(api)`. Schede → giorni (aggiungi, rinomina, duplica,
+  sposta, elimina) → esercizi dal catalogo (ricerca + filtro per gruppo, frecce ▲▼, togli) → dettagli (serie, ripetizioni
+  come testo "10"/"8-10"/"30 s", kg, recupero in secondi, tempo proposto dalla `scheda.tempo` del catalogo, note).
+  Salvate solo sul telefono: localStorage `juta-schede` (`{versione: 1, schede: [...]}`, ripulite da `pulisci()` a ogni
+  lettura). Le schede della prima versione (`juta-mie-schede`, giornate A/B) vengono copiate una sola volta
+  (`juta-mie-schede-copiate`). Nessun `prompt/confirm`: fogli dal basso (`foglio()`). Codice senza funzioni recenti
+  (iPhone non nuovi). Prove: Playwright su `sito/` con viewport 375×667 (non nel repo).
+  Da fare: esporta/importa (file), "Inizia allenamento" (sequenza, live, timer di recupero, salta/indietro), storico
+  di carichi e ripetizioni fatte.
 - **Lombari (27/11/2026)**: 14 esercizi LOM (gruppo «Lombari»), 10 analizzabili (7 del catalogo + tenute LOM-002 superman
   isometrico, LOM-006 plank inverso, LOM-011 Sorensen hold, regole proposte dall'app). Iperestensioni LOM-007/008/009/010 e
   back extension su fitball LOM-013: anca con `angolo_orientato` [spalla, anca, ginocchio] (180 = in linea, >180 = piegati,

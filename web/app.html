@@ -202,6 +202,61 @@ canvas { display: block; width: 100%; height: 100%; }
 .lista-agg button { text-align: left; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
 .mia { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 .mia small { color: var(--muted); display: block; }
+/* ---------------- Le mie schede (web/schede.js) ---------------- */
+#schede { overflow-y: auto; }
+.sc-corpo { display: grid; gap: 14px; padding-block: 16px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 560px; margin: 0 auto; }
+.sc-intro { margin: 0; color: var(--muted); }
+.sc-grande { min-height: 56px; font-size: 18px; }
+.btn.primario.sc-grande { font-size: 22px; }
+.sc-lista { display: grid; gap: 8px; }
+.sc-riga { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.sc-riga:active { background: var(--panel-2); }
+.sc-riga-testo { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.sc-riga-testo b { font: 700 22px/1.1 var(--display); overflow-wrap: anywhere; }
+.sc-riga-testo small { color: var(--muted); font-size: 14px; }
+.sc-freccia { font-size: 30px; line-height: 1; color: var(--verde); }
+.sc-riga-doppia { display: flex; gap: 8px; align-items: stretch; }
+.sc-riga-doppia .sc-riga { flex: 1; min-width: 0; }
+.sc-altro { flex: none; width: 60px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 26px; font-weight: 700; color: var(--fg); }
+.sc-vuoto { display: grid; gap: 4px; text-align: center; background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 22px 16px; }
+.sc-vuoto b { font: 700 22px/1.1 var(--display); } .sc-vuoto span { color: var(--muted); }
+.sc-tratteggio { border-style: dashed; color: var(--verde); }
+.sc-rosso { border-color: var(--rosso); color: #ff8a8d; }
+.sc-in-fondo { display: grid; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sc-velo { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; }
+.sc-foglio { width: 100%; max-width: 560px; max-height: 88%; overflow-y: auto; background: var(--panel-2); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 18px 18px 0 0; padding: 18px 16px; padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
+.sc-foglio h2 { margin: 0; font: 700 26px/1.1 var(--display); overflow-wrap: anywhere; }
+.sc-foglio p { margin: 0; color: var(--muted); }
+.sc-foglio input { font: 500 18px/1.2 var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; width: 100%; }
+.sc-foglio input:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
+.sc-foglio-pulsanti { display: grid; gap: 8px; }
+.sc-foglio .btn.pericolo { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+.sc-annulla { color: var(--muted); }
+.sc-numero { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--panel-2); color: var(--verde); font: 700 16px/1 var(--display); }
+.sc-es { display: grid; gap: 6px; }
+.sc-es-comandi { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.sc-mini { min-height: 48px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 18px; color: var(--fg); }
+.sc-mini:disabled { opacity: .3; }
+.sc-mini-rosso { color: #ff8a8d; }
+.sc-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.sc-chips button { flex: none; min-height: 44px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+.sc-chips button[aria-pressed="true"] { background: var(--verde); color: #06150d; border-color: var(--verde); }
+.sc-voce { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.sc-voce .sc-riga-testo b { font: 600 17px/1.2 var(--body); }
+.sc-piu { flex: none; min-width: 48px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: rgba(47,191,113,.15); color: var(--verde); font: 700 20px/1 var(--display); }
+.sc-fatto { background: var(--verde) !important; color: #06150d; border: 0 !important; font-weight: 700; }
+.sc-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 360px) { .sc-griglia { grid-template-columns: 1fr; } }
+.sc-campo { display: grid; gap: 6px; }
+.sc-campo > span { font: 600 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sc-contatore { display: grid; grid-template-columns: 48px 1fr 48px; gap: 4px; }
+.sc-passo { min-height: 52px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; font: 700 24px/1 var(--display); color: var(--fg); }
+.sc-campo input, .sc-campo textarea { font: 600 18px/1.2 var(--body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; width: 100%; min-width: 0; text-align: center; }
+.sc-campo textarea { text-align: left; font-weight: 500; resize: vertical; }
+.sc-campo input:focus-visible, .sc-campo textarea:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
+.sc-avviso { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; max-width: 90%;
+  background: var(--fg); color: var(--bg); font-weight: 700; padding: 12px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
 @media (prefers-reduced-motion: reduce) { #stato { transition: none; } }
 </style>
 
@@ -272,6 +327,8 @@ canvas { display: block; width: 100%; height: 100%; }
   <div id="sc-corpo" class="corpo-come"></div>
 </section>
 
+<section id="mie-schede" class="vista" hidden></section>
+
 <section id="come" class="vista" hidden>
   <header class="testata">
     <button id="come-indietro">Indietro</button>
@@ -315,6 +372,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /*__CATALOGO__*/
 /*__MOTORE__*/
 /*__SCHEDE__*/
+/*__MIE_SCHEDE__*/
 const CATALOGO = costruisciCatalogo(CATALOGO_GREZZO);
 const ESERCIZI = CATALOGO.esercizi;              // config in uso (con le impostazioni scelte prima della serie)
 const ESERCIZI_BASE = JSON.parse(JSON.stringify(ESERCIZI));
@@ -423,7 +481,7 @@ const perf = { fps: 0, elab: 0, ritardo: null, tPrec: 0, fasi: null, modello: "f
 
 function mostraVista(nome) {
   vista = nome;
-  for (const v of ["inizio", "sessione", "revisione", "come", "schede"]) $(v).hidden = v !== nome;
+  for (const v of ["inizio", "sessione", "revisione", "come", "schede", "mie-schede"]) $(v).hidden = v !== nome;
 }
 function mostraErrore(e) {
   const testo = e?.name === "NotAllowedError" ? "Permesso fotocamera negato. Consentilo nelle impostazioni del browser per questo sito e riprova."
@@ -1598,16 +1656,12 @@ $("linea").addEventListener("pointerdown", e => {
 // ---------------- Schede pronte e "Le mie schede" ----------------
 // Le schede pronte arrivano da esercizi/schede_pronte.json (costruisci.py controlla che ogni esercizio sia nel catalogo).
 // Le schede del cliente restano solo su questo telefono (memoria del browser), niente viene inviato.
-const CHIAVE_MIE = "juta-mie-schede";
-let risposte = {}, schedaAperta = null, ritornoSchede = null;
-function leggiMie() { try { return JSON.parse(localStorage.getItem(CHIAVE_MIE) || "[]"); } catch { return memoriaMie; } }
-let memoriaMie = [];
-function salvaMie(lista) { memoriaMie = lista; try { localStorage.setItem(CHIAVE_MIE, JSON.stringify(lista)); } catch {} aggiornaContoMie(); }
-function aggiornaContoMie() { const n = leggiMie().length; $("b-mie-schede").textContent = n ? `Le mie schede (${n})` : "Le mie schede"; }
+let risposte = {}, ritornoSchede = null;
+function aggiornaContoMie() { const n = JutaSchede.conta(); $("b-mie-schede").textContent = n ? `Le mie schede (${n})` : "Le mie schede"; }
 function avvisoScheda() { return el("p", { className: "avviso-rosso", textContent: SCHEDE_PRONTE.avviso }); }
 function apriSchede(cosa) {
   mostraVista("schede");
-  if (cosa === "pronte") disegnaDomande(); else if (cosa === "mie") disegnaMie(); else disegnaMia(cosa);
+  disegnaDomande();
   $("schede").scrollTo(0, 0);
 }
 function disegnaDomande() {
@@ -1642,99 +1696,28 @@ function disegnaProposta() {
   const parti = [avvisoScheda(), el("p", { textContent: s.note }), el("p", { className: "nota", textContent: s.nota_cardio })];
   for (const g of s.giornate) {
     const giorno = el("div", { className: "giornata" }, el("h3", { textContent: "Giornata " + g.nome }));
-    for (const e of g.esercizi) giorno.append(rigaEsercizio(e, null));
+    for (const e of g.esercizi) giorno.append(rigaEsercizio(e));
     parti.push(giorno);
   }
   const usa = el("button", { className: "btn primario", textContent: "Usa questa scheda" });
-  usa.onclick = () => {
-    const copia = { id: "mia-" + Date.now(), da: s.id, nome: s.titolo, creata: new Date().toISOString().slice(0, 10),
-      note: s.note, nota_cardio: s.nota_cardio, giornate: JSON.parse(JSON.stringify(s.giornate)) };
-    salvaMie([copia, ...leggiMie()]);
-    disegnaMia(copia.id);
-  };
+  usa.onclick = () => { JutaSchede.usaPronta(s); aggiornaContoMie(); };
   parti.push(usa);
   $("sc-corpo").replaceChildren(...parti);
 }
-function disegnaMie() {
-  ritornoSchede = null;
-  const mie = leggiMie();
-  $("sc-titolo").textContent = "Le mie schede"; $("sc-sotto").textContent = mie.length ? `${mie.length} salvate su questo telefono` : "";
-  const parti = [];
-  if (!mie.length) parti.push(el("p", { textContent: "Non hai ancora schede. Scegline una tra le schede pronte e premi «Usa questa scheda»." }));
-  for (const m of mie) {
-    const b = el("button", { className: "mia" }, el("span", {}, el("b", { textContent: m.nome }), el("small", { textContent: `${m.giornate.length} giornate · creata il ${m.creata.split("-").reverse().join("/")}` })), el("span", { textContent: "›" }));
-    b.onclick = () => disegnaMia(m.id);
-    parti.push(b);
-  }
-  const p = el("button", { className: "btn", textContent: "Scegli una scheda pronta" });
-  p.onclick = disegnaDomande;
-  parti.push(p, el("p", { className: "nota", textContent: "Le schede restano solo in questo browser: se cambi telefono o cancelli i dati del sito vanno perse." }));
-  $("sc-corpo").replaceChildren(...parti);
-}
-function disegnaMia(id) {
-  ritornoSchede = disegnaMie; schedaAperta = id;
-  const mie = leggiMie(), m = mie.find(x => x.id === id);
-  if (!m) { disegnaMie(); return; }
-  const salva = () => salvaMie(mie);
-  $("sc-titolo").textContent = m.nome; $("sc-sotto").textContent = "Modifica e si salva da sola";
-  const nome = el("input", { className: "campo-nome", value: m.nome, ariaLabel: "Nome della scheda" });
-  nome.onchange = () => { m.nome = nome.value.trim() || m.nome; $("sc-titolo").textContent = m.nome; salva(); };
-  const parti = [];
-  if (m.da) parti.push(avvisoScheda());
-  parti.push(el("label", { className: "cerca" }, "Nome della scheda", nome));
-  if (m.note) parti.push(el("p", { textContent: m.note }));
-  if (m.nota_cardio) parti.push(el("p", { className: "nota", textContent: m.nota_cardio }));
-  m.giornate.forEach(g => {
-    const giorno = el("div", { className: "giornata" }, el("h3", { textContent: "Giornata " + g.nome }));
-    g.esercizi.forEach((e, i) => giorno.append(rigaEsercizio(e, {
-      cambia: (campo, valore) => { e[campo] = valore; salva(); },
-      togli: () => { g.esercizi.splice(i, 1); salva(); disegnaMia(id); } })));
-    const cerca = el("input", { className: "cerca-agg", type: "search", placeholder: "+ Aggiungi esercizio: cerca…", autocomplete: "off" });
-    const lista = el("div", { className: "lista-agg" });
-    cerca.oninput = () => {
-      const parole = normalizza(cerca.value).trim().split(/\s+/).filter(Boolean);
-      lista.replaceChildren();
-      if (!parole.length) return;
-      for (const v of CATALOGO.elenco.filter(v => parole.every(p => testoRicerca(v).includes(p))).slice(0, 6)) {
-        const b = el("button", { textContent: `${v.nome} · ${v.gruppo}` });
-        b.onclick = () => { g.esercizi.push({ id: v.id, nome: v.nome, serie: 3, ripetizioni: "12", recupero: "60\"" }); salva(); disegnaMia(id); };
-        lista.append(b);
-      }
-    };
-    giorno.append(cerca, lista);
-    parti.push(giorno);
-  });
-  const elimina = el("button", { className: "btn", textContent: "Elimina questa scheda" });
-  elimina.onclick = () => {
-    if (elimina.dataset.conferma) { salvaMie(mie.filter(x => x.id !== id)); disegnaMie(); return; }
-    elimina.dataset.conferma = "1"; elimina.textContent = "Tocca di nuovo per eliminarla";
-  };
-  parti.push(elimina);
-  $("sc-corpo").replaceChildren(...parti);
-}
-function rigaEsercizio(e, modifica) {
+function rigaEsercizio(e) {      // riga di sola lettura nella proposta delle schede pronte
   const v = VOCE_CATALOGO[e.id];
   const nome = el("button", { className: "link-es", textContent: v ? v.nome : e.nome });
   nome.onclick = () => { if (!v) return; scegli(e.id); mostraVista("inizio"); aggiornaInizio(); $("inizio").scrollTo(0, 0); };
-  const testa = el("div", { className: "titolo-es" }, nome);
-  const riga = el("div", { className: "riga-es" }, testa);
-  if (!modifica) {
-    riga.append(el("small", { textContent: `${e.serie} serie × ${e.ripetizioni} · recupero ${e.recupero}${e.nota ? " · " + e.nota : ""}` }));
-    return riga;
-  }
-  const x = el("button", { className: "x", textContent: "Togli", ariaLabel: "Togli " + (v ? v.nome : e.nome) });
-  x.onclick = modifica.togli; testa.append(x);
-  const campo = (etichetta, chiave) => {
-    const i = el("input", { value: String(e[chiave] ?? "") });
-    i.onchange = () => modifica.cambia(chiave, chiave === "serie" && /^\d+$/.test(i.value.trim()) ? Number(i.value) : i.value.trim());
-    return el("label", {}, etichetta, i);
-  };
-  riga.append(el("div", { className: "campi" }, campo("Serie", "serie"), campo("Ripetizioni", "ripetizioni"), campo("Recupero", "recupero")));
-  if (e.nota) riga.append(el("small", { textContent: e.nota }));
-  return riga;
+  return el("div", { className: "riga-es" }, el("div", { className: "titolo-es" }, nome),
+    el("small", { textContent: `${e.serie} serie × ${e.ripetizioni} · recupero ${e.recupero}${e.nota ? " · " + e.nota : ""}` }));
 }
 $("b-schede-pronte").addEventListener("click", () => apriSchede("pronte"));
-$("b-mie-schede").addEventListener("click", () => apriSchede("mie"));
+$("b-mie-schede").addEventListener("click", () => JutaSchede.apri());
+// "Le mie schede" (web/schede.js): schede > giorni > esercizi, salvate solo sul telefono
+JutaSchede.avvia({ $, mostraVista, catalogo: VOCE_CATALOGO, elenco: CATALOGO.elenco, normalizza, testoRicerca,
+  esci: () => { aggiornaContoMie(); mostraVista("inizio"); aggiornaInizio(); },
+  apriCome: id => apriCome(id, "mie-schede"),
+  apriPronte: () => apriSchede("pronte"), avvisoPronte: SCHEDE_PRONTE.avviso });
 $("sc-indietro").addEventListener("click", () => { if (ritornoSchede) ritornoSchede(); else { mostraVista("inizio"); aggiornaInizio(); } $("schede").scrollTo(0, 0); });
 aggiornaContoMie();
 
