@@ -92,7 +92,9 @@ def main():
     catalogo += "\nconst AVATAR_ESERCIZI = " + json.dumps(avatar, ensure_ascii=False) + ";"
     app = (QUI / "app.html").read_text(encoding="utf-8")
     motore = (QUI / "motore.js").read_text(encoding="utf-8")
+    schede = (QUI / "schede.js").read_text(encoding="utf-8")      # "Le mie schede"
     corpo = (app.replace("/*__CATALOGO__*/", catalogo).replace("/*__MOTORE__*/", motore)
+             .replace("/*__SCHEDE__*/", schede)
              .replace("/*__FONTI__*/", fonti_incorporate()))
 
     # --- versione online ---

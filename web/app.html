@@ -189,12 +189,51 @@ canvas { display: block; width: 100%; height: 100%; }
 .numeri b { display: block; font: 700 30px/1 var(--display); font-variant-numeric: tabular-nums; }
 .numeri span { font-size: 12px; color: var(--muted); }
 #ai { white-space: pre-wrap; background: var(--panel-2); border-radius: 10px; padding: 12px; margin: 0; }
+
+/* ---------------- Le mie schede (web/schede.js) ---------------- */
+.schede-tab { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.schede-tab button { background: transparent; border: 0; border-radius: 9px; padding: 14px 8px; font: 700 19px/1 var(--display); letter-spacing: .02em; color: var(--muted); }
+.schede-tab button[aria-pressed="true"] { background: var(--verde); color: #06150d; }
+#schede { overflow-y: auto; }
+.sc-corpo { display: grid; gap: 14px; padding-block: 16px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 560px; margin: 0 auto; }
+.sc-intro { margin: 0; color: var(--muted); }
+.sc-grande { min-height: 56px; font-size: 18px; }
+.btn.primario.sc-grande { font-size: 22px; }
+.sc-lista { display: grid; gap: 8px; }
+.sc-riga { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.sc-riga:active { background: var(--panel-2); }
+.sc-riga-testo { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.sc-riga-testo b { font: 700 22px/1.1 var(--display); overflow-wrap: anywhere; }
+.sc-riga-testo small { color: var(--muted); font-size: 14px; }
+.sc-freccia { font-size: 30px; line-height: 1; color: var(--verde); }
+.sc-riga-doppia { display: flex; gap: 8px; align-items: stretch; }
+.sc-riga-doppia .sc-riga { flex: 1; min-width: 0; }
+.sc-altro { flex: none; width: 60px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 26px; font-weight: 700; color: var(--fg); }
+.sc-vuoto { display: grid; gap: 4px; text-align: center; background: var(--panel); border: 1px dashed var(--line); border-radius: 12px; padding: 22px 16px; }
+.sc-vuoto b { font: 700 22px/1.1 var(--display); } .sc-vuoto span { color: var(--muted); }
+.sc-tratteggio { border-style: dashed; color: var(--verde); }
+.sc-rosso { border-color: var(--rosso); color: #ff8a8d; }
+.sc-in-fondo { display: grid; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sc-velo { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; }
+.sc-foglio { width: 100%; max-width: 560px; max-height: 88%; overflow-y: auto; background: var(--panel-2); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 18px 18px 0 0; padding: 18px 16px; padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; }
+.sc-foglio h2 { margin: 0; font: 700 26px/1.1 var(--display); overflow-wrap: anywhere; }
+.sc-foglio p { margin: 0; color: var(--muted); }
+.sc-foglio input { font: 500 18px/1.2 var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; width: 100%; }
+.sc-foglio input:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
+.sc-foglio-pulsanti { display: grid; gap: 8px; }
+.sc-foglio .btn.pericolo { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+.sc-annulla { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { #stato { transition: none; } }
 </style>
 
 <section id="inizio" class="vista">
   <div class="intro">
     <div class="marchio">Juta Health &amp; Fitness · Beta 0.9</div>
+    <nav id="schede-tab" class="schede-tab" aria-label="Sezioni" hidden>
+      <button type="button" aria-pressed="true">Esercizi</button>
+      <button type="button" id="b-schede" aria-pressed="false">Le mie schede</button>
+    </nav>
     <h1>Allenati con un <span>occhio in più</span></h1>
     <p>Appoggia il telefono a 2–3 metri e allenati: ti corregge a voce mentre ti muovi, poi rivedi la serie con il manichino che ti mostra la posizione giusta.</p>
     <div class="catalogo">
@@ -222,6 +261,8 @@ canvas { display: block; width: 100%; height: 100%; }
     <p class="nota">Le immagini restano sul telefono: niente viene inviato. Il video serve solo per la revisione e si cancella quando chiudi l'app. Prototipo: le soglie degli errori sono ancora da calibrare con gli istruttori.</p>
   </div>
 </section>
+
+<section id="schede" class="vista" hidden></section>
 
 <section id="sessione" class="vista" hidden>
   <header id="stato" data-colore="grigio" aria-live="polite"><p id="messaggio">Juta Coach</p></header>
@@ -289,6 +330,7 @@ canvas { display: block; width: 100%; height: 100%; }
 <script>
 /*__CATALOGO__*/
 /*__MOTORE__*/
+/*__SCHEDE__*/
 const CATALOGO = costruisciCatalogo(CATALOGO_GREZZO);
 const ESERCIZI = CATALOGO.esercizi;              // config in uso (con le impostazioni scelte prima della serie)
 const ESERCIZI_BASE = JSON.parse(JSON.stringify(ESERCIZI));
@@ -397,7 +439,7 @@ const perf = { fps: 0, elab: 0, ritardo: null, tPrec: 0, fasi: null, modello: "f
 
 function mostraVista(nome) {
   vista = nome;
-  for (const v of ["inizio", "sessione", "revisione", "come"]) $(v).hidden = v !== nome;
+  for (const v of ["inizio", "sessione", "revisione", "come", "schede"]) $(v).hidden = v !== nome;
 }
 function mostraErrore(e) {
   const testo = e?.name === "NotAllowedError" ? "Permesso fotocamera negato. Consentilo nelle impostazioni del browser per questo sito e riprova."
@@ -1604,6 +1646,11 @@ $("linea").addEventListener("pointerdown", e => {
 
 try { const salvato = localStorage.getItem("juta-esercizio"); if (salvato && VOCE_CATALOGO[salvato]) esercizio = salvato; } catch {}
 aggiornaInizio();
+// "Le mie schede" (web/schede.js): in prova, visibile solo dopo aver aperto l'indirizzo con ?schede=1
+if (JutaSchede.avvia({ $, mostraVista, esci: () => { mostraVista("inizio"); aggiornaInizio(); } })) {
+  $("schede-tab").hidden = false;
+  $("b-schede").addEventListener("click", () => JutaSchede.apri());
+}
 capacitaSample().then(c => { sampleOk = !!c; if (vista === "revisione" && rv.s && rv.sel < 0) mostraSchedaSerie(); });
 window.__juta = { rv, get sessione() { return sessione; }, get ultima() { return ultimaSessione; }, perf };
 </script>
