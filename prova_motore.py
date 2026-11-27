@@ -403,6 +403,23 @@ def posa_pullover(spalla, gomito=160.0, sollevamento=0.0):
     return posa
 
 
+def posa_iperestensione(anca, panca=45.0):
+    """Iperestensioni viste di lato. anca = angolo con il verso: 180 = corpo in linea, piu' di 180 = busto
+    piegato verso il basso, meno di 180 = oltre la linea. panca = inclinazione delle gambe (45 o 0 = orizzontale)."""
+    an = (600.0, 500.0)
+    g = math.radians(180 - panca)
+    gi = (an[0] + 180 * math.cos(g), an[1] + 180 * math.sin(g))
+    cv = (an[0] + 360 * math.cos(g), an[1] + 360 * math.sin(g))
+    b = math.radians(-panca + (anca - 180))
+    sp = (an[0] + 200 * math.cos(b), an[1] + 200 * math.sin(b))
+    pt = {"spalla": sp, "gomito": sp, "polso": sp, "anca": an, "ginocchio": gi, "caviglia": cv,
+          "tallone": cv, "punta": cv}
+    posa = punti_entrambi_lati(pt, vis_sx=0.95, vis_dx=0.4)
+    for n in ("naso", "naso_sx", "naso_dx"):
+        posa[n] = (sp[0] + 40 * math.cos(b), sp[1] + 40 * math.sin(b), 0.99)
+    return posa
+
+
 def ripetizione_fasi(fn_posa, inizio, fondo, discesa, pausa, salita, **extra_fondo):
     """Ripetizione a velocita' costante: discesa, fermo in basso, salita (in secondi), poi 1 s fermo in alto."""
     frames = []
@@ -785,6 +802,25 @@ def main():
     n = sum(e["tipo"] == "ripetizione" for e in ev)
     risultati.append(n == 1)
     print(f"{'OK ' if n == 1 else 'ERRORE'}  Flessioni laterali OBL-014 (carico a sinistra): {n} ripetizione (attesa 1, quella a sinistra)")
+
+    # Lombari: angolo dell'anca con il verso, "oltre la linea" in alto (LOM-007 sulla sosta prima della ripetizione,
+    # LOM-013 al punto di inversione) e tenuta Sorensen LOM-011
+    ip = lambda a, **kw: posa_iperestensione(a)
+    fr = ([ip(185.3)] * FPS + ripetizione_fasi(ip, 185.3, 260.4, 2, 1, 1)
+          + [ip(160.3)] * FPS + [ip(185.3)] * (FPS // 2) + ripetizione_fasi(ip, 185.3, 260.4, 2, 1, 1))
+    risultati.append(verifica("Iperestensioni LOM-007 (oltre la linea prima della 2a)", esegui(crea_analizzatore(es["LOM-007"]), fr),
+                              [[], ["iperestensione"]]))
+    fr = [ip(215.2)] * FPS + ripetizione_fasi(ip, 215.2, 178.3, 1, 1, 2) + ripetizione_fasi(ip, 215.2, 160.3, 1, 1, 2)
+    risultati.append(verifica("Back extension su fitball LOM-013", esegui(crea_analizzatore(es["LOM-013"]), fr),
+                              [[], ["iperestensione"]]))
+    so = lambda a, **kw: posa_iperestensione(a, panca=0)
+    ev = esegui(crea_analizzatore(es["LOM-011"]), tenuta(so, 260.4, 180.3, 8))
+    durate = [round(e["durata_s"]) for e in ev if e["tipo"] == "ripetizione"]
+    errori = [e["id"] for e in ev if e["tipo"] == "errore"]
+    ev2 = esegui(crea_analizzatore(es["LOM-011"]), tenuta(ip, 260.4, 180.3, 8))
+    ok = len(durate) == 1 and 7 <= durate[0] <= 9 and not errori and not any(e["tipo"] == "ripetizione" for e in ev2)
+    risultati.append(ok)
+    print(f"{'OK ' if ok else 'ERRORE'}  Sorensen LOM-011: tenuta {durate} s (attesa ~8), errori {errori}; busto inclinato non conta")
 
     # Ogni esercizio analizzabile deve girare senza bloccarsi su una posa completa (tutti i punti, naso con lato)
     bloccati = []

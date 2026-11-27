@@ -13431,5 +13431,483 @@
    "avviso_sicurezza": "Kettlebell sopra la testa mentre ci si piega: rischio per spalla e schiena. Solo con l'istruttore e carichi leggeri. L'app non lo analizza."
   },
   "motivo": "Non analizzato per scelta di sicurezza (note per il motore §5): avviso ben visibile."
+ },
+ {
+  "id": "LOM-001",
+  "imposta": {
+   "ripetizione.tolleranza_pausa": 3,
+   "errori.tenuta.misura": "pausa",
+   "errori.tenuta.minore_di": 1.0
+  },
+  "motivo": "'Tieni due secondi in alto': misurata direttamente la pausa in alto (almeno il 50% dei 2 s previsti), con tolleranza di 3° perché il movimento è piccolo."
+ },
+ {
+  "id": "LOM-002",
+  "imposta": {
+   "analizzabilita": "parziale",
+   "modalita": "isometrica",
+   "messaggio_posizione": "Camera a terra di lato, corpo intero visibile",
+   "messaggio_ok": "Ottima tenuta!",
+   "messaggio_tenuta": "Tieni, corpo lungo",
+   "misure": {
+    "braccia": {
+     "tipo": "angolo",
+     "punti": [
+      "anca",
+      "spalla",
+      "polso"
+     ]
+    }
+   },
+   "ripetizione": {
+    "misura": "busto",
+    "tenuta_minimo": 60,
+    "tenuta_massimo": 83,
+    "tenuta_anche": [
+     {
+      "misura": "braccia",
+      "minimo": 130
+     }
+    ]
+   },
+   "errori": [
+    {
+     "id": "troppo_alto",
+     "messaggio": "Allungati, non salire troppo",
+     "gravita": "giallo",
+     "momento": "durante",
+     "misura": "busto",
+     "minore_di": 66
+    }
+   ],
+   "testi_errori": {
+    "troppo_alto": {
+     "cosa_succede": "Durante la tenuta ti sollevi troppo in alto.",
+     "perche_conta": "Salire molto inarca la zona lombare senza far lavorare di più i muscoli.",
+     "come_correggere": "Allungati in avanti e indietro più che verso l'alto: petto staccato di circa 10 cm.",
+     "frase_da_ricordare": "Allungati, non salire."
+    }
+   },
+   "motivo": "Modalità isometrica: il cronometro parte con il petto staccato da terra (busto tra 60° e 83°) e le braccia distese oltre la testa. La differenza tra petto a terra e sollevato è di pochi gradi: affidabilità da verificare.",
+   "non_rilevabili": [
+    {
+     "errore": "Apnea",
+     "motivo": "Il respiro non è visibile."
+    },
+    {
+     "errore": "Testa all'indietro",
+     "motivo": "Il naso non basta a misurare il collo."
+    }
+   ]
+  },
+  "motivo": "Reso analizzabile con la modalità isometrica (richiesta del catalogo). Regole proposte dall'app, provate solo con movimenti simulati: da tarare in sala."
+ },
+ {
+  "id": "LOM-006",
+  "imposta": {
+   "analizzabilita": "parziale",
+   "modalita": "isometrica",
+   "messaggio_posizione": "Camera a terra di lato, corpo intero visibile",
+   "messaggio_ok": "Ottima tenuta!",
+   "messaggio_tenuta": "Tieni, bacino alto",
+   "misure": {
+    "corpo": {
+     "tipo": "angolo_orientato",
+     "punti": [
+      "spalla",
+      "anca",
+      "caviglia"
+     ],
+     "ancora": "caviglia"
+    },
+    "orizzontale": {
+     "tipo": "inclinazione",
+     "punti": [
+      "caviglia",
+      "spalla"
+     ]
+    },
+    "braccio": {
+     "tipo": "inclinazione",
+     "punti": [
+      "polso",
+      "spalla"
+     ]
+    }
+   },
+   "ripetizione": {
+    "misura": "corpo",
+    "tenuta_minimo": 150,
+    "tenuta_massimo": 210,
+    "tenuta_anche": [
+     {
+      "misura": "orizzontale",
+      "minimo": 45,
+      "massimo": 100
+     },
+     {
+      "misura": "braccio",
+      "minimo": 0,
+      "massimo": 40
+     }
+    ]
+   },
+   "errori": [
+    {
+     "id": "bacino_cede",
+     "messaggio": "Glutei stretti, bacino su",
+     "gravita": "giallo",
+     "momento": "durante",
+     "misura": "corpo",
+     "minore_di": 165
+    }
+   ],
+   "testi_errori": {
+    "bacino_cede": {
+     "cosa_succede": "Il bacino scende sotto la linea spalle-piedi.",
+     "perche_conta": "Glutei e schiena smettono di lavorare.",
+     "come_correggere": "Stringi i glutei e spingi il bacino verso l'alto finché spalle, anche e caviglie sono in linea.",
+     "frase_da_ricordare": "Glutei stretti, bacino su."
+    }
+   },
+   "motivo": "Modalità isometrica: il cronometro parte con il corpo quasi in linea, inclinato (non in piedi né sdraiati) e le braccia sotto le spalle.",
+   "non_rilevabili": [
+    {
+     "errore": "Spalle che salgono verso le orecchie",
+     "motivo": "Pochi centimetri, poco visibili di lato."
+    },
+    {
+     "errore": "Testa all'indietro",
+     "motivo": "Il naso non basta a misurare il collo."
+    }
+   ]
+  },
+  "motivo": "Reso analizzabile con la modalità isometrica (richiesta del catalogo). Regole proposte dall'app, provate solo con movimenti simulati: da tarare in sala."
+ },
+ {
+  "id": "LOM-007",
+  "imposta": {
+   "misure.anca": {
+    "tipo": "angolo_orientato",
+    "punti": [
+     "spalla",
+     "anca",
+     "ginocchio"
+    ],
+    "ancora": "ginocchio"
+   },
+   "ripetizione": {
+    "misura": "anca",
+    "direzione": "aumenta",
+    "posizione_iniziale": 200,
+    "inizio_movimento": 215
+   },
+   "errori": [
+    {
+     "id": "ampiezza",
+     "messaggio": "Scendi di più",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "anca",
+     "statistica": "massimo",
+     "minore_di": 235
+    },
+    {
+     "id": "troppo_veloce",
+     "messaggio": "Scendi lento, niente slancio",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "discesa",
+     "statistica": "massimo",
+     "minore_di": 0.8
+    },
+    {
+     "id": "iperestensione",
+     "messaggio": "Fermati in linea, non oltre",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "partenza",
+     "statistica": "minimo",
+     "minore_di": 165
+    }
+   ],
+   "testi_errori.iperestensione": {
+    "cosa_succede": "In alto vai oltre la linea del corpo e inarchi la schiena.",
+    "perche_conta": "Oltre la linea lavorano poco i muscoli e si carica la zona lombare.",
+    "come_correggere": "Risali stringendo i glutei e fermati quando spalle, anche e ginocchia sono in linea.",
+    "frase_da_ricordare": "Fermati in linea."
+   },
+   "non_rilevabili": [
+    {
+     "errore": "Schiena arrotondata in basso",
+     "motivo": "La curvatura della colonna non è misurabile."
+    }
+   ]
+  },
+  "motivo": "Angolo dell'anca con il verso (180 = corpo in linea, più di 180 = busto piegato in avanti, meno di 180 = oltre la linea): soglie del catalogo convertite (160→200, 145→215, ampiezza 125→235). Nuovo controllo 'oltre la linea' (richiesta del catalogo, §7.5) sulla sosta in alto prima di ogni ripetizione: si sente alla ripetizione dopo, l'ultima non è controllata. Velocità sulla fase lenta (discesa, 40% dei 2 s previsti). Regole proposte dall'app, provate solo con movimenti simulati: da tarare in sala."
+ },
+ {
+  "id": "LOM-008",
+  "imposta": {
+   "errori": [
+    {
+     "id": "ampiezza",
+     "messaggio": "Scendi di più",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "anca",
+     "statistica": "massimo",
+     "minore_di": 235
+    },
+    {
+     "id": "troppo_veloce",
+     "messaggio": "Scendi lento, niente slancio",
+     "gravita": "rosso",
+     "momento": "fine",
+     "misura": "discesa",
+     "statistica": "massimo",
+     "minore_di": 0.8
+    },
+    {
+     "id": "iperestensione",
+     "messaggio": "Fermati in linea, non oltre",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "partenza",
+     "statistica": "minimo",
+     "minore_di": 165
+    }
+   ],
+   "testi_errori.iperestensione": {
+    "cosa_succede": "In alto vai oltre la linea del corpo e inarchi la schiena.",
+    "perche_conta": "Oltre la linea lavorano poco i muscoli e si carica la zona lombare.",
+    "come_correggere": "Risali stringendo i glutei e fermati quando spalle, anche e ginocchia sono in linea.",
+    "frase_da_ricordare": "Fermati in linea."
+   },
+   "non_rilevabili": [
+    {
+     "errore": "Schiena arrotondata in basso",
+     "motivo": "La curvatura della colonna non è misurabile."
+    }
+   ]
+  },
+  "motivo": "Come LOM-007 (misura e ripetizione ereditate), con la discesa troppo veloce in rosso come nel catalogo. Regole proposte dall'app, provate solo con movimenti simulati: da tarare in sala."
+ },
+ {
+  "id": "LOM-009",
+  "imposta": {
+   "non_rilevabili": [
+    {
+     "errore": "Schiena arrotondata in basso",
+     "motivo": "La curvatura della colonna non è misurabile."
+    }
+   ]
+  },
+  "motivo": "Eredita da LOM-007 il controllo 'oltre la linea': tolto dai limiti."
+ },
+ {
+  "id": "LOM-010",
+  "imposta": {
+   "misure.anca": {
+    "tipo": "angolo_orientato",
+    "punti": [
+     "spalla",
+     "anca",
+     "ginocchio"
+    ],
+    "ancora": "ginocchio"
+   },
+   "ripetizione": {
+    "misura": "anca",
+    "direzione": "aumenta",
+    "posizione_iniziale": 200,
+    "inizio_movimento": 215
+   },
+   "errori": [
+    {
+     "id": "ampiezza",
+     "messaggio": "Scendi di più",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "anca",
+     "statistica": "massimo",
+     "minore_di": 245
+    },
+    {
+     "id": "troppo_veloce",
+     "messaggio": "Scendi lento, niente slancio",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "discesa",
+     "statistica": "massimo",
+     "minore_di": 0.8
+    },
+    {
+     "id": "iperestensione",
+     "messaggio": "Fermati in linea, non oltre",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "partenza",
+     "statistica": "minimo",
+     "minore_di": 165
+    }
+   ],
+   "testi_errori.iperestensione": {
+    "cosa_succede": "In alto vai oltre la linea del corpo e inarchi la schiena.",
+    "perche_conta": "Oltre la linea lavorano poco i muscoli e si carica la zona lombare.",
+    "come_correggere": "Risali stringendo i glutei e fermati quando spalle, anche e ginocchia sono in linea.",
+    "frase_da_ricordare": "Fermati in linea."
+   },
+   "non_rilevabili": [
+    {
+     "errore": "Schiena arrotondata in basso",
+     "motivo": "La curvatura della colonna non è misurabile."
+    }
+   ]
+  },
+  "motivo": "Angolo dell'anca con il verso (180 = corpo in linea, più di 180 = busto piegato in avanti, meno di 180 = oltre la linea): soglie del catalogo convertite (160→200, 145→215, ampiezza 115→245). Nuovo controllo 'oltre la linea' (richiesta del catalogo, §7.5) sulla sosta in alto prima di ogni ripetizione: si sente alla ripetizione dopo, l'ultima non è controllata. Velocità sulla fase lenta (discesa, 40% dei 2 s previsti). Regole proposte dall'app, provate solo con movimenti simulati: da tarare in sala."
+ },
+ {
+  "id": "LOM-011",
+  "imposta": {
+   "analizzabilita": "parziale",
+   "modalita": "isometrica",
+   "messaggio_posizione": "Di lato alla panca, corpo intero visibile",
+   "messaggio_ok": "Ottima tenuta!",
+   "messaggio_tenuta": "Tieni, corpo orizzontale",
+   "misure": {
+    "orizzontale": {
+     "tipo": "inclinazione",
+     "punti": [
+      "caviglia",
+      "spalla"
+     ]
+    }
+   },
+   "ripetizione": {
+    "misura": "anca",
+    "tenuta_minimo": 155,
+    "tenuta_massimo": 210,
+    "tenuta_anche": [
+     {
+      "misura": "orizzontale",
+      "minimo": 65,
+      "massimo": 115
+     }
+    ]
+   },
+   "errori": [
+    {
+     "id": "busto_scende",
+     "messaggio": "Tieni la linea, busto su",
+     "gravita": "giallo",
+     "momento": "durante",
+     "misura": "anca",
+     "maggiore_di": 195
+    },
+    {
+     "id": "oltre_linea",
+     "messaggio": "Corpo orizzontale, non salire",
+     "gravita": "giallo",
+     "momento": "durante",
+     "misura": "anca",
+     "minore_di": 165
+    }
+   ],
+   "testi_errori": {
+    "busto_scende": {
+     "cosa_succede": "Il busto scende sotto la linea delle gambe.",
+     "perche_conta": "I lombari mollano e la tenuta perde efficacia.",
+     "come_correggere": "Stringi i glutei e riporta il busto in linea con le gambe; se non ci riesci, chiudi la serie.",
+     "frase_da_ricordare": "Busto su, in linea."
+    },
+    "oltre_linea": {
+     "cosa_succede": "Il busto sale oltre la linea delle gambe.",
+     "perche_conta": "Si inarca la zona lombare.",
+     "come_correggere": "Abbassa il busto finché è orizzontale, in linea con le gambe.",
+     "frase_da_ricordare": "Corpo orizzontale."
+    }
+   },
+   "motivo": "Modalità isometrica sull'angolo dell'anca con il verso (180 = in linea): il cronometro parte con il corpo orizzontale. Stare sdraiati a terra a pancia in giù farebbe partire il cronometro.",
+   "non_rilevabili": [
+    {
+     "errore": "Apnea",
+     "motivo": "Il respiro non è visibile."
+    }
+   ]
+  },
+  "motivo": "Reso analizzabile con la modalità isometrica (richiesta del catalogo). Regole proposte dall'app, provate solo con movimenti simulati: da tarare in sala."
+ },
+ {
+  "id": "LOM-012",
+  "imposta": {
+   "errori.troppo_veloce.misura": "salita",
+   "errori.troppo_veloce.minore_di": 0.8
+  },
+  "motivo": "'Torna più lentamente': misurata direttamente la fase lenta (ritorno in avanti, 40% dei 2 s previsti dal tempo 1-1-2-1)."
+ },
+ {
+  "id": "LOM-013",
+  "imposta": {
+   "misure.anca": {
+    "tipo": "angolo_orientato",
+    "punti": [
+     "spalla",
+     "anca",
+     "ginocchio"
+    ],
+    "ancora": "ginocchio"
+   },
+   "ripetizione": {
+    "misura": "anca",
+    "direzione": "diminuisce",
+    "posizione_iniziale": 210,
+    "inizio_movimento": 200
+   },
+   "errori": [
+    {
+     "id": "lockout",
+     "messaggio": "Su fino alla linea",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "anca",
+     "statistica": "minimo",
+     "maggiore_di": 192
+    },
+    {
+     "id": "iperestensione",
+     "messaggio": "Fermati in linea, non oltre",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "anca",
+     "statistica": "minimo",
+     "minore_di": 165
+    },
+    {
+     "id": "troppo_veloce",
+     "messaggio": "Scendi più lentamente",
+     "gravita": "giallo",
+     "momento": "fine",
+     "misura": "salita",
+     "statistica": "massimo",
+     "minore_di": 0.8
+    }
+   ],
+   "testi_errori.iperestensione": {
+    "cosa_succede": "In alto vai oltre la linea del corpo e inarchi la schiena.",
+    "perche_conta": "Oltre la linea lavorano poco i muscoli e si carica la zona lombare.",
+    "come_correggere": "Risali stringendo i glutei e fermati quando spalle, anche e ginocchia sono in linea.",
+    "frase_da_ricordare": "Fermati in linea."
+   },
+   "non_rilevabili": []
+  },
+  "motivo": "Angolo dell'anca con il verso (180 = in linea, più di 180 = busto sulla palla, meno di 180 = oltre la linea): soglie del catalogo convertite (150→210, 160→200, 168→192) e nuovo controllo 'oltre la linea' in alto (§7.5). Velocità sulla fase lenta (ritorno sulla palla, 40% dei 2 s). Regole proposte dall'app, provate solo con movimenti simulati: da tarare in sala."
+ },
+ {
+  "id": "LOM-014",
+  "imposta": {
+   "avviso_sicurezza": "Colonna piegata sotto carico: solo con l'istruttore, carichi molto leggeri e su indicazione di un professionista. Chi ha fastidi alla schiena lo eviti. L'app non lo analizza."
+  },
+  "motivo": "Non analizzato per scelta di sicurezza (note per il motore §5): avviso ben visibile."
  }
 ]

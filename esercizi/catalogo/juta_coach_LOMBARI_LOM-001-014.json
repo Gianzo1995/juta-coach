@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "LOM-001",
+    "nome": "Superman",
+    "scheda": {
+      "descrizione": "Da proni si sollevano insieme braccia tese, petto e gambe, con il petto staccato di circa 10 cm da terra, e si torna giù. Allena erettori spinali e glutei senza attrezzi.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali"
+        ],
+        "secondari": [
+          "grande gluteo",
+          "trapezio",
+          "deltoide posteriore"
+        ],
+        "stabilizzatori": [
+          "ischiocrurali"
+        ]
+      },
+      "partenza": "Proni su un tappetino, braccia tese oltre la testa, gambe tese, fronte rivolta verso il pavimento.",
+      "esecuzione": {
+        "concentrica": "Si sollevano insieme braccia, petto e gambe di pochi centimetri, stringendo i glutei e allungando il corpo.",
+        "pausa": "Tenuta di 2 secondi in alto.",
+        "eccentrica": "Ritorno controllato a terra e breve pausa."
+      },
+      "rom": "Estensione della colonna e delle anche; petto e spalle staccati di circa 10 cm (8-15 cm), cosce staccate di pochi centimetri.",
+      "respirazione": "Espira salendo, inspira scendendo.",
+      "tempo": "1-2-1-1 (sollevamento 1 s, tenuta in alto 2 s, ritorno a terra 1 s, pausa a terra 1 s)",
+      "errori": [
+        {
+          "errore": "Sollevarsi troppo inarcando la zona lombare",
+          "correzione": "Allungarsi più che alzarsi."
+        },
+        {
+          "errore": "Testa che va all'indietro",
+          "correzione": "Sguardo verso il pavimento."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento lento."
+        }
+      ],
+      "cue": [
+        "Allungati",
+        "Glutei stretti",
+        "Sguardo a terra",
+        "Tieni due secondi"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-004 Bird dog"
+        ],
+        "progressione": [
+          "LOM-013 Back extension su fitball",
+          "LOM-007 Iperestensioni a 45°"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare limiti molto l'altezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Camera a terra di lato, corpo intero visibile",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "busto": {
+          "tipo": "inclinazione",
+          "punti": [
+            "anca",
+            "spalla"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "busto",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 86,
+        "inizio_movimento": 82
+      },
+      "errori": [
+        {
+          "id": "troppo_alto",
+          "messaggio": "Allungati, non salire troppo",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "busto",
+          "statistica": "minimo",
+          "minore_di": 70
+        },
+        {
+          "id": "tenuta",
+          "messaggio": "Tieni due secondi in alto",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.8
+        }
+      ],
+      "testi_errori": {
+        "tenuta": {
+          "cosa_succede": "Torni giù subito.",
+          "perche_conta": "Senza la tenuta in alto gli erettori lavorano poco.",
+          "come_correggere": "Resta sollevato due secondi stringendo i glutei, poi scendi.",
+          "frase_da_ricordare": "Tieni due secondi."
+        },
+        "troppo_alto": {
+          "cosa_succede": "Ti sollevi troppo in alto.",
+          "perche_conta": "Salire molto inarca la zona lombare senza far lavorare di più i muscoli.",
+          "come_correggere": "Allungati in avanti e indietro più che verso l'alto: petto staccato di circa 10 cm.",
+          "frase_da_ricordare": "Allungati, non salire."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Si conta sull'inclinazione del busto (anca-spalla): circa 90° a terra, 75-80° con il petto sollevato. Non c'è un controllo \"più in alto\": salire di più aumenta il carico sulla zona lombare. C'è invece un controllo per chi sale troppo (sotto 70°, circa 16 cm o più). Dipende dalla convenzione 0-180 dell'inclinazione (§2).",
+      "non_rilevabili": [
+        {
+          "errore": "Zona lombare inarcata a parità di altezza",
+          "motivo": "La curvatura della colonna non è misurabile."
+        },
+        {
+          "errore": "Testa all'indietro",
+          "motivo": "Il naso non basta a misurare il collo."
+        }
+      ],
+      "richiesta_motore": [],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-002",
+    "nome": "Superman isometrico",
+    "scheda": {
+      "descrizione": "Superman in cui si mantiene la posizione sollevata per il tempo stabilito. Allena la resistenza degli erettori spinali.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali"
+        ],
+        "secondari": [
+          "grande gluteo",
+          "trapezio"
+        ],
+        "stabilizzatori": [
+          "ischiocrurali"
+        ]
+      },
+      "partenza": "Come LOM-001.",
+      "esecuzione": "Si sollevano braccia, petto e gambe e si mantiene la posizione per 15-30 secondi, respirando.",
+      "rom": "Isometria: petto e cosce staccati di pochi centimetri.",
+      "respirazione": "Respirazione regolare, senza apnea.",
+      "tempo": "Tenuta di 15-30 s",
+      "errori": [
+        {
+          "errore": "Inarcare troppo",
+          "correzione": "Allungarsi più che alzarsi."
+        },
+        {
+          "errore": "Apnea",
+          "correzione": "Respirare."
+        },
+        {
+          "errore": "Testa all'indietro",
+          "correzione": "Sguardo a terra."
+        }
+      ],
+      "cue": [
+        "Allungati",
+        "Glutei stretti",
+        "Respira",
+        "Sguardo a terra"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-001 Superman"
+        ],
+        "progressione": [
+          "LOM-011 Sorensen hold"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare limiti l'altezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "LOM-001",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "È una tenuta isometrica: il motore conta ripetizioni e non gestisce il tempo di tenuta. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Busto che scende o inarcamento durante la tenuta",
+          "motivo": "Misurabile, ma il formato non prevede esercizi a tenuta."
+        }
+      ],
+      "richiesta_motore": [
+        "Modalità isometrica (come §7.8)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-003",
+    "nome": "Swimmer",
+    "scheda": {
+      "descrizione": "Da proni con braccia e gambe sollevate, si alzano e abbassano in alternanza braccio e gamba opposti, come nuotando. Allena erettori, glutei e coordinazione.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali"
+        ],
+        "secondari": [
+          "grande gluteo",
+          "deltoide posteriore",
+          "trapezio"
+        ],
+        "stabilizzatori": [
+          "ischiocrurali"
+        ]
+      },
+      "partenza": "Come LOM-001, con braccia e gambe sollevate di pochi centimetri.",
+      "esecuzione": "Movimenti alternati piccoli e rapidi di braccio e gamba opposti, mantenendo petto e cosce sollevati, per il tempo stabilito.",
+      "rom": "Movimenti alternati di pochi centimetri.",
+      "respirazione": "Respirazione regolare.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Inarcare troppo",
+          "correzione": "Corpo lungo."
+        },
+        {
+          "errore": "Movimenti troppo ampi",
+          "correzione": "Piccoli movimenti."
+        },
+        {
+          "errore": "Apnea",
+          "correzione": "Respirare."
+        }
+      ],
+      "cue": [
+        "Corpo lungo",
+        "Piccoli movimenti",
+        "Respira",
+        "Sguardo a terra"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-001 Superman"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare limiti l'altezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "LOM-001",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Braccia e gambe si alternano con pochi centimetri di movimento e di lato si sovrappongono: non c'è un angolo da contare. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Alternanza",
+          "motivo": "Arti sovrapposti di lato."
+        }
+      ],
+      "richiesta_motore": [
+        "Riconoscimento di destra e sinistra nella vista laterale."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-004",
+    "nome": "Bird dog",
+    "scheda": {
+      "descrizione": "In quadrupedia si distendono insieme un braccio e la gamba opposta mantenendo schiena e bacino fermi. Allena la stabilità della colonna ed è molto usato anche in riabilitazione.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "trasverso dell'addome"
+        ],
+        "secondari": [
+          "grande gluteo",
+          "obliqui",
+          "deltoide anteriore"
+        ],
+        "stabilizzatori": [
+          "dentato anteriore",
+          "cuffia dei rotatori del braccio d'appoggio",
+          "medio gluteo"
+        ]
+      },
+      "partenza": "In quadrupedia, mani sotto le spalle, ginocchia sotto le anche, schiena neutra.",
+      "esecuzione": {
+        "concentrica": "Si distendono un braccio in avanti e la gamba opposta indietro fino all'orizzontale, bacino fermo.",
+        "pausa": "Tenuta di 2 secondi.",
+        "eccentrica": "Ritorno controllato e cambio lato."
+      },
+      "rom": "Anca e spalla fino a circa 180°; colonna neutra.",
+      "respirazione": "Espira distendendo, inspira tornando.",
+      "tempo": "1-2-1-0 (distensione 1 s, tenuta 2 s, ritorno 1 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Bacino che ruota",
+          "correzione": "Bacino parallelo al pavimento."
+        },
+        {
+          "errore": "Zona lombare che si inarca",
+          "correzione": "Gamba all'altezza dell'anca, non più in alto."
+        },
+        {
+          "errore": "Movimento veloce",
+          "correzione": "Lento, tenendo 2 secondi."
+        }
+      ],
+      "cue": [
+        "Bacino fermo",
+        "Allunga braccio e gamba",
+        "Schiena piatta",
+        "Tieni due secondi"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "LOM-005 Bird dog zavorrato"
+        ]
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Come ADM-024 Dead bug: in quadrupedia le due gambe si sovrappongono di lato, il motore può scambiarle e gli arti si alternano. Il controllo principale, il bacino che non ruota, riguarda una rotazione verso la camera, non visibile di lato.",
+      "non_rilevabili": [
+        {
+          "errore": "Bacino che ruota",
+          "motivo": "Movimento verso la camera."
+        },
+        {
+          "errore": "Distensione della gamba",
+          "motivo": "Gambe sovrapposte di lato."
+        }
+      ],
+      "richiesta_motore": [
+        "Campo 'lato_lavoro' (come PET-006) e riconoscimento di destra e sinistra."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-005",
+    "nome": "Bird dog zavorrato",
+    "scheda": {
+      "descrizione": "Bird dog con un manubrio leggero in mano o un elastico tra mano e piede. Il carico aumenta la richiesta di stabilità.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "trasverso dell'addome"
+        ],
+        "secondari": [
+          "grande gluteo",
+          "obliqui",
+          "deltoide anteriore"
+        ],
+        "stabilizzatori": [
+          "dentato anteriore",
+          "cuffia dei rotatori del braccio d'appoggio",
+          "medio gluteo"
+        ]
+      },
+      "partenza": "Come LOM-004, con un manubrio leggero nella mano che si distende o un elastico tra mano e piede opposti.",
+      "esecuzione": "Come LOM-004.",
+      "rom": "Come LOM-004.",
+      "respirazione": "Espira distendendo, inspira tornando.",
+      "tempo": "1-2-1-0 (distensione 1 s, tenuta 2 s, ritorno 1 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Bacino che ruota",
+          "correzione": "Bacino parallelo al pavimento."
+        },
+        {
+          "errore": "Zona lombare che si inarca",
+          "correzione": "Gamba all'altezza dell'anca, non più in alto."
+        },
+        {
+          "errore": "Il carico fa ruotare il busto o tira giù la gamba",
+          "correzione": "Manubrio o elastico più leggero."
+        }
+      ],
+      "cue": [
+        "Bacino fermo",
+        "Allunga braccio e gamba",
+        "Schiena piatta",
+        "Tieni due secondi"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-004 Bird dog"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "LOM-004",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Come LOM-004. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Bacino che ruota",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Campo 'lato_lavoro'."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-006",
+    "nome": "Plank inverso",
+    "scheda": {
+      "descrizione": "Seduti con le mani a terra dietro i fianchi, si solleva il bacino fino ad avere il corpo in linea a pancia in su. Allena erettori, glutei, femorali e la parte posteriore delle spalle.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "grande gluteo"
+        ],
+        "secondari": [
+          "ischiocrurali",
+          "deltoide posteriore",
+          "tricipite brachiale"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Seduti a terra, gambe tese, mani a terra dietro i fianchi con le dita verso i piedi.",
+      "esecuzione": "Si solleva il bacino fino al corpo in linea dalle spalle ai talloni e si mantiene la posizione per il tempo stabilito.",
+      "rom": "Isometria: anca distesa, corpo in linea.",
+      "respirazione": "Respirazione regolare, senza apnea.",
+      "tempo": "Tenuta di 15-40 s",
+      "errori": [
+        {
+          "errore": "Bacino che cede",
+          "correzione": "Glutei contratti."
+        },
+        {
+          "errore": "Spalle che salgono verso le orecchie",
+          "correzione": "Spingere il pavimento."
+        },
+        {
+          "errore": "Testa all'indietro",
+          "correzione": "Sguardo verso i piedi o il soffitto, collo lungo."
+        }
+      ],
+      "cue": [
+        "Glutei stretti",
+        "Corpo in linea",
+        "Spalle basse",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "GLU-001 Ponte glutei"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi alle spalle o ai polsi può appoggiarsi sugli avambracci. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "È una tenuta isometrica: il motore conta ripetizioni e non gestisce il tempo di tenuta.",
+      "non_rilevabili": [
+        {
+          "errore": "Bacino che cede",
+          "motivo": "Misurabile, ma il formato non prevede esercizi a tenuta."
+        }
+      ],
+      "richiesta_motore": [
+        "Modalità isometrica (come §7.8)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-007",
+    "nome": "Iperestensioni a 45°",
+    "scheda": {
+      "descrizione": "Sulla panca per iperestensioni a 45°, con le gambe bloccate, si piega il busto in avanti e lo si risolleva fino al corpo in linea. Allena erettori spinali, glutei e femorali.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "grande gluteo"
+        ],
+        "secondari": [
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Sulla panca a 45°, talloni sotto i rulli, cosce appoggiate con il bordo del cuscinetto appena sotto le anche, corpo in linea, braccia incrociate sul petto.",
+      "esecuzione": {
+        "eccentrica": "Il busto scende in avanti piegandosi alle anche, schiena dritta, fino a sentire tirare dietro le cosce.",
+        "pausa": "Pausa di 1 secondo in basso; in alto, pausa di 1 secondo con il corpo in linea prima della ripetizione successiva.",
+        "concentrica": "Risalita stringendo i glutei fino ad avere il corpo in linea con le gambe, senza andare oltre."
+      },
+      "rom": "Anca da circa 175° a circa 90-110°.",
+      "respirazione": "Inspira scendendo, espira salendo.",
+      "tempo": "2-1-1-1 (discesa 2 s, pausa in basso 1 s, salita 1 s, pausa in alto 1 s)",
+      "errori": [
+        {
+          "errore": "Risalire oltre la linea del corpo (iperestensione)",
+          "correzione": "Fermarsi con il corpo in linea."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento controllato."
+        },
+        {
+          "errore": "Cuscinetto troppo alto (blocca le anche)",
+          "correzione": "Bordo del cuscinetto appena sotto le anche."
+        }
+      ],
+      "cue": [
+        "Su fino alla linea",
+        "Glutei stretti",
+        "Schiena dritta",
+        "Giù lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-001 Superman",
+          "LOM-013 Back extension su fitball"
+        ],
+        "progressione": [
+          "LOM-008 Iperestensioni a 45° zavorrate",
+          "LOM-010 Iperestensioni a 90°"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare limiti l'ampiezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Di lato alla panca, corpo intero visibile",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "anca": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "anca",
+            "ginocchio"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "anca",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 160,
+        "inizio_movimento": 145
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Scendi di più",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "anca",
+          "statistica": "minimo",
+          "maggiore_di": 125
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Niente slancio, sali controllato",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Ti pieghi poco in avanti.",
+          "perche_conta": "Con mezza ampiezza erettori e glutei lavorano poco.",
+          "come_correggere": "Scendi con il busto piegandoti alle anche, schiena dritta, fin dove senti tirare dietro le cosce.",
+          "frase_da_ricordare": "Scendi di più."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Con lo slancio la zona lombare si inarca in alto.",
+          "come_correggere": "Scendi in due secondi e risali senza strappi fino al corpo in linea.",
+          "frase_da_ricordare": "Su controllato."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Di lato si legge l'angolo dell'anca (spalla-anca-ginocchio): circa 175° con il corpo in linea, 90-110° in basso. La ripetizione si chiude solo risalendo fino al corpo in linea (oltre 160°). Il cuscinetto può coprire l'anca: affidabilità da verificare per la macchina.",
+      "non_rilevabili": [
+        {
+          "errore": "Iperestensione della schiena in alto",
+          "motivo": "Con un angolo senza verso, superare la linea del corpo si legge come un'estensione insufficiente: non è possibile segnalarla."
+        },
+        {
+          "errore": "Schiena arrotondata in basso",
+          "motivo": "La curvatura della colonna non è misurabile."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5), per segnalare l'iperestensione.",
+        "Come PET-056: profilo di posizione camera per macchina."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-008",
+    "nome": "Iperestensioni a 45° zavorrate",
+    "scheda": {
+      "descrizione": "Iperestensioni a 45° con un disco o un kettlebell tenuti al petto, oppure un bilanciere sulle spalle. Il carico aggiuntivo aumenta il lavoro di erettori, glutei e femorali.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "grande gluteo"
+        ],
+        "secondari": [
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Come LOM-007, con un disco tenuto al petto (più semplice) o un bilanciere sulle spalle.",
+      "esecuzione": "Come LOM-007.",
+      "rom": "Come LOM-007.",
+      "respirazione": "Inspira scendendo, espira salendo.",
+      "tempo": "2-1-1-1 (discesa 2 s, pausa in basso 1 s, salita 1 s, pausa in alto 1 s)",
+      "errori": [
+        {
+          "errore": "Risalire oltre la linea del corpo (iperestensione)",
+          "correzione": "Fermarsi con il corpo in linea."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento controllato."
+        },
+        {
+          "errore": "Carico dietro la testa che tira il collo",
+          "correzione": "Carico al petto."
+        }
+      ],
+      "cue": [
+        "Su fino alla linea",
+        "Glutei stretti",
+        "Schiena dritta",
+        "Giù lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-007 Iperestensioni a 45°"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Aumentare il carico gradualmente: il carico aumenta molto lo stress sulla zona lombare. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "LOM-007",
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Scendi di più",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "anca",
+          "statistica": "minimo",
+          "maggiore_di": 125
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Niente slancio, sali controllato",
+          "gravita": "rosso",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Ti pieghi poco in avanti.",
+          "perche_conta": "Con mezza ampiezza erettori e glutei lavorano poco.",
+          "come_correggere": "Scendi con il busto piegandoti alle anche, schiena dritta, fin dove senti tirare dietro le cosce.",
+          "frase_da_ricordare": "Scendi di più."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Con lo slancio la zona lombare si inarca in alto.",
+          "come_correggere": "Scendi in due secondi e risali senza strappi fino al corpo in linea.",
+          "frase_da_ricordare": "Su controllato."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Come LOM-007. Con il carico la discesa troppo veloce è in rosso. Il disco al petto può coprire le spalle.",
+      "non_rilevabili": [
+        {
+          "errore": "Iperestensione della schiena in alto",
+          "motivo": "Con un angolo senza verso, superare la linea del corpo si legge come un'estensione insufficiente: non è possibile segnalarla."
+        },
+        {
+          "errore": "Schiena arrotondata in basso",
+          "motivo": "La curvatura della colonna non è misurabile."
+        }
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-009",
+    "nome": "Iperestensioni a 45° con elastico",
+    "scheda": {
+      "descrizione": "Iperestensioni a 45° con un elastico fissato alla base della panca e passato sulle spalle o tenuto al petto. La resistenza cresce salendo.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "grande gluteo"
+        ],
+        "secondari": [
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Come LOM-007, con un elastico fissato alla base della panca e passato sulle spalle o tenuto al petto.",
+      "esecuzione": "Come LOM-007.",
+      "rom": "Come LOM-007.",
+      "respirazione": "Inspira scendendo, espira salendo.",
+      "tempo": "2-1-1-1 (discesa 2 s, pausa in basso 1 s, salita 1 s, pausa in alto 1 s)",
+      "errori": [
+        {
+          "errore": "Risalire oltre la linea del corpo (iperestensione)",
+          "correzione": "Fermarsi con il corpo in linea."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento controllato."
+        },
+        {
+          "errore": "Elastico che scivola",
+          "correzione": "Elastico ben fermo."
+        }
+      ],
+      "cue": [
+        "Su fino alla linea",
+        "Glutei stretti",
+        "Schiena dritta",
+        "Giù lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-007 Iperestensioni a 45°"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Controllare l'integrità dell'elastico. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "LOM-007",
+      "analizzabilita": "parziale",
+      "motivo": "Come LOM-007: stesse misure e soglie. L'elastico non è rilevato.",
+      "non_rilevabili": [
+        {
+          "errore": "Iperestensione della schiena in alto",
+          "motivo": "Con un angolo senza verso, superare la linea del corpo si legge come un'estensione insufficiente: non è possibile segnalarla."
+        },
+        {
+          "errore": "Schiena arrotondata in basso",
+          "motivo": "La curvatura della colonna non è misurabile."
+        }
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-010",
+    "nome": "Iperestensioni a 90°",
+    "scheda": {
+      "descrizione": "Sulla panca orizzontale o al GHD, con le gambe bloccate, si piega il busto verso il pavimento e lo si risolleva fino all'orizzontale. Ampiezza e carico maggiori rispetto alla versione a 45°.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "grande gluteo"
+        ],
+        "secondari": [
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Sulla panca orizzontale o sul GHD, anche appena oltre il cuscinetto, talloni bloccati, corpo orizzontale, braccia incrociate sul petto.",
+      "esecuzione": {
+        "eccentrica": "Il busto scende in avanti piegandosi alle anche, schiena dritta, fino a sentire tirare dietro le cosce.",
+        "pausa": "Pausa di 1 secondo in basso; in alto, pausa di 1 secondo con il corpo in linea prima della ripetizione successiva.",
+        "concentrica": "Risalita stringendo i glutei fino ad avere il corpo in linea con le gambe, senza andare oltre."
+      },
+      "rom": "Anca da circa 175° a circa 80-100°.",
+      "respirazione": "Inspira scendendo, espira salendo.",
+      "tempo": "2-1-1-1 (discesa 2 s, pausa in basso 1 s, salita 1 s, pausa in alto 1 s)",
+      "errori": [
+        {
+          "errore": "Risalire oltre la linea del corpo (iperestensione)",
+          "correzione": "Fermarsi con il corpo in linea."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento controllato."
+        },
+        {
+          "errore": "Cuscinetto troppo alto (blocca le anche)",
+          "correzione": "Bordo del cuscinetto appena sotto le anche."
+        }
+      ],
+      "cue": [
+        "Su fino alla linea",
+        "Glutei stretti",
+        "Schiena dritta",
+        "Giù lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-007 Iperestensioni a 45°"
+        ],
+        "progressione": [
+          "LOM-011 Sorensen hold"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare preferisca la versione a 45°. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Di lato alla panca, corpo intero visibile",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "anca": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "anca",
+            "ginocchio"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "anca",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 160,
+        "inizio_movimento": 145
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Scendi di più",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "anca",
+          "statistica": "minimo",
+          "maggiore_di": 115
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Niente slancio, sali controllato",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Ti pieghi poco in avanti.",
+          "perche_conta": "Con mezza ampiezza erettori e glutei lavorano poco.",
+          "come_correggere": "Scendi con il busto piegandoti alle anche, schiena dritta, fin dove senti tirare dietro le cosce.",
+          "frase_da_ricordare": "Scendi di più."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Con lo slancio la zona lombare si inarca in alto.",
+          "come_correggere": "Scendi in due secondi e risali senza strappi fino al corpo in linea.",
+          "frase_da_ricordare": "Su controllato."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Di lato si legge l'angolo dell'anca (spalla-anca-ginocchio): circa 175° con il corpo in linea, 80-100° in basso. La ripetizione si chiude solo risalendo fino al corpo in linea (oltre 160°). Il cuscinetto può coprire l'anca: affidabilità da verificare per la macchina.",
+      "non_rilevabili": [
+        {
+          "errore": "Iperestensione della schiena in alto",
+          "motivo": "Con un angolo senza verso, superare la linea del corpo si legge come un'estensione insufficiente: non è possibile segnalarla."
+        },
+        {
+          "errore": "Schiena arrotondata in basso",
+          "motivo": "La curvatura della colonna non è misurabile."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5), per segnalare l'iperestensione.",
+        "Come PET-056: profilo di posizione camera per macchina."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-011",
+    "nome": "Sorensen hold",
+    "scheda": {
+      "descrizione": "Tenuta con il busto orizzontale oltre il bordo della panca, gambe bloccate. Test e allenamento classico della resistenza dei muscoli lombari.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali"
+        ],
+        "secondari": [
+          "grande gluteo",
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Come LOM-010, con il busto orizzontale in linea con le gambe e le braccia incrociate sul petto.",
+      "esecuzione": "Si mantiene il busto orizzontale per il tempo stabilito.",
+      "rom": "Isometria: corpo in linea orizzontale.",
+      "respirazione": "Respirazione regolare, senza apnea.",
+      "tempo": "Tenuta di 20-60 s",
+      "errori": [
+        {
+          "errore": "Busto che scende",
+          "correzione": "Tenere la linea."
+        },
+        {
+          "errore": "Busto che sale oltre la linea",
+          "correzione": "Corpo orizzontale."
+        },
+        {
+          "errore": "Apnea",
+          "correzione": "Respirare."
+        }
+      ],
+      "cue": [
+        "Corpo orizzontale",
+        "Glutei stretti",
+        "Respira",
+        "Sguardo a terra"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-002 Superman isometrico"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha problemi di pressione eviti l'apnea durante la tenuta. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "LOM-010",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "È una tenuta isometrica: il motore conta ripetizioni e non gestisce il tempo di tenuta. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Busto che scende",
+          "motivo": "Misurabile, ma il formato non prevede esercizi a tenuta."
+        }
+      ],
+      "richiesta_motore": [
+        "Modalità isometrica (come §7.8)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-012",
+    "nome": "Back extension alla macchina",
+    "scheda": {
+      "descrizione": "Da seduti, con la schiena contro il cuscinetto, si estende il busto all'indietro contro la resistenza. Allena gli erettori spinali con traiettoria guidata.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali"
+        ],
+        "secondari": [
+          "grande gluteo"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Seduti con il cuscinetto all'altezza delle scapole, piedi sulla pedana, busto inclinato in avanti nella posizione di partenza. Regolazioni dipendenti dal modello.",
+      "esecuzione": {
+        "concentrica": "Il busto si estende all'indietro fino alla verticale, spingendo il cuscinetto.",
+        "pausa": "Breve pausa in verticale.",
+        "eccentrica": "Ritorno controllato in avanti e pausa di 1 secondo senza appoggiare il pacco pesi."
+      },
+      "rom": "Busto da circa 30-45° di inclinazione in avanti alla verticale.",
+      "respirazione": "Espira estendendo, inspira tornando.",
+      "tempo": "1-1-2-1 (estensione 1 s, pausa in verticale 1 s, ritorno in avanti 2 s, pausa 1 s senza appoggiare il pacco pesi)",
+      "errori": [
+        {
+          "errore": "Estendere oltre la verticale",
+          "correzione": "Fermarsi dritti."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento controllato."
+        },
+        {
+          "errore": "Ritorno veloce",
+          "correzione": "Ritorno in 2 secondi."
+        }
+      ],
+      "cue": [
+        "Fino alla verticale",
+        "Fermati in verticale",
+        "Torna lento",
+        "Schiena appoggiata"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-013 Back extension su fitball"
+        ],
+        "progressione": [
+          "LOM-007 Iperestensioni a 45°"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare limiti l'ampiezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Di lato alla macchina, busto visibile",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "busto": {
+          "tipo": "inclinazione",
+          "punti": [
+            "anca",
+            "spalla"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "busto",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 25,
+        "inizio_movimento": 18
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Distendi fino alla verticale",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "busto",
+          "statistica": "minimo",
+          "maggiore_di": 10
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Torna più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Il busto non arriva alla verticale.",
+          "perche_conta": "La parte finale dell'estensione resta incompleta.",
+          "come_correggere": "Spingi il cuscinetto finché il busto è dritto, senza andare oltre.",
+          "frase_da_ricordare": "Fino alla verticale."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "I pesi riportano il busto in avanti di colpo.",
+          "come_correggere": "Conta due secondi per tornare.",
+          "frase_da_ricordare": "Torna in due."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Di lato si legge l'inclinazione del busto (anca-spalla): circa 30-45° in avanti in partenza, 0-10° in verticale. Andare oltre la verticale all'indietro si legge di nuovo come un'inclinazione (l'angolo non ha verso) e non è segnalabile. Lo schienale copre in parte il busto: affidabilità da verificare per il modello. Soglie da tarare per macchina: la partenza deve essere almeno 5° oltre 25°, l'estensione all'indietro restare sotto i 20°, altrimenti le ripetizioni si perdono o si contano due volte.",
+      "non_rilevabili": [
+        {
+          "errore": "Estensione oltre la verticale",
+          "motivo": "L'inclinazione non ha verso."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5).",
+        "Come PET-056: profilo di posizione camera per macchina."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-013",
+    "nome": "Back extension su fitball",
+    "scheda": {
+      "descrizione": "Proni con il bacino appoggiato su una fitball e i piedi contro un muro, si solleva il busto fino al corpo in linea. Versione accessibile delle iperestensioni.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali",
+          "grande gluteo"
+        ],
+        "secondari": [
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "Bacino e pancia sulla fitball, piedi larghi contro la base di un muro, busto che segue la curva della palla, mani alle tempie o incrociate sul petto.",
+      "esecuzione": {
+        "concentrica": "Il busto si solleva fino al corpo in linea con le gambe.",
+        "pausa": "Breve pausa.",
+        "eccentrica": "Ritorno controllato seguendo la palla e pausa di 1 secondo in basso."
+      },
+      "rom": "Anca da circa 120-140° a circa 175°.",
+      "respirazione": "Espira salendo, inspira scendendo.",
+      "tempo": "1-1-2-1 (salita 1 s, pausa in linea 1 s, discesa sulla palla 2 s, pausa 1 s)",
+      "errori": [
+        {
+          "errore": "Risalire oltre la linea",
+          "correzione": "Fermarsi in linea."
+        },
+        {
+          "errore": "Palla che rotola",
+          "correzione": "Piedi ben bloccati e larghi."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento lento."
+        }
+      ],
+      "cue": [
+        "Su fino alla linea",
+        "Piedi bloccati",
+        "Glutei stretti",
+        "Giù lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "LOM-001 Superman"
+        ],
+        "progressione": [
+          "LOM-007 Iperestensioni a 45°"
+        ]
+      },
+      "precauzioni": "Usare una fitball integra e ben gonfia. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Camera di lato, corpo e palla visibili",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "anca": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "anca",
+            "ginocchio"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "anca",
+        "direzione": "aumenta",
+        "posizione_iniziale": 150,
+        "inizio_movimento": 160
+      },
+      "errori": [
+        {
+          "id": "lockout",
+          "messaggio": "Su fino alla linea",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "anca",
+          "statistica": "massimo",
+          "minore_di": 168
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Scendi più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "lockout": {
+          "cosa_succede": "Il busto non arriva in linea con le gambe.",
+          "perche_conta": "La parte finale dell'estensione resta incompleta.",
+          "come_correggere": "Solleva il busto fino ad avere spalle, anche e ginocchia in linea, senza andare oltre.",
+          "frase_da_ricordare": "Su fino alla linea."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Scendere di colpo fa rotolare la palla e toglie lavoro agli erettori.",
+          "come_correggere": "Conta due secondi per scendere.",
+          "frase_da_ricordare": "Giù in due."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Di lato si legge l'angolo dell'anca: circa 120-140° appoggiati sulla palla, 175° in linea. La palla copre in parte l'anca: affidabilità da verificare. Oltre la linea l'angolo torna a scendere e l'iperestensione non è segnalabile.",
+      "non_rilevabili": [
+        {
+          "errore": "Iperestensione della schiena in alto",
+          "motivo": "Con un angolo senza verso, superare la linea del corpo si legge come un'estensione insufficiente: non è possibile segnalarla."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "LOM-014",
+    "nome": "Jefferson curl",
+    "scheda": {
+      "descrizione": "In piedi su un rialzo con un carico leggero, si arrotola la colonna vertebra per vertebra verso il basso e la si srotola risalendo. Esercizio avanzato di mobilità con carico per la colonna e i femorali.",
+      "muscoli": {
+        "primari": [
+          "erettori spinali"
+        ],
+        "secondari": [
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "addominali"
+        ]
+      },
+      "partenza": "In piedi su un rialzo stabile, gambe tese, carico leggero tenuto davanti alle cosce a braccia tese.",
+      "esecuzione": {
+        "eccentrica": "Si arrotola la colonna iniziando dal mento verso il petto, una vertebra alla volta, lasciando scendere il carico oltre il rialzo.",
+        "pausa": "Breve pausa in basso.",
+        "concentrica": "Si srotola la colonna risalendo, partendo dal bacino e finendo con la testa."
+      },
+      "rom": "Flessione completa della colonna e delle anche.",
+      "respirazione": "Respirazione lenta e continua.",
+      "tempo": "4-1-4-0 (discesa 4 s, pausa 1 s, salita 4 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Carico eccessivo",
+          "correzione": "Carico molto leggero."
+        },
+        {
+          "errore": "Movimento veloce",
+          "correzione": "Molto lento."
+        },
+        {
+          "errore": "Ginocchia piegate",
+          "correzione": "Gambe tese."
+        }
+      ],
+      "cue": [
+        "Vertebra per vertebra",
+        "Molto lento",
+        "Carico leggero",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": []
+      },
+      "precauzioni": "Esercizio avanzato con la colonna in flessione sotto carico: solo con carichi molto leggeri, progressioni lente e su indicazione di un professionista. Chi ha fastidi alla schiena dovrebbe evitarlo. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "La flessione della colonna sotto carico è proprio ciò che l'esercizio allena e la curvatura della colonna non è misurabile; il rischio è alto se eseguito male. Per sicurezza solo scheda.",
+      "non_rilevabili": [
+        {
+          "errore": "Arrotolamento della colonna",
+          "motivo": "La curvatura non è misurabile."
+        }
+      ],
+      "richiesta_motore": [
+        "Campo 'solo_scheda' con avviso di sicurezza."
+      ],
+      "da_calibrare": true
+    }
+  }
+]

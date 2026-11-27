@@ -16,7 +16,7 @@ Gianluca, titolare di Juta. **Non è uno sviluppatore.**
 
 | Percorso | Cosa contiene |
 |---|---|
-| `esercizi/catalogo/*.json` | **Catalogo esercizi**: regole (`config_app`) + scheda tecnica (`scheda`). Fonte unica per PC e telefono. La vecchia `panca` è stata sostituita da PET-012, la vecchia `lat_machine` da DOR-020. Cataloghi: base, PETTORALI 001-080, DORSALI 001-064, SPALLE DEA/DEL/DEP (gruppo «Spalle»), GAMBE GLU/QUA/FEM/ADD/ABD/POL (gruppi Glutei, Quadricipiti, Femorali, Adduttori, Abduttori, Polpacci), BRACCIA BIC/TRI/AVA (Bicipiti, Tricipiti, Avambracci), ADDOMINALI ADM 001-053 (Addominali), TOTALBODY TOT 001-052 (Total body), OBLIQUI OBL 001-033 (Obliqui). Lo `squat` di `base.json` è solo un banco di prova del motore: sul telefono è nascosto (`NASCOSTI` in `costruisci.py`) e si usa QUA-016, con le stesse regole. |
+| `esercizi/catalogo/*.json` | **Catalogo esercizi**: regole (`config_app`) + scheda tecnica (`scheda`). Fonte unica per PC e telefono. La vecchia `panca` è stata sostituita da PET-012, la vecchia `lat_machine` da DOR-020. Cataloghi: base, PETTORALI 001-080, DORSALI 001-064, SPALLE DEA/DEL/DEP (gruppo «Spalle»), GAMBE GLU/QUA/FEM/ADD/ABD/POL (gruppi Glutei, Quadricipiti, Femorali, Adduttori, Abduttori, Polpacci), BRACCIA BIC/TRI/AVA (Bicipiti, Tricipiti, Avambracci), ADDOMINALI ADM 001-053 (Addominali), TOTALBODY TOT 001-052 (Total body), OBLIQUI OBL 001-033 (Obliqui), LOMBARI LOM 001-014 (Lombari). Lo `squat` di `base.json` è solo un banco di prova del motore: sul telefono è nascosto (`NASCOSTI` in `costruisci.py`) e si usa QUA-016, con le stesse regole. |
 | `motore/regole.py` | Motore delle regole (Python, versione PC). |
 | `web/motore.js` | Lo stesso motore in JavaScript (telefono). **Deve restare identico a `regole.py`.** |
 | `web/app.html` | Interfaccia telefono: live, manichino digitale, revisione, ricerca esercizi, "Come si fa". |
@@ -197,6 +197,15 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
 
 ## Stato attuale e come riprendere (aggiornato 11/11/2026)
 
+- **Lombari (27/11/2026)**: 14 esercizi LOM (gruppo «Lombari»), 10 analizzabili (7 del catalogo + tenute LOM-002 superman
+  isometrico, LOM-006 plank inverso, LOM-011 Sorensen hold, regole proposte dall'app). Iperestensioni LOM-007/008/009/010 e
+  back extension su fitball LOM-013: anca con `angolo_orientato` [spalla, anca, ginocchio] (180 = in linea, >180 = piegati,
+  <180 = oltre la linea), soglie del catalogo convertite (x → 360-x); "oltre la linea" (`iperestensione`, sotto 165): nelle
+  iperestensioni sulla misura `partenza` (sosta in alto prima della ripetizione: si sente alla ripetizione dopo, l'ultima non
+  è controllata), in LOM-013 al punto di inversione. LOM-012 alla macchina: oltre la verticale ancora non segnalabile
+  (busto seduto, nessuna misura con verso adatta). LOM-001 tenuta in alto su `pausa` (tolleranza 3°). Avviso rosso LOM-014.
+  Restano solo scheda LOM-003/004/005 (arti alternati sovrapposti di lato). Totale: 626 esercizi sul telefono, 483 analizzabili,
+  545 integrazioni. Note: `NOTE_PER_IL_MOTORE` versione 8.
 - **Obliqui (25/11/2026)**: 33 esercizi OBL (gruppo «Obliqui»), 11 analizzabili (9 del catalogo + plank laterale OBL-008/009
   e Pallof isometrico OBL-019 in modalità isometrica, regole proposte dall'app). Flessioni laterali OBL-014/024: misura
   `flessione` = inclinazione della linea delle spalle (spalla opposta → spalla del lato del carico, 90 = dritte), con scelta
