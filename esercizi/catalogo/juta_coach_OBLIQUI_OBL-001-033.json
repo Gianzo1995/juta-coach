@@ -1,0 +1,2961 @@
+[
+  {
+    "id": "OBL-001",
+    "nome": "Bicycle crunch",
+    "scheda": {
+      "descrizione": "Da supini con le mani dietro la testa, si porta un gomito verso il ginocchio opposto mentre l'altra gamba si distende, alternando come in una pedalata. Allena obliqui e retto dell'addome insieme.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "ileopsoas (flessori dell'anca)"
+        ],
+        "stabilizzatori": [
+          "muscoli del collo"
+        ]
+      },
+      "partenza": "Supini, mani dietro le orecchie, scapole staccate da terra, gambe sollevate a tavolino.",
+      "esecuzione": "Si ruota il busto portando un gomito verso il ginocchio opposto mentre l'altra gamba si distende; poi si cambia lato in modo continuo e controllato.",
+      "rom": "Rotazione del busto di circa 30-45° per lato con flessione dell'anca alternata.",
+      "respirazione": "Espira a ogni rotazione.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Tirare la testa con le mani",
+          "correzione": "Mani leggere dietro le orecchie, gomiti aperti."
+        },
+        {
+          "errore": "Ritmo troppo veloce",
+          "correzione": "Ruotare lentamente, fermandosi un attimo per lato."
+        },
+        {
+          "errore": "Zona lombare che si stacca",
+          "correzione": "Gamba distesa più alta."
+        }
+      ],
+      "cue": [
+        "Spalla verso il ginocchio",
+        "Lento",
+        "Collo rilassato",
+        "Gamba lunga"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-002 Crunch incrociato"
+        ],
+        "progressione": [
+          "OBL-005 Russian twist"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi al collo tenga le mani alle tempie senza tirare. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare. In più le gambe si alternano e di lato si sovrappongono.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        },
+        {
+          "errore": "Alternanza delle gambe",
+          "motivo": "Gambe sovrapposte di lato."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-002",
+    "nome": "Crunch incrociato",
+    "scheda": {
+      "descrizione": "Crunch in cui, salendo, si ruota il busto portando un gomito verso il ginocchio opposto. È la versione più semplice del crunch per gli obliqui.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": [
+          "muscoli del collo"
+        ]
+      },
+      "partenza": "Supini, ginocchia piegate, una caviglia appoggiata sul ginocchio opposto (o piedi a terra), mano del lato opposto alla gamba accavallata dietro la testa.",
+      "esecuzione": {
+        "concentrica": "Crunch con rotazione: la spalla va verso il ginocchio opposto.",
+        "pausa": "Breve pausa.",
+        "eccentrica": "Ritorno controllato."
+      },
+      "rom": "Flessione del busto di circa 30° con rotazione di circa 30°.",
+      "respirazione": "Espira salendo, inspira scendendo.",
+      "tempo": "1-1-2-0 (salita/spinta 1 s, pausa 1 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Tirare la testa",
+          "correzione": "Mano leggera dietro la testa."
+        },
+        {
+          "errore": "Ruotare solo il gomito",
+          "correzione": "Ruota la spalla, non solo il gomito."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento lento."
+        }
+      ],
+      "cue": [
+        "Spalla verso il ginocchio",
+        "Collo rilassato",
+        "Lento",
+        "Stringi l'addome"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "ADM-001 Crunch"
+        ],
+        "progressione": [
+          "OBL-001 Bicycle crunch"
+        ]
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Camera a terra, dal lato del gomito che sale",
+      "messaggio_ok": "Ottimo crunch!",
+      "misure": {
+        "busto": {
+          "tipo": "inclinazione",
+          "punti": [
+            "anca",
+            "spalla"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "busto",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 86,
+        "inizio_movimento": 82
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Stacca di più le spalle",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "busto",
+          "statistica": "minimo",
+          "maggiore_di": 78
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Scendi più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Le spalle si staccano poco da terra.",
+          "perche_conta": "Con un movimento così piccolo l'addome lavora poco.",
+          "come_correggere": "Arrotola il busto staccando le scapole da terra, mento leggermente verso il petto.",
+          "frase_da_ricordare": "Scapole staccate."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Con lo slancio si tira con il collo e l'addome lavora poco.",
+          "come_correggere": "Sali controllato e conta due secondi per scendere.",
+          "frase_da_ricordare": "Giù in due."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Si conta la flessione del busto come in ADM-001 Crunch (inclinazione anca-spalla). La rotazione verso il ginocchio opposto, che distingue questo esercizio, avviene verso la camera e non è misurabile: come per OBL-029 e OBL-033, l'app conta e controlla l'ampiezza della flessione. Dipende dalla convenzione 0-180 dell'inclinazione (§2).",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        },
+        {
+          "errore": "Tirare la testa con le mani",
+          "motivo": "Il collo non è misurabile in modo affidabile con il solo punto del naso."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare la rotazione."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-003",
+    "nome": "Crunch laterale a terra",
+    "scheda": {
+      "descrizione": "Da sdraiati su un fianco con le gambe leggermente piegate, si solleva il busto lateralmente avvicinando la spalla al bacino. Isola gli obliqui senza attrezzi.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "quadrato dei lombi"
+        ],
+        "stabilizzatori": [
+          "muscoli del collo"
+        ]
+      },
+      "partenza": "Sdraiati su un fianco, gambe leggermente piegate e sovrapposte, mano superiore dietro la testa, braccio inferiore sul petto o a terra.",
+      "esecuzione": {
+        "concentrica": "Flessione laterale del busto: spalla superiore verso l'anca, busto che si stacca di pochi centimetri da terra.",
+        "pausa": "Breve pausa.",
+        "eccentrica": "Ritorno controllato."
+      },
+      "rom": "Flessione laterale di circa 15-25°.",
+      "respirazione": "Espira salendo, inspira scendendo.",
+      "tempo": "1-1-2-0 (salita/spinta 1 s, pausa 1 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota in avanti",
+          "correzione": "Spalle impilate."
+        },
+        {
+          "errore": "Tirare la testa",
+          "correzione": "Mano leggera."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento lento."
+        }
+      ],
+      "cue": [
+        "Spalle impilate",
+        "Spalla verso l'anca",
+        "Lento",
+        "Collo rilassato"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-026 Iperestensioni laterali su panca 45°"
+        ]
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Da sdraiati su un fianco MediaPipe è poco affidabile e il movimento avviene verso l'alto, sul piano frontale del corpo sdraiato.",
+      "non_rilevabili": [
+        {
+          "errore": "Flessione laterale",
+          "motivo": "Non leggibile da sdraiati di fianco."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera davanti alla persona sdraiata e verifica di affidabilità della posa."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-004",
+    "nome": "Heel touch",
+    "scheda": {
+      "descrizione": "Da supini con le ginocchia piegate e le scapole staccate, si tocca alternativamente il tallone destro e sinistro con la mano dello stesso lato. Allena gli obliqui con una flessione laterale continua.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": [
+          "muscoli del collo"
+        ]
+      },
+      "partenza": "Supini, ginocchia piegate, piedi a terra un po' più larghi delle anche, scapole staccate, braccia lungo i fianchi.",
+      "esecuzione": "Flessione laterale del busto a destra e a sinistra toccando il tallone con la mano dello stesso lato, scapole sempre staccate.",
+      "rom": "Flessione laterale di circa 15-20° per lato.",
+      "respirazione": "Respirazione regolare.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Scapole che tornano a terra",
+          "correzione": "Mantenere le scapole staccate."
+        },
+        {
+          "errore": "Movimento con il braccio",
+          "correzione": "Si piega il busto."
+        },
+        {
+          "errore": "Ritmo troppo veloce",
+          "correzione": "Lento e controllato."
+        }
+      ],
+      "cue": [
+        "Scapole staccate",
+        "Piega il busto",
+        "Lento",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "ADM-001 Crunch"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "La flessione laterale avviene sul piano del pavimento: di lato non si vede e di fronte la camera dovrebbe stare sopra la persona.",
+      "non_rilevabili": [
+        {
+          "errore": "Flessione laterale",
+          "motivo": "Movimento sul piano del pavimento."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto (come §7.11)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-005",
+    "nome": "Russian twist",
+    "scheda": {
+      "descrizione": "Seduti con il busto inclinato indietro, si ruota il busto a destra e a sinistra portando le mani ai lati dei fianchi. Allena gli obliqui con rotazione e la tenuta dell'addome.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "ileopsoas (flessori dell'anca)"
+        ],
+        "stabilizzatori": [
+          "erettori spinali"
+        ]
+      },
+      "partenza": "Seduti a terra, ginocchia piegate, talloni a terra, busto inclinato indietro di circa 45° con la schiena lunga, mani unite davanti al petto.",
+      "esecuzione": "Rotazione del busto da un lato all'altro portando le mani vicino al pavimento accanto a ciascun fianco, con il bacino fermo.",
+      "rom": "Rotazione del busto di circa 30-45° per lato.",
+      "respirazione": "Espira a ogni rotazione.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Ruotare solo le braccia",
+          "correzione": "Ruotare tutto il busto."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo, petto alto."
+        },
+        {
+          "errore": "Movimento con slancio",
+          "correzione": "Rotazione controllata."
+        }
+      ],
+      "cue": [
+        "Busto lungo",
+        "Ruota il petto",
+        "Bacino fermo",
+        "Lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-023 Rotazione orizzontale al cavo"
+        ],
+        "progressione": [
+          "OBL-006 Russian twist zavorrato",
+          "OBL-007 Russian twist con piedi sollevati"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare limiti l'inclinazione del busto. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-006",
+    "nome": "Russian twist zavorrato",
+    "scheda": {
+      "descrizione": "Russian twist tenendo un disco, un manubrio, un kettlebell o una palla medica. Il carico aumenta il lavoro degli obliqui.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "ileopsoas (flessori dell'anca)"
+        ],
+        "stabilizzatori": [
+          "erettori spinali"
+        ]
+      },
+      "partenza": "Come OBL-005, con il carico tenuto a due mani davanti al petto.",
+      "esecuzione": "Come OBL-005, portando il carico accanto a ciascun fianco senza farlo sbattere a terra.",
+      "rom": "Come OBL-005.",
+      "respirazione": "Espira a ogni rotazione.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Ruotare solo le braccia",
+          "correzione": "Ruotare tutto il busto."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo, petto alto."
+        },
+        {
+          "errore": "Movimento con slancio",
+          "correzione": "Rotazione controllata."
+        },
+        {
+          "errore": "Carico troppo pesante",
+          "correzione": "Carico che si controlla senza arrotondare la schiena."
+        }
+      ],
+      "cue": [
+        "Busto lungo",
+        "Ruota il petto",
+        "Carico vicino",
+        "Lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-005 Russian twist"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Carichi moderati: la rotazione con carico sollecita la zona lombare. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-005",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-007",
+    "nome": "Russian twist con piedi sollevati",
+    "scheda": {
+      "descrizione": "Russian twist con i piedi staccati da terra, in equilibrio sui glutei. Aumenta la richiesta di stabilità e il lavoro dei flessori dell'anca.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "ileopsoas (flessori dell'anca)"
+        ],
+        "stabilizzatori": [
+          "erettori spinali"
+        ]
+      },
+      "partenza": "Come OBL-005, con i piedi sollevati di qualche centimetro e le ginocchia piegate.",
+      "esecuzione": "Come OBL-005, mantenendo i piedi sollevati.",
+      "rom": "Come OBL-005.",
+      "respirazione": "Espira a ogni rotazione.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Ruotare solo le braccia",
+          "correzione": "Ruotare tutto il busto."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo, petto alto."
+        },
+        {
+          "errore": "Piedi che oscillano",
+          "correzione": "Gambe ferme."
+        }
+      ],
+      "cue": [
+        "Busto lungo",
+        "Piedi fermi",
+        "Ruota il petto",
+        "Lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-005 Russian twist"
+        ],
+        "progressione": [
+          "OBL-006 Russian twist zavorrato"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare tenga i piedi a terra. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-005",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-008",
+    "nome": "Plank laterale",
+    "scheda": {
+      "descrizione": "Tenuta in appoggio su un avambraccio e sul lato del piede, con il corpo in linea e il fianco sollevato. È l'esercizio di base per la stabilità laterale del tronco.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "medio gluteo"
+        ],
+        "stabilizzatori": [
+          "quadrato dei lombi",
+          "spalla d'appoggio"
+        ]
+      },
+      "partenza": "Sdraiati su un fianco, gomito sotto la spalla, gambe tese sovrapposte (o piede superiore davanti), corpo in linea.",
+      "esecuzione": "Si solleva il bacino da terra fino ad avere il corpo dritto dalla testa ai piedi e si mantiene la posizione per il tempo stabilito.",
+      "rom": "Isometria: corpo in linea, anca distesa.",
+      "respirazione": "Respirazione regolare, senza apnea.",
+      "tempo": "Tenuta di 15-45 s per lato",
+      "errori": [
+        {
+          "errore": "Bacino che cede",
+          "correzione": "Spingere il fianco verso l'alto."
+        },
+        {
+          "errore": "Busto che ruota in avanti",
+          "correzione": "Spalle e anche impilate."
+        },
+        {
+          "errore": "Gomito lontano dalla spalla",
+          "correzione": "Gomito sotto la spalla."
+        }
+      ],
+      "cue": [
+        "Fianco in alto",
+        "Corpo in linea",
+        "Gomito sotto la spalla",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-009 Plank laterale sulle ginocchia"
+        ],
+        "progressione": [
+          "OBL-010 Plank laterale con sollevamento anca"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla spalla d'appoggio usi la versione sulle ginocchia. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "È una tenuta isometrica: il motore conta ripetizioni e non gestisce il tempo di tenuta. Con la camera di fronte alla persona l'allineamento del corpo sarebbe visibile.",
+      "non_rilevabili": [
+        {
+          "errore": "Bacino che cede",
+          "motivo": "Il formato non prevede esercizi a tenuta."
+        }
+      ],
+      "richiesta_motore": [
+        "Modalità isometrica (come §7.8)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-009",
+    "nome": "Plank laterale sulle ginocchia",
+    "scheda": {
+      "descrizione": "Plank laterale con le ginocchia piegate e appoggiate a terra. La leva più corta lo rende adatto ai principianti.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": [
+          "medio gluteo"
+        ]
+      },
+      "partenza": "Come OBL-008, con le ginocchia piegate a 90° e appoggiate a terra.",
+      "esecuzione": "Come OBL-008, sollevando il bacino con il corpo in linea dalle spalle alle ginocchia.",
+      "rom": "Come OBL-008.",
+      "respirazione": "Respirazione regolare, senza apnea.",
+      "tempo": "Tenuta di 15-45 s per lato",
+      "errori": [
+        {
+          "errore": "Bacino che cede",
+          "correzione": "Spingere il fianco verso l'alto."
+        },
+        {
+          "errore": "Busto che ruota in avanti",
+          "correzione": "Spalle e anche impilate."
+        },
+        {
+          "errore": "Gomito lontano dalla spalla",
+          "correzione": "Gomito sotto la spalla."
+        }
+      ],
+      "cue": [
+        "Fianco in alto",
+        "Corpo in linea",
+        "Gomito sotto la spalla",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-008 Plank laterale"
+        ]
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-008",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "È una tenuta isometrica: il motore conta ripetizioni e non gestisce il tempo di tenuta. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Bacino che cede",
+          "motivo": "Il formato non prevede esercizi a tenuta."
+        }
+      ],
+      "richiesta_motore": [
+        "Modalità isometrica (come §7.8)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-010",
+    "nome": "Plank laterale con sollevamento anca",
+    "scheda": {
+      "descrizione": "Dal plank laterale si abbassa il fianco verso terra e lo si risolleva fino al corpo in linea. Aggiunge un movimento controllato al lavoro degli obliqui.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "medio gluteo"
+        ],
+        "stabilizzatori": [
+          "quadrato dei lombi",
+          "spalla d'appoggio"
+        ]
+      },
+      "partenza": "Come OBL-008, in plank laterale con il corpo in linea.",
+      "esecuzione": {
+        "eccentrica": "Il fianco scende lentamente fino a sfiorare il pavimento.",
+        "concentrica": "Il fianco risale fino al corpo in linea, senza superarla.",
+        "pausa": "Pausa di 1 secondo nella posizione di partenza prima della ripetizione successiva."
+      },
+      "rom": "Spostamento del bacino di circa 15-25 cm.",
+      "respirazione": "Inspira scendendo, espira salendo.",
+      "tempo": "2-0-1-1 (abbassamento del fianco 2 s, pausa 0 s, risalita 1 s, pausa in linea 1 s)",
+      "errori": [
+        {
+          "errore": "Bacino che ruota",
+          "correzione": "Anche impilate."
+        },
+        {
+          "errore": "Appoggiare il fianco a terra",
+          "correzione": "Sfiorare soltanto."
+        },
+        {
+          "errore": "Spalla che sprofonda",
+          "correzione": "Spingere il pavimento con l'avambraccio."
+        },
+        {
+          "errore": "Fianco che scende poco",
+          "correzione": "Abbassare il fianco fino a sfiorare il pavimento."
+        }
+      ],
+      "cue": [
+        "Fianco giù e su",
+        "Anche impilate",
+        "Spalla attiva",
+        "Lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-008 Plank laterale"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi alla spalla d'appoggio usi la versione sulle ginocchia. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-008",
+      "vista_camera": "frontale",
+      "lato": "entrambi",
+      "messaggio_posizione": "Camera a terra davanti a te, corpo intero visibile",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "corpo": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "anca",
+            "caviglia"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "corpo",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 168,
+        "inizio_movimento": 160
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Scendi con il fianco",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "corpo",
+          "statistica": "minimo",
+          "maggiore_di": 155
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Scendi più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.1
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Il fianco scende poco.",
+          "perche_conta": "Il lavoro più intenso è la risalita dal punto più basso.",
+          "come_correggere": "Abbassa il fianco fino a sfiorare il pavimento, poi risali.",
+          "frase_da_ricordare": "Fianco verso terra."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Scendere di colpo carica la spalla d'appoggio.",
+          "come_correggere": "Conta due secondi per scendere.",
+          "frase_da_ricordare": "Giù in due."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Con la camera di fronte alla persona il corpo in plank laterale è sul piano della camera: si legge l'angolo spalla-anca-caviglia (circa 175° in linea, 140-150° con il fianco basso). Il fianco che sale oltre la linea si legge come un fianco basso perché l'angolo non ha verso. La posa su un fianco va verificata sul campo. A differenza di OBL-003 e OBL-031 il corpo è sollevato da terra e i punti dei due lati sono separati: per questo è analizzabile in parte, ma va verificato con una prova in sala prima dell'uso.",
+      "non_rilevabili": [
+        {
+          "errore": "Bacino che ruota",
+          "motivo": "Movimento verso la camera."
+        },
+        {
+          "errore": "Fianco oltre la linea del corpo",
+          "motivo": "L'angolo non ha verso."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-011",
+    "nome": "Plank laterale con rotazione",
+    "scheda": {
+      "descrizione": "Dal plank laterale si porta il braccio libero sotto il busto ruotando le spalle verso il pavimento, poi si torna aprendo il petto. Allena gli obliqui con rotazione e stabilità.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "deltoide posteriore"
+        ],
+        "stabilizzatori": [
+          "spalla d'appoggio"
+        ]
+      },
+      "partenza": "Come OBL-008, con il braccio libero teso verso il soffitto.",
+      "esecuzione": "Il braccio libero passa sotto il busto mentre le spalle ruotano verso il pavimento, poi si torna aprendo il petto, mantenendo il bacino alto.",
+      "rom": "Rotazione del busto di circa 60-90°.",
+      "respirazione": "Espira ruotando, inspira tornando.",
+      "tempo": "2-0-2-0 (rotazione sotto il busto 2 s, pausa 0 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Bacino che cede",
+          "correzione": "Fianco alto."
+        },
+        {
+          "errore": "Rotazione dal bacino",
+          "correzione": "Ruotano le spalle, il bacino resta alto."
+        },
+        {
+          "errore": "Movimento veloce",
+          "correzione": "Lento."
+        }
+      ],
+      "cue": [
+        "Fianco alto",
+        "Ruota le spalle",
+        "Lento",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-008 Plank laterale"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi alla spalla d'appoggio dovrebbe evitarlo. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-008",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-012",
+    "nome": "Mountain climber incrociato",
+    "scheda": {
+      "descrizione": "Mountain climber in cui ogni ginocchio va verso il gomito opposto. Aggiunge la rotazione al lavoro dell'addome e alla componente cardio.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "ileopsoas (flessori dell'anca)",
+          "deltoide anteriore"
+        ],
+        "stabilizzatori": [
+          "dentato anteriore"
+        ]
+      },
+      "partenza": "Plank sulle mani, mani sotto le spalle, corpo in linea.",
+      "esecuzione": "Il ginocchio va in diagonale verso il gomito opposto, poi torna indietro mentre parte l'altro, a ritmo sostenuto.",
+      "rom": "Flessione dell'anca alternata con rotazione del bacino.",
+      "respirazione": "Respirazione ritmica.",
+      "tempo": "Ritmico",
+      "errori": [
+        {
+          "errore": "Bacino alto",
+          "correzione": "Bacino in linea con le spalle."
+        },
+        {
+          "errore": "Spalle che vanno indietro",
+          "correzione": "Spalle sopra le mani."
+        },
+        {
+          "errore": "Ginocchio che non attraversa",
+          "correzione": "Ginocchio verso il gomito opposto."
+        }
+      ],
+      "cue": [
+        "Ginocchio al gomito opposto",
+        "Bacino in linea",
+        "Spalle sulle mani",
+        "Ritmo"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "ADM-026 Mountain climber"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi ai polsi può limitare la durata. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Come ADM-026: gambe alternate a ritmo veloce che di lato si sovrappongono, più una rotazione verso la camera.",
+      "non_rilevabili": [
+        {
+          "errore": "Ginocchio incrociato",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Riconoscimento di destra e sinistra nella vista laterale."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-013",
+    "nome": "Tergicristallo a terra",
+    "scheda": {
+      "descrizione": "Da supini con le gambe in verticale, si portano le gambe da un lato e dall'altro verso il pavimento tenendo le spalle a terra. Allena gli obliqui con una rotazione controllata del bacino.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": [
+          "gran dorsale"
+        ]
+      },
+      "partenza": "Supini, braccia aperte a terra a T, gambe in verticale (tese o piegate a 90°).",
+      "esecuzione": "Le gambe scendono lentamente da un lato fino a pochi centimetri da terra, poi tornano al centro e scendono dall'altro lato, con le spalle sempre appoggiate.",
+      "rom": "Rotazione del bacino di circa 45-70° per lato.",
+      "respirazione": "Inspira scendendo, espira tornando al centro.",
+      "tempo": "3-0-2-0 (discesa delle gambe di lato 3 s, pausa 0 s, ritorno al centro 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Spalle che si staccano",
+          "correzione": "Braccia larghe premute a terra."
+        },
+        {
+          "errore": "Gambe che cadono",
+          "correzione": "Discesa lenta."
+        },
+        {
+          "errore": "Ampiezza oltre il controllo",
+          "correzione": "Scendere solo fin dove si torna."
+        }
+      ],
+      "cue": [
+        "Spalle a terra",
+        "Giù lento",
+        "Torna con l'addome",
+        "Braccia larghe"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-032 Tergicristallo alla sbarra"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare tenga le ginocchia piegate e riduca l'ampiezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Le gambe ruotano verso e lontano dalla camera: di lato il movimento è di scorcio e servirebbe una camera dai piedi o dall'alto.",
+      "non_rilevabili": [
+        {
+          "errore": "Ampiezza della rotazione",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Verifica della posa da supini con camera ai piedi."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-014",
+    "nome": "Flessioni laterali con manubrio",
+    "scheda": {
+      "descrizione": "In piedi con un manubrio in una mano, ci si piega di lato verso il carico e si torna dritti. Allena gli obliqui e il quadrato dei lombi del lato opposto.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "quadrato dei lombi"
+        ],
+        "stabilizzatori": [
+          "erettori spinali"
+        ]
+      },
+      "partenza": "In piedi, piedi alla larghezza delle anche, un manubrio in una mano lungo il fianco, l'altra mano sul fianco o dietro la testa.",
+      "esecuzione": {
+        "eccentrica": "Flessione laterale del busto verso il lato del carico, che scende lungo la coscia; busto rivolto in avanti.",
+        "concentrica": "Ritorno in posizione eretta con gli obliqui del lato opposto, senza slancio.",
+        "pausa": "Pausa di 1 secondo nella posizione di partenza prima della ripetizione successiva."
+      },
+      "rom": "Flessione laterale del busto di circa 20-30°.",
+      "respirazione": "Inspira scendendo, espira tornando.",
+      "tempo": "2-0-1-1 (flessione laterale 2 s, pausa 0 s, ritorno in verticale 1 s, pausa da dritti 1 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota o si piega in avanti",
+          "correzione": "Si piega solo di lato, come tra due vetri."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento lento."
+        },
+        {
+          "errore": "Ritorno oltre la verticale per slancio",
+          "correzione": "Fermarsi dritti."
+        },
+        {
+          "errore": "Ampiezza ridotta",
+          "correzione": "Scendere lungo la gamba fino a sentire il fianco opposto allungarsi."
+        }
+      ],
+      "cue": [
+        "Solo di lato",
+        "Scendi lungo la gamba",
+        "Torna con l'altro fianco",
+        "Lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-024 Flessione laterale al cavo",
+          "OBL-015 Suitcase carry"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare riduca il carico e l'ampiezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "frontale",
+      "lato": "entrambi",
+      "messaggio_posizione": "Camera di fronte, corpo intero visibile",
+      "messaggio_ok": "Ottima flessione!",
+      "misure": {
+        "busto": {
+          "tipo": "inclinazione",
+          "punti": [
+            "anca",
+            "spalla"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "busto",
+        "direzione": "aumenta",
+        "posizione_iniziale": 8,
+        "inizio_movimento": 14
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Scendi lungo la gamba",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "busto",
+          "statistica": "massimo",
+          "minore_di": 20
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Piegati più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.1
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Ti pieghi poco di lato.",
+          "perche_conta": "Gli obliqui lavorano soprattutto nella parte finale della flessione laterale.",
+          "come_correggere": "Piegati di lato facendo scendere il carico lungo la gamba, senza ruotare il busto.",
+          "frase_da_ricordare": "Scendi lungo la gamba."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Con lo slancio la zona lombare si carica e gli obliqui lavorano meno.",
+          "come_correggere": "Conta due secondi per piegarti.",
+          "frase_da_ricordare": "Lento di lato."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Di fronte la flessione laterale è sul piano della camera: si legge l'inclinazione del busto (anca-spalla), circa 0-5° in piedi e 20-30° piegati di lato. La rotazione e l'inclinazione in avanti del busto non sono misurabili di fronte. Superare la verticale dall'altro lato di oltre 14° viene contato come una ripetizione in più.",
+      "non_rilevabili": [
+        {
+          "errore": "Busto che ruota o si piega in avanti",
+          "motivo": "Movimento verso la camera."
+        },
+        {
+          "errore": "Lato della flessione",
+          "motivo": "L'inclinazione senza verso conta allo stesso modo i due lati."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5), per contare un lato alla volta."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-015",
+    "nome": "Suitcase carry",
+    "scheda": {
+      "descrizione": "Camminata tenendo un manubrio o un kettlebell pesante in una sola mano, come una valigia, senza piegarsi di lato. Allena gli obliqui contro la flessione laterale e la presa.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "quadrato dei lombi",
+          "avambracci",
+          "trapezio"
+        ],
+        "stabilizzatori": [
+          "glutei"
+        ]
+      },
+      "partenza": "In piedi, un manubrio o un kettlebell in una mano lungo il fianco, spalle allo stesso livello.",
+      "esecuzione": "Camminata a passi corti per la distanza stabilita mantenendo il busto dritto e le spalle allo stesso livello; poi si cambia mano.",
+      "rom": "Isometria del tronco.",
+      "respirazione": "Respirazione regolare, senza apnea prolungata.",
+      "tempo": "Distanza 15-30 m per lato",
+      "errori": [
+        {
+          "errore": "Busto che si piega verso il carico",
+          "correzione": "Spalle allo stesso livello."
+        },
+        {
+          "errore": "Spalla del carico che sale",
+          "correzione": "Spalla bassa."
+        },
+        {
+          "errore": "Passi lunghi",
+          "correzione": "Passi corti."
+        }
+      ],
+      "cue": [
+        "Spalle allo stesso livello",
+        "Busto dritto",
+        "Passi corti",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "TOT-032 Farmer walk con manubri"
+        ]
+      },
+      "precauzioni": "Sollevare e riappoggiare il carico con la schiena tesa. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "La persona si sposta ed esce dall'inquadratura dopo pochi passi; è anche una tenuta senza ripetizioni.",
+      "non_rilevabili": [
+        {
+          "errore": "Busto che si piega",
+          "motivo": "Misurabile solo da fermi."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera che segue la persona (come §7.15)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-016",
+    "nome": "Windmill con kettlebell",
+    "scheda": {
+      "descrizione": "Con un kettlebell a braccio teso sopra la testa, ci si piega di lato e in avanti fino a toccare il piede con la mano libera, poi si torna su. Esercizio avanzato per obliqui, spalla e mobilità dell'anca.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "deltoidi",
+          "grande gluteo",
+          "ischiocrurali"
+        ],
+        "stabilizzatori": [
+          "stabilizzatori della spalla"
+        ]
+      },
+      "partenza": "In piedi, piedi un po' più larghi delle anche ruotati di circa 45° dal lato opposto al kettlebell, kettlebell a braccio teso sopra la spalla, sguardo sul kettlebell.",
+      "esecuzione": {
+        "eccentrica": "Il bacino va verso il lato del kettlebell e il busto si piega di lato e in avanti finché la mano libera scende lungo la gamba fino al piede, braccio del kettlebell sempre verticale.",
+        "pausa": "Breve pausa.",
+        "concentrica": "Ritorno in piedi con il braccio sempre verticale."
+      },
+      "rom": "Flessione e rotazione combinate del busto; braccio verticale.",
+      "respirazione": "Espira tornando su.",
+      "tempo": "2-1-2-0 (discesa 2 s, pausa 1 s, salita 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Braccio che si inclina",
+          "correzione": "Braccio verticale, occhi sul kettlebell."
+        },
+        {
+          "errore": "Ginocchia molto piegate",
+          "correzione": "Gamba dal lato del kettlebell quasi tesa."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo."
+        }
+      ],
+      "cue": [
+        "Braccio verticale",
+        "Occhi sul peso",
+        "Bacino di lato",
+        "Torna lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-014 Flessioni laterali con manubrio"
+        ],
+        "progressione": [
+          "TOT-034 Turkish get-up"
+        ]
+      },
+      "precauzioni": "Esercizio avanzato: imparare senza peso. Chi ha fastidi alla spalla o alla zona lombare dovrebbe evitarlo. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Combina flessione laterale, flessione in avanti e rotazione con il carico sopra la testa: il movimento non sta su un piano visibile dalla camera e il rischio per spalla e schiena non è misurabile. Solo scheda.",
+      "non_rilevabili": [
+        {
+          "errore": "Braccio verticale",
+          "motivo": "Cambia riferimento con la rotazione."
+        }
+      ],
+      "richiesta_motore": [
+        "Campo 'solo_scheda' con avviso di sicurezza."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-017",
+    "nome": "Landmine rainbow",
+    "scheda": {
+      "descrizione": "Tenendo l'estremità del bilanciere del landmine sopra la testa a braccia tese, la si porta ad arco da un fianco all'altro. Allena gli obliqui e la stabilità contro la rotazione.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "deltoide anteriore"
+        ],
+        "stabilizzatori": [
+          "glutei"
+        ]
+      },
+      "partenza": "Di fronte al landmine, estremità del bilanciere a due mani a braccia tese davanti alla fronte, piedi alla larghezza delle spalle.",
+      "esecuzione": "L'estremità del bilanciere scende ad arco verso un fianco ruotando il busto e i piedi, torna sopra la testa e scende verso l'altro fianco, con braccia tese.",
+      "rom": "Rotazione del busto di circa 45-60° per lato.",
+      "respirazione": "Espira a ogni lato.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Braccia che si piegano",
+          "correzione": "Braccia tese."
+        },
+        {
+          "errore": "Rotazione dalla zona lombare",
+          "correzione": "Ruotare con anche e piedi."
+        },
+        {
+          "errore": "Movimento veloce",
+          "correzione": "Arco controllato."
+        }
+      ],
+      "cue": [
+        "Braccia tese",
+        "Ruota con i piedi",
+        "Arco controllato",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-023 Rotazione orizzontale al cavo"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Base del landmine stabile; carichi leggeri. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-018",
+    "nome": "Pallof press al cavo",
+    "scheda": {
+      "descrizione": "In piedi di fianco al cavo, si spinge la maniglia in avanti dallo sterno resistendo alla trazione laterale del cavo. Allena gli obliqui contro la rotazione con poco carico sulla colonna.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "grande gluteo"
+        ],
+        "stabilizzatori": [
+          "trasverso dell'addome"
+        ]
+      },
+      "partenza": "In piedi di fianco al cavo regolato all'altezza del petto, a un passo laterale di distanza, maniglia a due mani contro lo sterno, piedi alla larghezza delle spalle, ginocchia morbide.",
+      "esecuzione": {
+        "concentrica": "Le mani spingono in avanti fino a braccia distese davanti allo sterno, busto fermo e rivolto in avanti.",
+        "pausa": "Tenuta di 2 secondi a braccia distese senza farsi ruotare.",
+        "eccentrica": "Ritorno controllato delle mani allo sterno e pausa di 1 secondo prima della spinta successiva."
+      },
+      "rom": "Gomito da circa 50-70° a circa 170°; busto fermo.",
+      "respirazione": "Espira spingendo, respira normalmente nella tenuta.",
+      "tempo": "1-2-1-1 (spinta 1 s, tenuta a braccia distese 2 s, ritorno al petto 1 s, pausa 1 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota verso il cavo",
+          "correzione": "Addome e glutei contratti."
+        },
+        {
+          "errore": "Braccia che non si distendono",
+          "correzione": "Braccia distese avanti."
+        },
+        {
+          "errore": "Ritorno senza tenuta",
+          "correzione": "Tenere 2 secondi."
+        },
+        {
+          "errore": "Busto che si inclina indietro spingendo",
+          "correzione": "Busto dritto, glutei contratti."
+        }
+      ],
+      "cue": [
+        "Busto fermo",
+        "Braccia distese",
+        "Tieni due secondi",
+        "Non farti ruotare"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-020 Pallof press in ginocchio",
+          "OBL-021 Woodchop al cavo"
+        ]
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Camera dal lato opposto al cavo, anche e braccia visibili",
+      "messaggio_ok": "Ottima Pallof!",
+      "misure": {
+        "gomito": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "gomito",
+            "polso"
+          ]
+        },
+        "busto": {
+          "tipo": "inclinazione",
+          "punti": [
+            "anca",
+            "spalla"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "gomito",
+        "direzione": "aumenta",
+        "posizione_iniziale": 100,
+        "inizio_movimento": 120
+      },
+      "errori": [
+        {
+          "id": "lockout",
+          "messaggio": "Braccia distese avanti",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "gomito",
+          "statistica": "massimo",
+          "minore_di": 160
+        },
+        {
+          "id": "busto",
+          "messaggio": "Busto fermo",
+          "gravita": "giallo",
+          "momento": "durante",
+          "misura": "busto",
+          "maggiore_di": 15
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Tieni due secondi",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "lockout": {
+          "cosa_succede": "Le braccia non si distendono del tutto.",
+          "perche_conta": "La resistenza alla rotazione è massima a braccia distese.",
+          "come_correggere": "Spingi le mani in avanti fino a braccia distese e tieni la posizione un attimo.",
+          "frase_da_ricordare": "Braccia distese avanti."
+        },
+        "busto": {
+          "cosa_succede": "Il busto si inclina avanti o indietro.",
+          "perche_conta": "Inclinarsi all'indietro per spingere sposta il carico sulla zona lombare.",
+          "come_correggere": "Busto dritto e fermo, glutei e addome contratti.",
+          "frase_da_ricordare": "Busto fermo."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "Le braccia tornano subito indietro.",
+          "perche_conta": "Il lavoro degli obliqui sta nella tenuta a braccia distese.",
+          "come_correggere": "Tieni le braccia avanti per due secondi prima di tornare.",
+          "frase_da_ricordare": "Tieni due secondi."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Con la camera di lato alla persona (e quindi sul prolungamento del cavo) si legge l'estensione dei gomiti. Lo scopo dell'esercizio, non farsi ruotare dal cavo, è una rotazione verso la camera e non è misurabile: l'app conta le spinte e controlla braccia e tenuta.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto verso il cavo",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-019",
+    "nome": "Pallof isometrico",
+    "scheda": {
+      "descrizione": "Come la Pallof press, ma si mantengono le braccia distese davanti per tutto il tempo stabilito. Allena gli obliqui contro la rotazione in tenuta.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": [
+          "grande gluteo"
+        ]
+      },
+      "partenza": "Come OBL-018.",
+      "esecuzione": "Si spingono le mani in avanti e si mantiene la posizione per il tempo stabilito senza farsi ruotare.",
+      "rom": "Isometria: braccia distese, busto fermo.",
+      "respirazione": "Respirazione regolare, senza apnea.",
+      "tempo": "Tenuta di 15-30 s per lato",
+      "errori": [
+        {
+          "errore": "Busto che ruota verso il cavo",
+          "correzione": "Addome e glutei contratti."
+        },
+        {
+          "errore": "Braccia che non si distendono",
+          "correzione": "Braccia distese avanti."
+        },
+        {
+          "errore": "Apnea",
+          "correzione": "Respirare."
+        }
+      ],
+      "cue": [
+        "Busto fermo",
+        "Braccia distese",
+        "Respira",
+        "Non farti ruotare"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-018 Pallof press al cavo"
+        ]
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-018",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "È una tenuta isometrica: il motore conta ripetizioni e non gestisce il tempo di tenuta. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Modalità isometrica (come §7.8)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-020",
+    "nome": "Pallof press in ginocchio",
+    "scheda": {
+      "descrizione": "Pallof press in posizione di mezzo ginocchio, con il ginocchio vicino al cavo appoggiato a terra. Riduce l'aiuto delle gambe e aumenta il lavoro del tronco.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "grande gluteo"
+        ],
+        "stabilizzatori": [
+          "trasverso dell'addome"
+        ]
+      },
+      "partenza": "Come OBL-018, in mezzo ginocchio con il ginocchio più vicino al cavo a terra e l'altro piede avanti.",
+      "esecuzione": "Come OBL-018, in mezzo ginocchio, con pausa di 1 secondo a mani sullo sterno tra una spinta e l'altra.",
+      "rom": "Come OBL-018.",
+      "respirazione": "Espira spingendo.",
+      "tempo": "1-2-1-1 (spinta 1 s, tenuta a braccia distese 2 s, ritorno al petto 1 s, pausa 1 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota verso il cavo",
+          "correzione": "Addome e glutei contratti."
+        },
+        {
+          "errore": "Braccia che non si distendono",
+          "correzione": "Braccia distese avanti."
+        },
+        {
+          "errore": "Ritorno senza tenuta",
+          "correzione": "Tenere 2 secondi."
+        },
+        {
+          "errore": "Busto che si inclina indietro spingendo",
+          "correzione": "Busto dritto, glutei contratti."
+        }
+      ],
+      "cue": [
+        "Busto fermo",
+        "Gluteo stretto",
+        "Braccia distese",
+        "Tieni due secondi"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-018 Pallof press al cavo"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Usare un tappetino sotto il ginocchio. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-018",
+      "messaggio_posizione": "Camera dal lato opposto al cavo, in mezzo ginocchio",
+      "analizzabilita": "parziale",
+      "motivo": "Come OBL-018: stesse misure e soglie. In mezzo ginocchio il busto si vede bene, la gamba avanti può coprire l'anca.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto verso il cavo",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-021",
+    "nome": "Woodchop al cavo",
+    "scheda": {
+      "descrizione": "Si tira la maniglia del cavo alto in diagonale verso il fianco opposto, ruotando il busto, come un taglio con l'accetta. Allena gli obliqui con una rotazione potente e controllata.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "deltoide anteriore",
+          "grande gluteo"
+        ],
+        "stabilizzatori": [
+          "trasverso dell'addome"
+        ]
+      },
+      "partenza": "Di fianco al cavo alto, maniglia a due mani sopra la spalla vicina al cavo, braccia quasi tese, piedi alla larghezza delle spalle.",
+      "esecuzione": {
+        "concentrica": "La maniglia scende in diagonale verso il fianco opposto ruotando busto e anche e girando sul piede posteriore.",
+        "eccentrica": "Ritorno controllato in diagonale."
+      },
+      "rom": "Rotazione del busto di circa 60-90°.",
+      "respirazione": "Espira tirando, inspira tornando.",
+      "tempo": "1-0-2-0 (tirata in diagonale 1 s, pausa 0 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Movimento solo con le braccia",
+          "correzione": "Ruotare busto e anche."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo."
+        },
+        {
+          "errore": "Piedi fermi che bloccano la rotazione",
+          "correzione": "Ruotare sul piede posteriore."
+        }
+      ],
+      "cue": [
+        "Ruota busto e anche",
+        "Braccia quasi tese",
+        "Gira sul piede",
+        "Torna lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-028 Woodchop con elastico"
+        ],
+        "progressione": [
+          "OBL-030 Lancio rotazionale della palla medica"
+        ]
+      },
+      "precauzioni": "Carichi moderati. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-022",
+    "nome": "Woodchop dal basso verso l'alto",
+    "scheda": {
+      "descrizione": "Woodchop in cui la maniglia parte dal cavo basso e sale in diagonale sopra la spalla opposta. Allena gli obliqui con una rotazione verso l'alto.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "deltoide anteriore",
+          "grande gluteo"
+        ],
+        "stabilizzatori": [
+          "trasverso dell'addome"
+        ]
+      },
+      "partenza": "Come OBL-021, con il cavo in basso e la maniglia vicino al ginocchio dal lato del cavo.",
+      "esecuzione": "Come OBL-021, dal basso verso l'alto.",
+      "rom": "Come OBL-021.",
+      "respirazione": "Espira salendo, inspira scendendo.",
+      "tempo": "1-0-2-0 (tirata in diagonale 1 s, pausa 0 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Movimento solo con le braccia",
+          "correzione": "Ruotare busto e anche."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo."
+        },
+        {
+          "errore": "Piedi fermi che bloccano la rotazione",
+          "correzione": "Ruotare sul piede posteriore."
+        }
+      ],
+      "cue": [
+        "Ruota busto e anche",
+        "Braccia quasi tese",
+        "Spingi dalle gambe",
+        "Torna lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-021 Woodchop al cavo"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Carichi moderati. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-021",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-023",
+    "nome": "Rotazione orizzontale al cavo",
+    "scheda": {
+      "descrizione": "Con il cavo all'altezza del petto, si ruota il busto portando la maniglia dal lato del cavo al lato opposto a braccia tese. Allena gli obliqui con una rotazione orizzontale.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": [
+          "grande gluteo"
+        ]
+      },
+      "partenza": "Di fianco al cavo regolato all'altezza del petto, maniglia a due mani a braccia tese davanti allo sterno.",
+      "esecuzione": "Rotazione del busto e delle anche portando la maniglia verso il lato opposto, braccia tese, ritorno controllato.",
+      "rom": "Rotazione del busto di circa 45-60°.",
+      "respirazione": "Espira ruotando, inspira tornando.",
+      "tempo": "1-0-2-0 (rotazione 1 s, pausa 0 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Movimento solo con le braccia",
+          "correzione": "Ruotare busto e anche."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo."
+        },
+        {
+          "errore": "Anche bloccate",
+          "correzione": "Lasciar ruotare le anche."
+        }
+      ],
+      "cue": [
+        "Ruota il petto",
+        "Braccia tese",
+        "Anche e busto insieme",
+        "Torna lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-021 Woodchop al cavo"
+        ]
+      },
+      "precauzioni": "In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": "OBL-021",
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare. Nota per il motore: con 'non_analizzabile' non va applicata nessuna regola ereditata.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-024",
+    "nome": "Flessione laterale al cavo",
+    "scheda": {
+      "descrizione": "Come le flessioni laterali con manubrio, ma con la maniglia del cavo basso. Il cavo mantiene la tensione costante.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "quadrato dei lombi"
+        ],
+        "stabilizzatori": [
+          "erettori spinali"
+        ]
+      },
+      "partenza": "Di fianco al cavo basso, maniglia nella mano più vicina al cavo, busto dritto.",
+      "esecuzione": {
+        "eccentrica": "Flessione laterale del busto verso il lato del carico, che scende lungo la coscia; busto rivolto in avanti.",
+        "concentrica": "Ritorno in posizione eretta con gli obliqui del lato opposto, senza slancio.",
+        "pausa": "Pausa di 1 secondo nella posizione di partenza prima della ripetizione successiva."
+      },
+      "rom": "Flessione laterale del busto di circa 20-30°.",
+      "respirazione": "Inspira scendendo, espira tornando.",
+      "tempo": "2-0-1-1 (flessione laterale 2 s, pausa 0 s, ritorno in verticale 1 s, pausa da dritti 1 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota o si piega in avanti",
+          "correzione": "Si piega solo di lato, come tra due vetri."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento lento."
+        },
+        {
+          "errore": "Ritorno oltre la verticale per slancio",
+          "correzione": "Fermarsi dritti."
+        },
+        {
+          "errore": "Ampiezza ridotta",
+          "correzione": "Scendere lungo la gamba fino a sentire il fianco opposto allungarsi."
+        }
+      ],
+      "cue": [
+        "Solo di lato",
+        "Scendi lungo la gamba",
+        "Torna con l'altro fianco",
+        "Lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-014 Flessioni laterali con manubrio"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare riduca il carico. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "frontale",
+      "lato": "entrambi",
+      "messaggio_posizione": "Camera di fronte, corpo intero visibile",
+      "messaggio_ok": "Ottima flessione!",
+      "misure": {
+        "busto": {
+          "tipo": "inclinazione",
+          "punti": [
+            "anca",
+            "spalla"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "busto",
+        "direzione": "aumenta",
+        "posizione_iniziale": 8,
+        "inizio_movimento": 14
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Scendi lungo la gamba",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "busto",
+          "statistica": "massimo",
+          "minore_di": 20
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Piegati più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.1
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Ti pieghi poco di lato.",
+          "perche_conta": "Gli obliqui lavorano soprattutto nella parte finale della flessione laterale.",
+          "come_correggere": "Piegati di lato facendo scendere il carico lungo la gamba, senza ruotare il busto.",
+          "frase_da_ricordare": "Scendi lungo la gamba."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Con lo slancio la zona lombare si carica e gli obliqui lavorano meno.",
+          "come_correggere": "Conta due secondi per piegarti.",
+          "frase_da_ricordare": "Lento di lato."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Di fronte la flessione laterale è sul piano della camera: si legge l'inclinazione del busto (anca-spalla), circa 0-5° in piedi e 20-30° piegati di lato. La rotazione e l'inclinazione in avanti del busto non sono misurabili di fronte. La colonna del cavo accanto alla persona può disturbare la lettura della spalla vicina. Superare la verticale dall'altro lato di oltre 14° viene contato come una ripetizione in più.",
+      "non_rilevabili": [
+        {
+          "errore": "Busto che ruota o si piega in avanti",
+          "motivo": "Movimento verso la camera."
+        },
+        {
+          "errore": "Lato della flessione",
+          "motivo": "L'inclinazione senza verso conta allo stesso modo i due lati."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5), per contare un lato alla volta."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-025",
+    "nome": "Torso rotation machine",
+    "scheda": {
+      "descrizione": "Da seduti sulla macchina con le gambe bloccate, si ruota il busto contro la resistenza. Isola gli obliqui con traiettoria guidata.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": []
+      },
+      "partenza": "Seduti con le gambe bloccate, petto contro il cuscinetto, mani sulle maniglie. Regolazioni dipendenti dal modello.",
+      "esecuzione": "Rotazione controllata del busto verso un lato, ritorno, poi stessa serie dall'altro lato.",
+      "rom": "Rotazione di circa 40-60°.",
+      "respirazione": "Espira ruotando, inspira tornando.",
+      "tempo": "1-0-2-0 (rotazione 1 s, pausa 0 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Ampiezza eccessiva",
+          "correzione": "Ruotare fin dove è comodo."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento controllato."
+        },
+        {
+          "errore": "Busto che si piega",
+          "correzione": "Busto dritto."
+        }
+      ],
+      "cue": [
+        "Busto dritto",
+        "Ruota controllato",
+        "Torna lento",
+        "Ampiezza comoda"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-023 Rotazione orizzontale al cavo"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare limiti l'ampiezza. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare. La macchina copre in parte il corpo.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-026",
+    "nome": "Iperestensioni laterali su panca 45°",
+    "scheda": {
+      "descrizione": "Di fianco sulla panca per iperestensioni, con il bacino appoggiato, si piega il busto verso il basso e lo si risolleva di lato. Allena obliqui e quadrato dei lombi con una buona ampiezza.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "quadrato dei lombi"
+        ],
+        "stabilizzatori": [
+          "glutei"
+        ]
+      },
+      "partenza": "Di fianco sulla panca a 45°, anca appoggiata al cuscinetto, piedi bloccati uno davanti all'altro, mani dietro la testa o sul petto.",
+      "esecuzione": {
+        "eccentrica": "Il busto scende di lato verso il pavimento.",
+        "concentrica": "Risalita laterale del busto fino alla linea delle gambe."
+      },
+      "rom": "Flessione laterale di circa 30-45°.",
+      "respirazione": "Inspira scendendo, espira salendo.",
+      "tempo": "2-0-1-0 (discesa laterale del busto 2 s, pausa 0 s, risalita fino alla linea delle gambe 1 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota",
+          "correzione": "Spalle impilate."
+        },
+        {
+          "errore": "Risalita oltre la linea",
+          "correzione": "Fermarsi in linea con le gambe."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento lento."
+        }
+      ],
+      "cue": [
+        "Spalle impilate",
+        "Su fino alla linea",
+        "Lento",
+        "Collo rilassato"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-003 Crunch laterale a terra"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Chi ha fastidi alla zona lombare dovrebbe evitarlo. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "In appoggio su un fianco MediaPipe è poco affidabile e la panca copre il bacino.",
+      "non_rilevabili": [
+        {
+          "errore": "Flessione laterale",
+          "motivo": "Posa poco affidabile."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera davanti alla persona sdraiata e verifica di affidabilità della posa."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-027",
+    "nome": "Pallof press con elastico",
+    "scheda": {
+      "descrizione": "Pallof press con un elastico ancorato di lato all'altezza del petto. Alternativa per la casa o il riscaldamento.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome"
+        ],
+        "stabilizzatori": [
+          "grande gluteo"
+        ]
+      },
+      "partenza": "Come OBL-018, con un elastico ancorato di lato.",
+      "esecuzione": {
+        "concentrica": "Le mani spingono in avanti fino a braccia distese davanti allo sterno, busto fermo e rivolto in avanti.",
+        "pausa": "Tenuta di 2 secondi a braccia distese senza farsi ruotare.",
+        "eccentrica": "Ritorno controllato delle mani allo sterno e pausa di 1 secondo prima della spinta successiva."
+      },
+      "rom": "Come OBL-018.",
+      "respirazione": "Espira spingendo.",
+      "tempo": "1-2-1-1 (spinta 1 s, tenuta a braccia distese 2 s, ritorno al petto 1 s, pausa 1 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota verso l'ancoraggio",
+          "correzione": "Addome e glutei contratti."
+        },
+        {
+          "errore": "Braccia che non si distendono",
+          "correzione": "Braccia distese avanti."
+        },
+        {
+          "errore": "Ritorno senza tenuta",
+          "correzione": "Tenere 2 secondi."
+        },
+        {
+          "errore": "Busto che si inclina indietro spingendo",
+          "correzione": "Busto dritto, glutei contratti."
+        }
+      ],
+      "cue": [
+        "Busto fermo",
+        "Braccia distese",
+        "Tieni due secondi",
+        "Non farti ruotare"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-018 Pallof press al cavo"
+        ]
+      },
+      "precauzioni": "Controllare l'ancoraggio e l'integrità dell'elastico. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Camera dal lato opposto all'elastico, anche e braccia visibili",
+      "messaggio_ok": "Ottima Pallof!",
+      "misure": {
+        "gomito": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "gomito",
+            "polso"
+          ]
+        },
+        "busto": {
+          "tipo": "inclinazione",
+          "punti": [
+            "anca",
+            "spalla"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "gomito",
+        "direzione": "aumenta",
+        "posizione_iniziale": 100,
+        "inizio_movimento": 120
+      },
+      "errori": [
+        {
+          "id": "lockout",
+          "messaggio": "Braccia distese avanti",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "gomito",
+          "statistica": "massimo",
+          "minore_di": 160
+        },
+        {
+          "id": "busto",
+          "messaggio": "Busto fermo",
+          "gravita": "giallo",
+          "momento": "durante",
+          "misura": "busto",
+          "maggiore_di": 15
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Tieni due secondi",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "lockout": {
+          "cosa_succede": "Le braccia non si distendono del tutto.",
+          "perche_conta": "La resistenza alla rotazione è massima a braccia distese.",
+          "come_correggere": "Spingi le mani in avanti fino a braccia distese e tieni la posizione un attimo.",
+          "frase_da_ricordare": "Braccia distese avanti."
+        },
+        "busto": {
+          "cosa_succede": "Il busto si inclina avanti o indietro.",
+          "perche_conta": "Inclinarsi all'indietro per spingere sposta il carico sulla zona lombare.",
+          "come_correggere": "Busto dritto e fermo, glutei e addome contratti.",
+          "frase_da_ricordare": "Busto fermo."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "Le braccia tornano subito indietro.",
+          "perche_conta": "Il lavoro degli obliqui sta nella tenuta a braccia distese.",
+          "come_correggere": "Tieni le braccia avanti per due secondi prima di tornare.",
+          "frase_da_ricordare": "Tieni due secondi."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Con la camera di lato alla persona (e quindi sul prolungamento dell'elastico) si legge l'estensione dei gomiti. Lo scopo dell'esercizio, non farsi ruotare dall'elastico, è una rotazione verso la camera e non è misurabile: l'app conta le spinte e controlla braccia e tenuta. L'elastico non è rilevato.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto verso l'ancoraggio",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-028",
+    "nome": "Woodchop con elastico",
+    "scheda": {
+      "descrizione": "Woodchop con un elastico ancorato in alto o in basso. Alternativa per la casa o il riscaldamento.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "deltoide anteriore"
+        ],
+        "stabilizzatori": [
+          "glutei"
+        ]
+      },
+      "partenza": "Come OBL-021, con un elastico ancorato.",
+      "esecuzione": "Come OBL-021.",
+      "rom": "Come OBL-021.",
+      "respirazione": "Espira tirando.",
+      "tempo": "1-0-2-0 (tirata in diagonale 1 s, pausa 0 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Movimento solo con le braccia",
+          "correzione": "Ruotare busto e anche."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo."
+        },
+        {
+          "errore": "Piedi fermi che bloccano la rotazione",
+          "correzione": "Ruotare sul piede posteriore."
+        }
+      ],
+      "cue": [
+        "Ruota busto e anche",
+        "Braccia quasi tese",
+        "Gira sul piede",
+        "Torna lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [],
+        "progressione": [
+          "OBL-021 Woodchop al cavo"
+        ]
+      },
+      "precauzioni": "Controllare l'ancoraggio e l'integrità dell'elastico. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Il movimento principale è una rotazione del busto, che avviene verso la camera sia di lato sia di fronte: con una camera sola non è misurabile e non c'è un angolo affidabile da contare.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione del busto",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-029",
+    "nome": "Knee tuck obliquo al TRX",
+    "scheda": {
+      "descrizione": "In plank sulle mani con i piedi nelle staffe del TRX, si portano le ginocchia verso un gomito ruotando il bacino, alternando i lati. Allena obliqui e stabilità delle spalle.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "ileopsoas (flessori dell'anca)",
+          "deltoide anteriore"
+        ],
+        "stabilizzatori": [
+          "dentato anteriore"
+        ]
+      },
+      "partenza": "Come ADM-037 Knee tuck al TRX.",
+      "esecuzione": {
+        "concentrica": "Le ginocchia vanno in diagonale verso un gomito ruotando il bacino, spalle sopra le mani.",
+        "pausa": "Breve pausa.",
+        "eccentrica": "Ritorno controllato in plank, poi verso l'altro lato."
+      },
+      "rom": "Anca da circa 175° a circa 70-90° con rotazione del bacino.",
+      "respirazione": "Espira portando le ginocchia, inspira tornando.",
+      "tempo": "1-1-2-0 (ginocchia su 1 s, pausa 1 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Bacino che cede al ritorno",
+          "correzione": "Corpo in linea."
+        },
+        {
+          "errore": "Spalle che vanno indietro",
+          "correzione": "Spalle sopra le mani."
+        },
+        {
+          "errore": "Cinghie che oscillano",
+          "correzione": "Movimento controllato."
+        }
+      ],
+      "cue": [
+        "Ginocchia al gomito",
+        "Spalle sulle mani",
+        "Corpo in linea",
+        "Torna lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "ADM-037 Knee tuck al TRX"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Controllare l'ancoraggio del TRX. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Camera a terra di lato, corpo intero visibile",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "anca": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "anca",
+            "ginocchio"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "anca",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 155,
+        "inizio_movimento": 140
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Ginocchia al petto",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "anca",
+          "statistica": "minimo",
+          "maggiore_di": 100
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Torna più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Le ginocchia si avvicinano poco al petto.",
+          "perche_conta": "L'addome lavora soprattutto nella chiusura.",
+          "come_correggere": "Porta le ginocchia verso il petto mantenendo le spalle sopra le mani.",
+          "frase_da_ricordare": "Ginocchia al petto."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Con lo slancio le cinghie oscillano e si perde il controllo.",
+          "come_correggere": "Distendi le gambe in due secondi.",
+          "frase_da_ricordare": "Torna in due."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Si conta come ADM-037 Knee tuck al TRX, sull'angolo dell'anca (spalla-anca-ginocchio). La rotazione del bacino verso un lato, che distingue la versione obliqua, avviene verso la camera e non è misurabile. Nella versione obliqua la flessione dell'anca è di solito minore, quindi la soglia di ampiezza è più larga (100° invece di 90°).",
+      "non_rilevabili": [
+        {
+          "errore": "Bacino che cede in plank",
+          "motivo": "Con un angolo senza verso il bacino che cede e il bacino alto si leggono allo stesso modo."
+        },
+        {
+          "errore": "Spalle che vanno indietro",
+          "motivo": "Movimento piccolo."
+        },
+        {
+          "errore": "Rotazione del bacino verso un lato",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Angolo con verso (come §7.5)."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-030",
+    "nome": "Lancio rotazionale della palla medica",
+    "scheda": {
+      "descrizione": "Di fianco a un muro, si lancia con forza la palla medica contro il muro ruotando anche e busto. Sviluppa la potenza rotazionale per gli sport.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "grande gluteo",
+          "deltoide anteriore"
+        ],
+        "stabilizzatori": [
+          "trasverso dell'addome"
+        ]
+      },
+      "partenza": "Di fianco a un muro a circa 1-2 metri, palla medica tenuta all'altezza del fianco lontano dal muro, ginocchia morbide.",
+      "esecuzione": "Rotazione esplosiva partendo dal piede posteriore, poi anche, busto e braccia, e lancio della palla contro il muro; si riceve la palla e si ripete.",
+      "rom": "Rotazione esplosiva del busto di circa 90°.",
+      "respirazione": "Espira nel lancio.",
+      "tempo": "Esplosivo",
+      "errori": [
+        {
+          "errore": "Lancio solo con le braccia",
+          "correzione": "La rotazione parte dalle anche."
+        },
+        {
+          "errore": "Schiena arrotondata",
+          "correzione": "Busto lungo."
+        },
+        {
+          "errore": "Ricezione rigida",
+          "correzione": "Ricevere morbidi."
+        }
+      ],
+      "cue": [
+        "Parti dalle anche",
+        "Esplodi",
+        "Ricevi morbido",
+        "Busto lungo"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-021 Woodchop al cavo"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Palle morbide e muro adatto. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Gesto balistico di rotazione con lancio della palla: la rotazione non è misurabile e il gesto dura un istante.",
+      "non_rilevabili": [
+        {
+          "errore": "Rotazione",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Modalità balistica (come §4).",
+        "Campo 'solo_scheda'."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-031",
+    "nome": "Crunch obliquo su fitball",
+    "scheda": {
+      "descrizione": "Con un fianco appoggiato su una fitball e i piedi bloccati contro un muro, si solleva il busto lateralmente. Allena gli obliqui con un'ampiezza maggiore rispetto al crunch laterale a terra.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "quadrato dei lombi"
+        ],
+        "stabilizzatori": [
+          "glutei"
+        ]
+      },
+      "partenza": "Fianco appoggiato sulla fitball, gambe distese e piedi sfalsati contro la base di un muro, mano superiore dietro la testa. Busto in linea con le gambe.",
+      "esecuzione": {
+        "eccentrica": "Il busto scende di lato seguendo la palla.",
+        "pausa": "Breve pausa in basso.",
+        "concentrica": "Flessione laterale del busto verso l'alto fino al busto in linea con le gambe."
+      },
+      "rom": "Flessione laterale di circa 30-40°.",
+      "respirazione": "Inspira scendendo, espira salendo.",
+      "tempo": "2-1-1-0 (discesa laterale 2 s, pausa 1 s, risalita 1 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Busto che ruota",
+          "correzione": "Spalle impilate."
+        },
+        {
+          "errore": "Palla che rotola",
+          "correzione": "Piedi ben bloccati."
+        },
+        {
+          "errore": "Tirare la testa",
+          "correzione": "Mano leggera."
+        }
+      ],
+      "cue": [
+        "Spalle impilate",
+        "Piedi bloccati",
+        "Su di lato",
+        "Giù lento"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-003 Crunch laterale a terra"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Usare una fitball integra e ben gonfia. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Da sdraiati su un fianco MediaPipe è poco affidabile e il movimento avviene verso l'alto, sul piano frontale del corpo sdraiato. La palla copre il bacino.",
+      "non_rilevabili": [
+        {
+          "errore": "Flessione laterale",
+          "motivo": "Posa poco affidabile."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera davanti alla persona sdraiata e verifica di affidabilità della posa."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-032",
+    "nome": "Tergicristallo alla sbarra",
+    "scheda": {
+      "descrizione": "Appesi alla sbarra con le gambe sollevate in verticale, si portano le gambe da un lato all'altro come un tergicristallo. Esercizio molto avanzato per obliqui, addome e presa.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "gran dorsale"
+        ],
+        "stabilizzatori": [
+          "avambracci"
+        ]
+      },
+      "partenza": "Appesi alla sbarra, si sollevano le gambe tese fino a portare i piedi verso la sbarra (posizione di toes to bar).",
+      "esecuzione": "Le gambe ruotano da un lato all'altro mantenendo le anche flesse e il busto fermo.",
+      "rom": "Rotazione del bacino di circa 60-90° per lato.",
+      "respirazione": "Respirazione controllata.",
+      "tempo": "Controllato, circa 1 s per lato",
+      "errori": [
+        {
+          "errore": "Dondolio",
+          "correzione": "Corpo fermo."
+        },
+        {
+          "errore": "Gambe che scendono",
+          "correzione": "Gambe alte."
+        },
+        {
+          "errore": "Rotazione con slancio",
+          "correzione": "Rotazione controllata."
+        }
+      ],
+      "cue": [
+        "Gambe alte",
+        "Corpo fermo",
+        "Ruota controllato",
+        "Respira"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "OBL-013 Tergicristallo a terra"
+        ],
+        "progressione": []
+      },
+      "precauzioni": "Esercizio molto avanzato. Chi ha fastidi alle spalle o alla zona lombare dovrebbe evitarlo. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Esercizio non supportato: chiedi all'istruttore",
+      "messaggio_ok": "",
+      "misure": {},
+      "ripetizione": {},
+      "errori": [],
+      "testi_errori": {},
+      "analizzabilita": "non_analizzabile",
+      "motivo": "Le gambe ruotano verso e lontano dalla camera in posizione di sospensione: rotazione non misurabile.",
+      "non_rilevabili": [
+        {
+          "errore": "Ampiezza della rotazione",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [
+        "Camera dall'alto o seconda camera (come §7.11) per misurare le rotazioni del busto."
+      ],
+      "da_calibrare": true
+    }
+  },
+  {
+    "id": "OBL-033",
+    "nome": "Sollevamento ginocchia obliquo alla sbarra",
+    "scheda": {
+      "descrizione": "Appesi alla sbarra o in appoggio sugli avambracci alla sedia romana, si portano le ginocchia in diagonale verso una spalla, alternando i lati. Allena obliqui e addome.",
+      "muscoli": {
+        "primari": [
+          "obliqui interni ed esterni"
+        ],
+        "secondari": [
+          "retto dell'addome",
+          "ileopsoas (flessori dell'anca)"
+        ],
+        "stabilizzatori": [
+          "avambracci",
+          "gran dorsale"
+        ]
+      },
+      "partenza": "Come ADM-049 Sollevamento ginocchia alla sbarra.",
+      "esecuzione": {
+        "concentrica": "Le ginocchia salgono in diagonale verso una spalla ruotando il bacino, senza slancio.",
+        "pausa": "Breve pausa.",
+        "eccentrica": "Discesa controllata, poi verso l'altro lato."
+      },
+      "rom": "Anca da circa 170° a circa 70-90° con rotazione del bacino.",
+      "respirazione": "Espira salendo, inspira scendendo.",
+      "tempo": "1-1-2-0 (ginocchia su 1 s, pausa 1 s, ritorno 2 s, pausa 0 s)",
+      "errori": [
+        {
+          "errore": "Dondolio",
+          "correzione": "Spalle attive, discesa controllata."
+        },
+        {
+          "errore": "Slancio",
+          "correzione": "Movimento controllato."
+        },
+        {
+          "errore": "Ginocchia che salgono dritte",
+          "correzione": "Diagonale verso la spalla."
+        }
+      ],
+      "cue": [
+        "Ginocchia alla spalla",
+        "Corpo fermo",
+        "Giù lento",
+        "Alterna i lati"
+      ],
+      "regressione_progressione": {
+        "regressione": [
+          "ADM-049 Sollevamento ginocchia alla sbarra"
+        ],
+        "progressione": [
+          "OBL-032 Tergicristallo alla sbarra"
+        ]
+      },
+      "precauzioni": "Chi ha fastidi alle spalle preferisca la sedia romana. In caso di fastidi o dolore chiedere il parere di un professionista sanitario."
+    },
+    "config_app": {
+      "eredita_da": null,
+      "vista_camera": "laterale",
+      "lato": "auto",
+      "messaggio_posizione": "Di lato alla camera, corpo intero visibile",
+      "messaggio_ok": "Ottimo!",
+      "misure": {
+        "anca": {
+          "tipo": "angolo",
+          "punti": [
+            "spalla",
+            "anca",
+            "ginocchio"
+          ]
+        }
+      },
+      "ripetizione": {
+        "misura": "anca",
+        "direzione": "diminuisce",
+        "posizione_iniziale": 150,
+        "inizio_movimento": 135
+      },
+      "errori": [
+        {
+          "id": "ampiezza",
+          "messaggio": "Ginocchia sopra le anche",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "anca",
+          "statistica": "minimo",
+          "maggiore_di": 100
+        },
+        {
+          "id": "troppo_veloce",
+          "messaggio": "Scendi più lentamente",
+          "gravita": "giallo",
+          "momento": "fine",
+          "misura": "durata",
+          "statistica": "massimo",
+          "minore_di": 1.5
+        }
+      ],
+      "testi_errori": {
+        "ampiezza": {
+          "cosa_succede": "Le ginocchia salgono poco.",
+          "perche_conta": "L'addome lavora soprattutto quando il bacino si arrotola, in alto.",
+          "come_correggere": "Porta le ginocchia sopra le anche, verso il petto.",
+          "frase_da_ricordare": "Ginocchia al petto."
+        },
+        "troppo_veloce": {
+          "cosa_succede": "La ripetizione è troppo rapida.",
+          "perche_conta": "Le gambe scendono di colpo e il corpo dondola.",
+          "come_correggere": "Conta due secondi per scendere.",
+          "frase_da_ricordare": "Giù in due."
+        }
+      },
+      "analizzabilita": "parziale",
+      "motivo": "Si conta come ADM-049 Sollevamento ginocchia alla sbarra, sull'angolo dell'anca. Nella versione obliqua la flessione dell'anca è di solito minore, quindi la soglia di ampiezza è più larga. La rotazione del bacino non è misurabile.",
+      "non_rilevabili": [
+        {
+          "errore": "Dondolio del corpo",
+          "motivo": "Lo slancio si vede solo in parte con la durata."
+        },
+        {
+          "errore": "Rotazione del bacino verso un lato",
+          "motivo": "Movimento verso la camera."
+        }
+      ],
+      "richiesta_motore": [],
+      "da_calibrare": true
+    }
+  }
+]

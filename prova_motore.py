@@ -339,6 +339,39 @@ def posa_squat_fronte(ginocchio, dentro=0.0, inclina=0.0):
     return posa
 
 
+def posa_plank(abbassa_bacino=0.0, terra=False, in_piedi=False):
+    """Plank sugli avambracci visto di lato (abbassa_bacino in px, positivo = bacino che cede).
+    terra: sdraiati a pancia in giu' con le braccia lungo il corpo; in_piedi: in piedi, braccia lungo i fianchi."""
+    if in_piedi:
+        pt = {"spalla": (500, 300), "gomito": (505, 430), "polso": (510, 550), "anca": (500, 560),
+              "ginocchio": (505, 760), "caviglia": (500, 950)}
+    else:
+        y = 740 if terra else 600
+        sp, cv = (300, y), (800, y + (5 if terra else 50))
+        an = ((sp[0] + cv[0]) / 2, (sp[1] + cv[1]) / 2 + abbassa_bacino)
+        gm, pl = ((420, y + 5), (520, y + 5)) if terra else ((300, 700), (400, 700))
+        pt = {"spalla": sp, "gomito": gm, "polso": pl, "anca": an,
+              "ginocchio": ((an[0] + cv[0]) / 2, (an[1] + cv[1]) / 2), "caviglia": cv}
+    pt.update({"tallone": pt["caviglia"], "punta": pt["caviglia"]})
+    posa = punti_entrambi_lati(pt, vis_sx=0.95, vis_dx=0.4)
+    for n in ("naso", "naso_sx", "naso_dx"):
+        posa[n] = (pt["spalla"][0] - 40, pt["spalla"][1] - 30, 0.99)
+    return posa
+
+
+def posa_flessione(t):
+    """In piedi visto di fronte, busto piegato di lato di t gradi: positivo = verso la destra della persona
+    (spalla destra piu' bassa), negativo = verso la sinistra."""
+    posa = posa_fronte_gambe(90.3)
+    r = math.radians(t)
+    c, mezza = (500, 260), 80
+    for lato, verso in (("dx", -1), ("sx", 1)):
+        x = c[0] + verso * mezza * math.cos(r)
+        y = c[1] - verso * mezza * math.sin(r)
+        posa[f"spalla_{lato}"] = (x, y, 0.95)
+    return posa
+
+
 def ripetizione(fn_posa, inizio, fondo, secondi=2.0, **extra_fondo):
     """Genera una ripetizione: da 'inizio' a 'fondo' e ritorno, piu' una pausa."""
     n = int(secondi * FPS)
@@ -367,6 +400,23 @@ def posa_pullover(spalla, gomito=160.0, sollevamento=0.0):
     for nome, (x, y) in {"spalla": sp, "gomito": g, "polso": po, "anca": an}.items():
         posa[f"{nome}_sx"] = (x, y, 0.95)
         posa[f"{nome}_dx"] = (x + 5, y - 4, 0.4)
+    return posa
+
+
+def posa_iperestensione(anca, panca=45.0):
+    """Iperestensioni viste di lato. anca = angolo con il verso: 180 = corpo in linea, piu' di 180 = busto
+    piegato verso il basso, meno di 180 = oltre la linea. panca = inclinazione delle gambe (45 o 0 = orizzontale)."""
+    an = (600.0, 500.0)
+    g = math.radians(180 - panca)
+    gi = (an[0] + 180 * math.cos(g), an[1] + 180 * math.sin(g))
+    cv = (an[0] + 360 * math.cos(g), an[1] + 360 * math.sin(g))
+    b = math.radians(-panca + (anca - 180))
+    sp = (an[0] + 200 * math.cos(b), an[1] + 200 * math.sin(b))
+    pt = {"spalla": sp, "gomito": sp, "polso": sp, "anca": an, "ginocchio": gi, "caviglia": cv,
+          "tallone": cv, "punta": cv}
+    posa = punti_entrambi_lati(pt, vis_sx=0.95, vis_dx=0.4)
+    for n in ("naso", "naso_sx", "naso_dx"):
+        posa[n] = (sp[0] + 40 * math.cos(b), sp[1] + 40 * math.sin(b), 0.99)
     return posa
 
 
@@ -720,6 +770,57 @@ def main():
     ok = [e["motivo"] for e in ev if e["tipo"] == "annullata"] == ["non_chiusa"] and not any(e["tipo"] == "ripetizione" for e in ev)
     risultati.append(ok)
     print(f"{'OK ' if ok else 'ERRORE'}  Squat risalito a meta' e ridisceso: ripetizione non contata")
+
+    # Tenute con condizioni multiple: plank vero conta, in piedi o sdraiati a terra no; bacino che cede segnalato
+    pl = posa_plank
+    fr = ([pl(in_piedi=True)] * (2 * FPS) + [pl()] * (8 * FPS) + [pl(in_piedi=True)] * (2 * FPS)
+          + [pl(terra=True)] * (6 * FPS) + [pl(abbassa_bacino=60)] * (5 * FPS) + [pl(terra=True)] * (2 * FPS))
+    ev = esegui(Analizzatore(es["ADM-016"]), fr)
+    durate = [e["durata_s"] for e in ev if e["tipo"] == "ripetizione"]
+    errori = sorted({e["id"] for e in ev if e["tipo"] == "errore"})
+    ok = len(durate) == 2 and 7 <= durate[0] <= 8.5 and errori == ["bacino_cede"]
+    risultati.append(ok)
+    print(f"{'OK ' if ok else 'ERRORE'}  Plank ADM-016: tenute {durate} s (attese 2: ~8 s e ~5 s), errori {errori}; in piedi e sdraiati non contano")
+    fl_terra = posa_front_lever(90.3)
+    for l in ("sx", "dx"):                      # braccia lungo il corpo, verso le anche
+        sp = fl_terra[f"spalla_{l}"]
+        fl_terra[f"gomito_{l}"] = (sp[0] + 120, sp[1] + 5, sp[2])
+        fl_terra[f"polso_{l}"] = (sp[0] + 230, sp[1] + 8, sp[2])
+    ev = esegui(Analizzatore(es["DOR-064"]), [posa_front_lever(178.3)] * FPS + [fl_terra] * (6 * FPS) + [posa_front_lever(178.3)] * (2 * FPS))
+    ok = not any(e["tipo"] == "ripetizione" for e in ev)
+    risultati.append(ok)
+    print(f"{'OK ' if ok else 'ERRORE'}  Front lever DOR-064: sdraiati con le braccia lungo il corpo non parte il cronometro")
+
+    # Flessioni laterali OBL-014: conta solo il lato scelto (prima superare la verticale dall'altro lato contava)
+    fl = lambda t, **kw: posa_flessione(t)
+    fr = ([fl(2.3)] * FPS + ripetizione_fasi(fl, 2.3, 25.2, 1.5, 0, 1) + ripetizione_fasi(fl, 2.3, 14.4, 3, 0, 1)
+          + ripetizione_fasi(fl, 2.3, -25.2, 1.5, 0, 1))
+    scelte = es["OBL-014"]["impostazioni"][0]["opzioni"]
+    risultati.append(verifica("Flessioni laterali OBL-014 (carico a destra)",
+                              esegui(Analizzatore(applica_impostazioni(es["OBL-014"], scelte[0]["imposta"])), fr), [[], ["ampiezza"]]))
+    ev = esegui(Analizzatore(applica_impostazioni(es["OBL-014"], scelte[1]["imposta"])), fr)
+    n = sum(e["tipo"] == "ripetizione" for e in ev)
+    risultati.append(n == 1)
+    print(f"{'OK ' if n == 1 else 'ERRORE'}  Flessioni laterali OBL-014 (carico a sinistra): {n} ripetizione (attesa 1, quella a sinistra)")
+
+    # Lombari: angolo dell'anca con il verso, "oltre la linea" in alto (LOM-007 sulla sosta prima della ripetizione,
+    # LOM-013 al punto di inversione) e tenuta Sorensen LOM-011
+    ip = lambda a, **kw: posa_iperestensione(a)
+    fr = ([ip(185.3)] * FPS + ripetizione_fasi(ip, 185.3, 260.4, 2, 1, 1)
+          + [ip(160.3)] * FPS + [ip(185.3)] * (FPS // 2) + ripetizione_fasi(ip, 185.3, 260.4, 2, 1, 1))
+    risultati.append(verifica("Iperestensioni LOM-007 (oltre la linea prima della 2a)", esegui(crea_analizzatore(es["LOM-007"]), fr),
+                              [[], ["iperestensione"]]))
+    fr = [ip(215.2)] * FPS + ripetizione_fasi(ip, 215.2, 178.3, 1, 1, 2) + ripetizione_fasi(ip, 215.2, 160.3, 1, 1, 2)
+    risultati.append(verifica("Back extension su fitball LOM-013", esegui(crea_analizzatore(es["LOM-013"]), fr),
+                              [[], ["iperestensione"]]))
+    so = lambda a, **kw: posa_iperestensione(a, panca=0)
+    ev = esegui(crea_analizzatore(es["LOM-011"]), tenuta(so, 260.4, 180.3, 8))
+    durate = [round(e["durata_s"]) for e in ev if e["tipo"] == "ripetizione"]
+    errori = [e["id"] for e in ev if e["tipo"] == "errore"]
+    ev2 = esegui(crea_analizzatore(es["LOM-011"]), tenuta(ip, 260.4, 180.3, 8))
+    ok = len(durate) == 1 and 7 <= durate[0] <= 9 and not errori and not any(e["tipo"] == "ripetizione" for e in ev2)
+    risultati.append(ok)
+    print(f"{'OK ' if ok else 'ERRORE'}  Sorensen LOM-011: tenuta {durate} s (attesa ~8), errori {errori}; busto inclinato non conta")
 
     # Ogni esercizio analizzabile deve girare senza bloccarsi su una posa completa (tutti i punti, naso con lato)
     bloccati = []
