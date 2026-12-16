@@ -533,6 +533,48 @@ var JutaSchede = (function () {
     return [t, corpo];
   }
 
+
+  // --- storico degli allenamenti (solo su questo telefono)
+  function oraBreve(iso) { var d = new Date(iso); return isNaN(d) ? "" : ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function paginaStorico() {
+    var sto = leggiStorico(), corpo = el("div", { className: "sc-corpo" });
+    var sessioni = sto.sessioni.slice().reverse();
+    if (!sessioni.length) corpo.append(el("div", { className: "sc-vuoto" }, el("b", { textContent: "Nessun allenamento ancora" }),
+      el("span", { textContent: "Apri un giorno di una scheda e premi «Inizia allenamento»: ogni serie fatta finisce qui." })));
+    sessioni.forEach(function (s) {
+      var serie = 0; (s.esercizi || []).forEach(function (x) { serie += (x.serie || []).length; });
+      var minuti = s.fine ? Math.max(1, Math.round((new Date(s.fine) - new Date(s.data)) / 60000)) : 0;
+      var dett = el("div", { className: "sc-sto-dettaglio", hidden: true });
+      (s.esercizi || []).forEach(function (x) { dett.append(el("div", { className: "sc-riepilogo-es" }, el("b", { textContent: x.nome }), el("small", { textContent: testoSerie(x.serie || []) }))); });
+      dett.append(bottone("Elimina questo allenamento", "btn sc-rosso", function () {
+        conferma("Eliminare l'allenamento del " + dataBreve(s.data) + "?", "Non si può annullare.", "Elimina").then(function (si) {
+          if (!si) return;
+          var tutto = leggiStorico(); tutto.sessioni = tutto.sessioni.filter(function (x) { return x.id !== s.id; });
+          salvaStorico(tutto); ridisegna();
+        });
+      }));
+      var testa = el("button", { type: "button", className: "sc-riga", aria: { expanded: "false" } },
+        el("span", { className: "sc-riga-testo" },
+          el("b", { textContent: dataBreve(s.data) + " · " + oraBreve(s.data) }),
+          el("small", { textContent: [(s.scheda && s.scheda.nome) || "", (s.giorno && s.giorno.nome) || ""].filter(Boolean).join(" · ") }),
+          el("small", { textContent: serie + " serie" + (minuti ? " · " + minuti + " min" : "") + (s.modo === "camera" ? " · con camera" : " · senza camera") })),
+        el("span", { className: "sc-freccia", textContent: "▾", aria: { hidden: "true" } }));
+      testa.onclick = function () { dett.hidden = !dett.hidden; testa.setAttribute("aria-expanded", String(!dett.hidden)); };
+      corpo.append(el("div", { className: "sc-sto" }, testa, dett));
+    });
+    if (sessioni.length) corpo.append(el("p", { className: "nota", textContent: "Lo storico resta su questo telefono ed entra nel file di «Esporta»." }));
+    return [testata("Storico allenamenti", sessioni.length ? sessioni.length + (sessioni.length === 1 ? " allenamento" : " allenamenti") : "", function () { vai({ pagina: "elenco" }); }), corpo];
+  }
+  // ultime volte di un esercizio (pagina dei dettagli)
+  function storicoEsercizio(uid, idEs) {
+    var out = [], sto = leggiStorico().sessioni;
+    for (var i = sto.length - 1; i >= 0 && out.length < 5; i--) {
+      var x = trova(sto[i].esercizi || [], "uid", uid) || trova(sto[i].esercizi || [], "id", idEs);
+      if (x && x.serie && x.serie.length) out.push(dataBreve(sto[i].data) + ": " + testoSerie(x.serie));
+    }
+    return out;
+  }
+
   // ------------------------------------------------------------------ pagine
   function vista() { return api.$("mie-schede"); }
   function vai(nuova) { rotta = nuova; disegna(); vista().scrollTop = 0; }
@@ -582,6 +624,10 @@ var JutaSchede = (function () {
       bottone("+ Nuova scheda", "btn primario sc-grande", nuovaScheda),
       api.apriPronte ? bottone("Parti da una scheda pronta", "btn sc-grande", function () { api.apriPronte(); }) : null,
       avvisoSalvataggio(),
+      (function () {
+        var n = leggiStorico().sessioni.length;
+        return bottone("Storico allenamenti" + (n ? " (" + n + ")" : ""), "btn sc-grande", function () { vai({ pagina: "storico" }); });
+      })(),
       el("div", { className: "sc-in-fondo" },
         el("b", { className: "sc-titoletto", textContent: "Backup e cambio telefono" }),
         el("div", { className: "sc-due" },
@@ -795,6 +841,12 @@ var JutaSchede = (function () {
       el("label", { className: "sc-campo" }, el("span", { textContent: "Tempo di esecuzione" }), tempo,
         el("small", { className: "nota", textContent: tempoCat ? "Dalla scheda Juta: " + tempoCat + " (discesa-pausa-salita-pausa, secondi)" : "Discesa-pausa-salita-pausa, in secondi" })),
       el("label", { className: "sc-campo" }, el("span", { textContent: "Note" }), note),
+      (function () {
+        var righe = storicoEsercizio(e.uid, e.id);
+        if (!righe.length) return null;
+        return el("div", { className: "sc-campo" }, el("span", { textContent: "Le ultime volte" }),
+          aggiungi(el("div", { className: "sc-ultime" }), righe.map(function (r) { return el("div", { textContent: r }); })));
+      })(),
       v ? bottone("Come si fa", "btn sc-grande", function () { api.apriCome(e.id); }) : null,
       el("div", { className: "sc-in-fondo" },
         bottone("Togli dalla scheda", "btn sc-grande sc-rosso", function () {
@@ -809,7 +861,7 @@ var JutaSchede = (function () {
   function disegnaPagina() {
     return rotta.pagina === "scheda" ? paginaScheda() : rotta.pagina === "giorno" ? paginaGiorno()
       : rotta.pagina === "aggiungi" ? paginaAggiungi() : rotta.pagina === "esercizio" ? paginaEsercizio()
-      : rotta.pagina === "allena" ? paginaAllena() : paginaElenco();
+      : rotta.pagina === "allena" ? paginaAllena() : rotta.pagina === "storico" ? paginaStorico() : paginaElenco();
   }
   function disegna() {
     var v = vista();

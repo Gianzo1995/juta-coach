@@ -210,8 +210,23 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
   lettura). Le schede della prima versione (`juta-mie-schede`, giornate A/B) vengono copiate una sola volta
   (`juta-mie-schede-copiate`). Nessun `prompt/confirm`: fogli dal basso (`foglio()`). Codice senza funzioni recenti
   (iPhone non nuovi). Prove: Playwright su `sito/` con viewport 375×667 (non nel repo).
-  Da fare: esporta/importa (file), "Inizia allenamento" (sequenza, live, timer di recupero, salta/indietro), storico
-  di carichi e ripetizioni fatte.
+  **Esporta/Importa** (16/12/2026): file JSON `{app: "juta-coach", tipo: "schede", versione, schede, storico?}` con il foglio
+  di condivisione (`navigator.share` con file) o scaricamento; importa = Aggiungi (nuovi id) o Sostituisci; lo storico si unisce
+  per id. "Esporta questa scheda" = una sola scheda senza storico.
+  **Inizia allenamento** (pagina `allena`): scelta "Con la camera" / "Senza camera" (ricordata in `juta-allenamento-modo`).
+  Con camera: `api.avviaSerie` = `avviaLiveScheda()` in app.html (scegli + scelte dell'esercizio, `allena` globale, pulsante
+  `#b-fine-serie`); la serie finisce con "Serie finita", Stop o 6 s fermi (evento `serie`) → `concludiSerieScheda()` chiude
+  camera e registrazione e restituisce `{rip, corrette, tenuta, errore}`; "Rivedi la serie" apre la revisione e torna alla
+  scheda (`ritornoRevisione`). Senza camera: ripetizioni/secondi e kg con −/+, "Serie fatta". Poi timer di recupero (fine
+  calcolata sull'orologio, voce a 10 s e "Via", +30 s, Salta), ripetizioni e kg correggibili; Indietro/Salta tra esercizi,
+  "Come si fa" (torna con `JutaSchede.torna`). Esercizi non analizzabili: solo serie a mano. Stato in
+  `juta-allenamento-in-corso` (si riprende entro 4 ore). Schermo acceso con `navigator.wakeLock` dove c'è (iOS 16.4+).
+  **Storico** (`juta-storico`, `{versione, sessioni: [{id, data, fine, scheda, giorno, modo, esercizi: [{uid, id, nome,
+  serie: [{rip, kg, corrette?, tenuta?, camera?}]}]}]}`): ogni serie salvata subito; pagina "Storico allenamenti" (apri,
+  elimina), "Ultima volta" durante l'allenamento, "Le ultime volte" nei dettagli dell'esercizio, kg proposti dall'ultima volta.
+  Prove Playwright (fuori dal repo): camera finta di Chrome + `__JUTA_PROVA` con uno squat simulato (3 ripetizioni contate).
+  Da verificare su iPhone: permesso della camera a ogni serie (la camera si chiude durante il recupero), voce del timer
+  con lo schermo bloccato, foglio di condivisione per l'esporta.
 - **Lombari (27/11/2026)**: 14 esercizi LOM (gruppo «Lombari»), 10 analizzabili (7 del catalogo + tenute LOM-002 superman
   isometrico, LOM-006 plank inverso, LOM-011 Sorensen hold, regole proposte dall'app). Iperestensioni LOM-007/008/009/010 e
   back extension su fitball LOM-013: anca con `angolo_orientato` [spalla, anca, ginocchio] (180 = in linea, >180 = piegati,
