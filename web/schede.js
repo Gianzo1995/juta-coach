@@ -167,7 +167,7 @@ var JutaSchede = (function () {
       opzioni.pulsanti.forEach(function (p) {
         fila.append(bottone(p.testo, "btn sc-grande " + (p.tipo || ""), function () { chiudi(p.valore); }));
       });
-      fila.append(bottone("Annulla", "btn sc-grande sc-annulla", function () { chiudi(null); }));
+      fila.append(bottone(opzioni.annulla || "Annulla", "btn sc-grande sc-annulla", function () { chiudi(null); }));
       box.append(fila);
       velo.append(box);
       velo.onclick = function (ev) { if (ev.target === velo) chiudi(null); };
@@ -190,6 +190,77 @@ var JutaSchede = (function () {
     if (!a) { a = el("div", { id: "sc-avviso", className: "sc-avviso", attr: { role: "status" } }); document.body.append(a); }
     a.textContent = t; a.hidden = false;
     clearTimeout(timerAvviso); timerAvviso = setTimeout(function () { a.hidden = true; }, 1800);
+  }
+
+  // ------------------------------------------------------------------ esporta / importa (backup su file)
+  var CHIAVE_STORICO = "juta-storico";
+  function oggi() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function nomeFile(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "scheda"; }
+  function leggiStorico() {
+    try { var s = JSON.parse(localStorage.getItem(CHIAVE_STORICO) || "null"); return s && Array.isArray(s.sessioni) ? s : { versione: 1, sessioni: [] }; }
+    catch (e) { return { versione: 1, sessioni: [] }; }
+  }
+  // file JSON: con il foglio di condivisione di iPhone (Salva su File, WhatsApp, Mail…) se c'e', altrimenti scaricamento
+  function esporta(schede, nome, conStorico) {
+    var contenuto = { app: "juta-coach", tipo: "schede", versione: 1, data: new Date().toISOString(), schede: schede };
+    if (conStorico) contenuto.storico = leggiStorico();
+    var testoFile = JSON.stringify(contenuto, null, 1), file = nome + ".json";
+    var blob = new Blob([testoFile], { type: "application/json" });
+    try {
+      var f = new File([blob], file, { type: "application/json" });
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [f] })) {
+        navigator.share({ files: [f], title: file }).then(function () { avviso("Backup pronto"); }, function (e) {
+          if (!e || e.name !== "AbortError") scarica(blob, file);
+        });
+        return;
+      }
+    } catch (e) {}
+    scarica(blob, file);
+  }
+  function scarica(blob, file) {
+    var url = URL.createObjectURL(blob), a = el("a", { href: url, download: file });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    avviso("File salvato: " + file);
+  }
+  function scegliFile() {
+    var input = el("input", { type: "file", accept: "application/json,.json,text/plain,.txt" });
+    input.style.display = "none";
+    input.onchange = function () {
+      var f = input.files && input.files[0]; input.remove();
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { importa(String(r.result || "")); };
+      r.onerror = function () { foglio({ titolo: "Non riesco a leggere il file", pulsanti: [], annulla: "Chiudi" }); };
+      r.readAsText(f);
+    };
+    document.body.append(input); input.click();
+  }
+  function importa(testoFile) {
+    var d = null;
+    try { d = JSON.parse(testoFile); } catch (e) {}
+    if (!d || d.app !== "juta-coach" || !Array.isArray(d.schede)) {
+      foglio({ titolo: "File non valido", messaggio: "Scegli un file esportato da Juta Coach con «Esporta» (finisce con .json).", pulsanti: [], annulla: "Chiudi" });
+      return;
+    }
+    var nuove = pulisci(d).schede;
+    nuove.forEach(function (s) { s.id = nuovoId(); s.giorni.forEach(function (g) { g.id = nuovoId(); g.esercizi.forEach(function (e) { e.uid = nuovoId(); }); }); });
+    var sto = d.storico && Array.isArray(d.storico.sessioni) ? d.storico.sessioni : [];
+    var msg = (nuove.length === 1 ? "1 scheda" : nuove.length + " schede") + (sto.length ? " e " + sto.length + " allenamenti nello storico" : "") + ".";
+    var pulsanti = [{ testo: "Aggiungi alle mie schede", valore: "aggiungi", tipo: "primario" }];
+    if (dati.schede.length) pulsanti.push({ testo: "Sostituisci tutte le mie schede", valore: "sostituisci", tipo: "pericolo" });
+    foglio({ titolo: "Nel file: " + msg, messaggio: dati.schede.length ? "Le tue schede attuali sono " + dati.schede.length + ". «Sostituisci» le cancella." : "", pulsanti: pulsanti }).then(function (r) {
+      if (!r.valore) return;
+      dati.schede = r.valore === "sostituisci" ? nuove : nuove.concat(dati.schede);
+      if (sto.length) {
+        var mio = leggiStorico(), visti = {};
+        mio.sessioni.forEach(function (x) { visti[x.id] = 1; });
+        sto.forEach(function (x) { if (x && x.id && !visti[x.id]) mio.sessioni.push(x); });
+        mio.sessioni.sort(function (a, b) { return String(a.data) < String(b.data) ? -1 : 1; });
+        try { localStorage.setItem(CHIAVE_STORICO, JSON.stringify(mio)); } catch (e) {}
+      }
+      salva(); vai({ pagina: "elenco" }); avviso("Importate: " + msg.replace(/\.$/, ""));
+    });
   }
 
   // ------------------------------------------------------------------ pagine
@@ -233,6 +304,15 @@ var JutaSchede = (function () {
       bottone("+ Nuova scheda", "btn primario sc-grande", nuovaScheda),
       api.apriPronte ? bottone("Parti da una scheda pronta", "btn sc-grande", function () { api.apriPronte(); }) : null,
       avvisoSalvataggio(),
+      el("div", { className: "sc-in-fondo" },
+        el("b", { className: "sc-titoletto", textContent: "Backup e cambio telefono" }),
+        el("div", { className: "sc-due" },
+          bottone("Esporta", "btn sc-grande", function () {
+            if (!dati.schede.length) { avviso("Non ci sono schede da esportare"); return; }
+            esporta(dati.schede, "juta-schede-" + oggi(), true);
+          }),
+          bottone("Importa", "btn sc-grande", scegliFile)),
+        el("small", { className: "nota", textContent: "«Esporta» crea un file con tutte le schede e lo storico: salvalo su File o mandalo a te stesso. Sul nuovo telefono usa «Importa»." })),
       el("p", { className: "nota", textContent: "Le schede restano solo su questo telefono, nessun account. Consiglio: aggiungi l'app alla schermata Home (Condividi → Aggiungi alla schermata Home), altrimenti Safari può cancellarle se non apri l'app per qualche settimana." })
     ]);
     return [testata("Le mie schede", "", function () { api.esci(); }), corpo];
@@ -271,6 +351,7 @@ var JutaSchede = (function () {
         bottone("Rinomina scheda", "btn sc-grande", function () {
           chiediNome("Nuovo nome della scheda", s.nome).then(function (n) { if (n) { s.nome = n; salva(); ridisegna(); } });
         }),
+        bottone("Esporta questa scheda", "btn sc-grande", function () { esporta([s], nomeFile(s.nome), false); }),
         bottone("Elimina scheda", "btn sc-grande sc-rosso", function () {
           conferma("Eliminare «" + s.nome + "»?", "Si cancellano la scheda e tutti i suoi giorni. Non si può annullare.", "Elimina").then(function (si) {
             if (!si) return;
@@ -471,6 +552,7 @@ var JutaSchede = (function () {
     },
     conta: function () { return (dati || carica()).schede.length; },
     _dati: function () { return dati; },          // per le prove automatiche
-    _pulisci: pulisci
+    _pulisci: pulisci,
+    _importa: function (t) { importa(t); }
   };
 })();
