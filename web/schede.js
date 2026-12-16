@@ -263,6 +263,276 @@ var JutaSchede = (function () {
     });
   }
 
+
+  // ------------------------------------------------------------------ allenamento guidato
+  // modo "camera": ogni serie si fa con l'analisi live (finita la serie la camera si chiude e parte il recupero);
+  // modo "libero": niente camera, solo scheda, serie fatte e timer di recupero (per chi e' gia' esperto).
+  // Ogni serie fatta viene salvata subito nello storico (localStorage "juta-storico").
+  var CHIAVE_IN_CORSO = "juta-allenamento-in-corso", CHIAVE_MODO = "juta-allenamento-modo";
+  var al = null, timer = 0, blocco = null;
+
+  function salvaStorico(sto) { try { localStorage.setItem(CHIAVE_STORICO, JSON.stringify(sto)); } catch (e) { salvataggioOk = false; } }
+  function sessioneStorico(id) { var sto = leggiStorico(); return { sto: sto, s: trova(sto.sessioni, "id", id) }; }
+  function registra(serie) {          // serie: { rip, kg, corrette?, tenuta? } dell'esercizio corrente
+    var r = sessioneStorico(al.sessione), e = esercizioCorrente();
+    if (!r.s) { r.s = { id: al.sessione, data: new Date().toISOString(), scheda: { id: al.scheda, nome: schedaCorrente().nome },
+      giorno: { id: al.giorno, nome: giornoCorrente().nome }, modo: al.modo, esercizi: [] }; r.sto.sessioni.push(r.s); }
+    var x = trova(r.s.esercizi, "uid", e.uid);
+    if (!x) { x = { uid: e.uid, id: e.id, nome: nomeEs(e), serie: [] }; r.s.esercizi.push(x); }
+    x.serie.push(serie); r.s.fine = new Date().toISOString();
+    salvaStorico(r.sto);
+    return x.serie.length - 1;
+  }
+  function correggi(indice, campo, valore) {
+    var r = sessioneStorico(al.sessione), x = r.s && trova(r.s.esercizi, "uid", esercizioCorrente().uid);
+    if (x && x.serie[indice]) { x.serie[indice][campo] = valore; salvaStorico(r.sto); }
+  }
+  function fatteDi(uid) {
+    var r = sessioneStorico(al.sessione), x = r.s && trova(r.s.esercizi, "uid", uid);
+    return x ? x.serie : [];
+  }
+  // l'ultima volta che e' stato fatto questo esercizio di questa scheda (sessioni precedenti)
+  function ultimaVolta(uid, idEs, esclusa) {
+    var sto = leggiStorico().sessioni;
+    for (var i = sto.length - 1; i >= 0; i--) {
+      if (sto[i].id === esclusa) continue;
+      var x = trova(sto[i].esercizi || [], "uid", uid) || trova(sto[i].esercizi || [], "id", idEs);
+      if (x && x.serie && x.serie.length) return { data: sto[i].data, serie: x.serie };
+    }
+    return null;
+  }
+  function testoSerie(lista) {
+    return lista.map(function (x) {
+      var t = x.tenuta !== null && x.tenuta !== undefined ? x.tenuta + " s" : (x.rip === null || x.rip === undefined ? "?" : x.rip);
+      return t + (x.kg !== null && x.kg !== undefined ? " × " + virgola(x.kg) + " kg" : (x.tenuta !== null && x.tenuta !== undefined ? "" : " rip"));
+    }).join(" · ");
+  }
+  function dataBreve(iso) {
+    var d = new Date(iso); if (isNaN(d)) return "";
+    var mesi = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+    return d.getDate() + " " + mesi[d.getMonth()];
+  }
+
+  function schedaCorrente() { return trova(dati.schede, "id", al.scheda); }
+  function giornoCorrente() { var s = schedaCorrente(); return s && trova(s.giorni, "id", al.giorno); }
+  function esercizioCorrente() { var g = giornoCorrente(); return g && g.esercizi[al.i]; }
+  function salvaInCorso() { try { localStorage.setItem(CHIAVE_IN_CORSO, JSON.stringify(al)); } catch (e) {} }
+  function leggiInCorso() {
+    try {
+      var a = JSON.parse(localStorage.getItem(CHIAVE_IN_CORSO) || "null");
+      if (!a || Date.now() - a.avvio > 4 * 3600 * 1000) return null;          // dopo 4 ore non si riprende
+      dati = dati || carica();
+      var s = trova(dati.schede, "id", a.scheda), g = s && trova(s.giorni, "id", a.giorno);
+      return g && g.esercizi.length ? a : null;
+    } catch (e) { return null; }
+  }
+  function bloccaSchermo() { try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (b) { blocco = b; }, function () {}); } catch (e) {} }
+  function sbloccaSchermo() { try { if (blocco) blocco.release(); } catch (e) {} blocco = null; }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && al && !blocco) bloccaSchermo(); });
+
+  function iniziaAllenamento(s, g) {
+    var ricordo = ""; try { ricordo = localStorage.getItem(CHIAVE_MODO) || ""; } catch (e) {}
+    var camera = { testo: "Con la camera: l'app conta e ti corregge", valore: "camera", tipo: ricordo !== "libero" ? "primario" : "" };
+    var libero = { testo: "Senza camera: solo scheda e timer", valore: "libero", tipo: ricordo === "libero" ? "primario" : "" };
+    var pulsanti = api.live ? (ricordo === "libero" ? [libero, camera] : [camera, libero]) : [libero];
+    foglio({ titolo: "Come ti alleni oggi?", messaggio: api.live ? "Senza camera è più veloce: segni tu le serie fatte. Puoi cambiare a ogni esercizio." : "In questa versione la camera live non c'è: usa la versione Safari per l'analisi.", pulsanti: pulsanti })
+      .then(function (r) {
+        if (!r.valore) return;
+        try { localStorage.setItem(CHIAVE_MODO, r.valore); } catch (e) {}
+        if (api.attivaVoce) api.attivaVoce();
+        al = { scheda: s.id, giorno: g.id, modo: r.valore, i: 0, sessione: nuovoId(), avvio: Date.now(), recupero: null };
+        salvaInCorso(); bloccaSchermo();
+        vai({ pagina: "allena" });
+      });
+  }
+  function chiudiAllenamento() {
+    clearInterval(timer); timer = 0; sbloccaSchermo();
+    try { localStorage.removeItem(CHIAVE_IN_CORSO); } catch (e) {}
+    var g = al && { pagina: "giorno", scheda: al.scheda, giorno: al.giorno }; al = null;
+    vai(g || { pagina: "elenco" });
+  }
+  function vaiEsercizio(i) {
+    var g = giornoCorrente();
+    clearInterval(timer); timer = 0; al.recupero = null;
+    if (i >= g.esercizi.length) { al.finito = true; salvaInCorso(); vai({ pagina: "allena" }); return; }
+    al.i = Math.max(0, i); al.finito = false; salvaInCorso(); vai({ pagina: "allena" });
+  }
+  // serie fatta (dalla camera o a mano): si salva e parte il recupero
+  function serieFatta(serie) {
+    var e = esercizioCorrente();
+    var indice = registra(serie);
+    var fatte = fatteDi(e.uid).length;
+    if (fatte >= e.serie && al.i === giornoCorrente().esercizi.length - 1) {     // ultima serie dell'ultimo esercizio
+      al.finito = true; al.ultima = indice; salvaInCorso(); vai({ pagina: "allena" }); return;
+    }
+    al.recupero = { fine: Date.now() + e.recupero * 1000, indice: indice, detto: {} };
+    salvaInCorso(); vai({ pagina: "allena" });
+  }
+  function dopoRecupero() {
+    clearInterval(timer); timer = 0;
+    var e = esercizioCorrente();
+    al.recupero = null;
+    if (fatteDi(e.uid).length >= e.serie) { vaiEsercizio(al.i + 1); return; }
+    salvaInCorso(); vai({ pagina: "allena" });
+  }
+  function avviaSerieCamera(e) {
+    api.avviaSerie(e.id, e.scelte, function (sintesi, errore) {
+      api.mostraVista("mie-schede");
+      if (errore) { disegna(); foglio({ titolo: "La camera non è partita", messaggio: (errore && errore.message) || "Controlla il permesso della fotocamera, oppure segna la serie senza camera.", pulsanti: [], annulla: "Chiudi" }); return; }
+      if (!sintesi) {
+        disegna();
+        foglio({ titolo: "Nessuna ripetizione contata", messaggio: "La camera non ha visto ripetizioni. Puoi riprovare o segnare la serie a mano.", pulsanti: [], annulla: "Chiudi" });
+        return;
+      }
+      serieFatta({ rip: sintesi.tenuta !== null ? null : sintesi.rip, tenuta: sintesi.tenuta, corrette: sintesi.tenuta !== null ? null : sintesi.corrette,
+        kg: al.kgUid === e.uid ? al.kg : e.kg, camera: true, errore: sintesi.errore || null });
+    });
+  }
+
+  function numeroRip(e) { var n = parseInt(e.rip, 10); return isFinite(n) ? n : 10; }
+  function aTempo(e) { return (api.isometrico && api.isometrico(e.id)) || /(\d\s*s\b|")/.test(e.rip); }
+  function passo(etichetta, valore, delta, min, max, cambia, formato, aria) {
+    var v = el("output", { className: "sc-passo-valore", textContent: valore === null ? "—" : formato(valore) });
+    var imposta = function (n) { n = n === null ? null : Math.min(max, Math.max(min, Math.round(n * 100) / 100)); cambia(n); v.textContent = n === null ? "—" : formato(n); };
+    return el("div", { className: "sc-campo" }, el("span", { textContent: etichetta }),
+      el("div", { className: "sc-contatore" },
+        bottone("−", "sc-passo", function () { imposta((valore = (valore === null ? 0 : valore) - delta)); }, "Meno " + aria),
+        v,
+        bottone("+", "sc-passo", function () { imposta((valore = (valore === null ? 0 : valore) + delta)); }, "Più " + aria)));
+  }
+  function puntini(fatte, totale) {
+    var p = el("div", { className: "sc-puntini", aria: { label: fatte + " serie fatte su " + totale } });
+    for (var k = 0; k < Math.max(totale, fatte); k++) p.append(el("span", { className: k < fatte ? "fatta" : k === fatte ? "ora" : "" }));
+    return p;
+  }
+
+  function paginaAllena() {
+    if (!al) return paginaElenco();
+    var s = schedaCorrente(), g = giornoCorrente();
+    if (!g || !g.esercizi.length) { chiudiAllenamento(); return paginaElenco(); }
+    var esci = function () {
+      conferma("Terminare l'allenamento?", "Le serie già fatte restano salvate nello storico.", "Termina").then(function (si) { if (si) chiudiAllenamento(); });
+    };
+    var corpo = el("div", { className: "sc-corpo sc-allena" });
+    var t = testata(g.nome, s.nome + (al.modo === "camera" ? " · con camera" : " · senza camera"), esci);
+    t.querySelector("button").textContent = "Esci";
+
+    // --- fine allenamento
+    if (al.finito) {
+      clearInterval(timer); timer = 0;
+      var r = sessioneStorico(al.sessione), tot = 0, righe = el("div", { className: "sc-lista" });
+      (r.s ? r.s.esercizi : []).forEach(function (x) {
+        tot += x.serie.length;
+        righe.append(el("div", { className: "sc-riepilogo-es" }, el("b", { textContent: x.nome }), el("small", { textContent: testoSerie(x.serie) })));
+      });
+      var minuti = Math.max(1, Math.round((Date.now() - al.avvio) / 60000));
+      corpo.append(el("div", { className: "sc-finito" }, el("b", { textContent: "Allenamento finito!" }),
+        el("span", { textContent: tot + (tot === 1 ? " serie" : " serie") + " in " + minuti + " min" })));
+      corpo.append(righe);
+      aggiungi(corpo, [
+        bottone("Chiudi", "btn primario sc-grande", chiudiAllenamento),
+        bottone("◀ Torna all'ultimo esercizio", "btn sc-grande", function () { al.finito = false; al.i = g.esercizi.length - 1; salvaInCorso(); vai({ pagina: "allena" }); }),
+        el("p", { className: "nota", textContent: "Tutto è già salvato nello storico su questo telefono." })
+      ]);
+      if (api.parla) api.parla("Allenamento finito. Bravo!");
+      return [t, corpo];
+    }
+
+    var e = g.esercizi[al.i], v = api.catalogo[e.id];
+    var fatte = fatteDi(e.uid), n = fatte.length, tempo = aTempo(e);
+    var conCamera = al.modo === "camera" && v && v.analizzabile && api.live;
+    corpo.append(el("div", { className: "sc-allena-testa" },
+      el("small", { textContent: "Esercizio " + (al.i + 1) + " di " + g.esercizi.length }),
+      el("h2", { textContent: nomeEs(e) }),
+      puntini(n, e.serie),
+      el("p", { className: "sc-obiettivo", textContent: "Serie " + Math.min(n + 1, e.serie) + " di " + e.serie + " · " + e.rip + (e.kg !== null ? " · " + virgola(e.kg) + " kg" : "") + (e.tempo ? " · tempo " + e.tempo : "") }),
+      e.note ? el("p", { className: "sc-intro", textContent: e.note }) : null));
+    if (v && v.cfg && v.cfg.avviso_sicurezza) corpo.append(el("p", { className: "avviso-rosso", textContent: v.cfg.avviso_sicurezza }));
+    var prima = ultimaVolta(e.uid, e.id, al.sessione);
+    if (prima) corpo.append(el("p", { className: "nota", textContent: "Ultima volta (" + dataBreve(prima.data) + "): " + testoSerie(prima.serie) }));
+    if (n) corpo.append(el("p", { className: "nota", textContent: "Oggi: " + testoSerie(fatte) }));
+
+    // --- recupero
+    if (al.recupero) {
+      var fatta = fatte[al.recupero.indice] || {};
+      var cifra = el("div", { className: "sc-timer", attr: { role: "timer", "aria-live": "off" } });
+      var prossima = n >= e.serie ? (g.esercizi[al.i + 1] ? "Prossimo: " + nomeEs(g.esercizi[al.i + 1]) : "") : "Prossima: serie " + (n + 1) + " di " + e.serie;
+      var aggiorna = function () {
+        if (!al || !al.recupero) { clearInterval(timer); return; }
+        var resto = Math.max(0, Math.ceil((al.recupero.fine - Date.now()) / 1000));
+        cifra.textContent = Math.floor(resto / 60) + ":" + ("0" + (resto % 60)).slice(-2);
+        cifra.classList.toggle("sc-timer-fine", resto <= 10);
+        if (resto === 10 && !al.recupero.detto[10] && api.parla) { al.recupero.detto[10] = 1; api.parla("Dieci secondi"); }
+        if (resto === 0) {
+          if (api.parla) api.parla("Via! " + (n >= e.serie && g.esercizi[al.i + 1] ? nomeEs(g.esercizi[al.i + 1]) : "Serie " + (n + 1)));
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (x) {}
+          dopoRecupero();
+        }
+      };
+      clearInterval(timer); timer = setInterval(aggiorna, 250);
+      var risultato = fatta.camera
+        ? (fatta.tenuta !== null && fatta.tenuta !== undefined ? "Tenuta di " + fatta.tenuta + " s" : "La camera ha contato " + fatta.rip + " ripetizioni, " + fatta.corrette + " corrette") + (fatta.errore ? ". Da curare: " + fatta.errore : "")
+        : "Serie " + (al.recupero.indice + 1) + " segnata";
+      aggiungi(corpo, [
+        el("div", { className: "sc-recupero" }, el("small", { textContent: "Recupero" }), cifra, prossima ? el("span", { textContent: prossima }) : null),
+        el("div", { className: "sc-due" },
+          bottone("+30 s", "btn sc-grande", function () { al.recupero.fine += 30000; salvaInCorso(); aggiorna(); }),
+          bottone("Salta ▶", "btn sc-grande", dopoRecupero)),
+        el("p", { className: "sc-intro", textContent: risultato }),
+        el("div", { className: "sc-griglia" },
+          tempo && fatta.tenuta !== undefined && fatta.tenuta !== null
+            ? passo("Secondi tenuti", fatta.tenuta, 5, 0, 900, function (x) { correggi(al.recupero.indice, "tenuta", x); }, String, "secondi")
+            : passo(tempo ? "Secondi fatti" : "Ripetizioni fatte", fatta.rip === undefined ? null : fatta.rip, 1, 0, 300, function (x) { correggi(al.recupero.indice, "rip", x); }, String, "ripetizioni fatte"),
+          passo("Carico (kg)", fatta.kg === undefined ? null : fatta.kg, 2.5, 0, 999, function (x) { correggi(al.recupero.indice, "kg", x); al.kg = x; al.kgUid = e.uid; salvaInCorso(); }, virgola, "carico")),
+        fatta.camera && api.rivediUltima ? bottone("Rivedi la serie", "btn sc-grande", function () { api.rivediUltima(); }) : null
+      ]);
+      setTimeout(aggiorna, 0);
+      return [t, corpo];
+    }
+
+    // --- serie da fare
+    clearInterval(timer); timer = 0;
+    var finitoEs = n >= e.serie;
+    var kgPrima = prima && prima.serie.length ? prima.serie[prima.serie.length - 1].kg : null;
+    var kg = al.kg !== undefined && al.kgUid === e.uid ? al.kg : (n ? fatte[n - 1].kg : e.kg !== null ? e.kg : (kgPrima === undefined ? null : kgPrima));
+    var rip = n && fatte[n - 1].rip !== null && fatte[n - 1].rip !== undefined ? fatte[n - 1].rip : numeroRip(e);
+    var memorizzaKg = function (x) { kg = x; al.kg = x; al.kgUid = e.uid; salvaInCorso(); };
+    var imps = conCamera && api.impostazioni ? api.impostazioni(e.id) : [];
+    imps.forEach(function (imp) {
+      var gr = el("div", { className: "sc-chips", attr: { role: "group", "aria-label": imp.domanda } });
+      imp.opzioni.forEach(function (o, k) {
+        var b = bottone(o.etichetta, "", function () { e.scelte[imp.id] = k; salva(); ridisegna(); });
+        b.setAttribute("aria-pressed", String((e.scelte[imp.id] || 0) === k));
+        gr.append(b);
+      });
+      corpo.append(el("div", { className: "sc-campo" }, el("span", { textContent: imp.domanda }), gr));
+    });
+    if (finitoEs) corpo.append(el("p", { className: "sc-intro", textContent: "Hai fatto tutte le serie di questo esercizio. Puoi farne un'altra o passare al prossimo." }));
+    if (conCamera) {
+      corpo.append(passo("Carico (kg)", kg, 2.5, 0, 999, memorizzaKg, virgola, "carico"));
+      corpo.append(bottone(finitoEs ? "Serie in più con la camera" : "▶ Avvia serie con la camera", "btn primario sc-enorme", function () { al.kg = kg; al.kgUid = e.uid; salvaInCorso(); avviaSerieCamera(e); }));
+      corpo.append(el("p", { className: "nota", textContent: "Appoggia il telefono a 2–3 metri. Quando hai finito tocca «Serie finita» (o resta fermo 6 secondi): si apre il recupero." }));
+    } else {
+      if (al.modo === "camera" && v && !v.analizzabile) corpo.append(el("p", { className: "nota", textContent: "Questo esercizio non ha l'analisi con la camera: segna tu la serie." }));
+      corpo.append(el("div", { className: "sc-griglia" },
+        passo(tempo ? "Secondi fatti" : "Ripetizioni fatte", rip, 1, 0, 300, function (x) { rip = x; }, String, "ripetizioni fatte"),
+        passo("Carico (kg)", kg, 2.5, 0, 999, memorizzaKg, virgola, "carico")));
+    }
+    var segna = bottone(finitoEs ? "✓ Serie in più fatta" : "✓ Serie fatta", conCamera ? "btn sc-grande" : "btn primario sc-enorme", function () {
+      serieFatta({ rip: rip, kg: kg });
+    });
+    if (conCamera) segna.textContent = "Segna la serie senza camera";
+    corpo.append(segna);
+    aggiungi(corpo, [
+      el("div", { className: "sc-tre" },
+        bottone("◀ Indietro", "btn sc-grande", function () { vaiEsercizio(al.i - 1); }),
+        v ? bottone("Come si fa", "btn sc-grande", function () { api.apriCome(e.id); }) : el("span"),
+        bottone(al.i === g.esercizi.length - 1 ? "Fine ▶" : "Salta ▶", "btn sc-grande", function () { vaiEsercizio(al.i + 1); }))
+    ]);
+    corpo.querySelector(".sc-tre button").disabled = al.i === 0;
+    return [t, corpo];
+  }
+
   // ------------------------------------------------------------------ pagine
   function vista() { return api.$("mie-schede"); }
   function vai(nuova) { rotta = nuova; disegna(); vista().scrollTop = 0; }
@@ -289,6 +559,14 @@ var JutaSchede = (function () {
   function paginaElenco() {
     var corpo = el("div", { className: "sc-corpo" });
     corpo.append(el("p", { className: "sc-intro", textContent: "Costruisci la tua scheda: giorni, esercizi, serie e carichi. Tutto resta su questo telefono." }));
+    var inCorso = !al && leggiInCorso();
+    if (inCorso) {
+      var gi = trova(trova(dati.schede, "id", inCorso.scheda).giorni, "id", inCorso.giorno);
+      corpo.append(el("div", { className: "sc-riprendi" }, el("b", { textContent: "Allenamento in corso: " + gi.nome }),
+        el("div", { className: "sc-due" },
+          bottone("Riprendi", "btn primario sc-grande", function () { al = inCorso; al.recupero = null; bloccaSchermo(); vai({ pagina: "allena" }); }),
+          bottone("Chiudi", "btn sc-grande", function () { try { localStorage.removeItem(CHIAVE_IN_CORSO); } catch (e) {} ridisegna(); }))));
+    }
     if (!dati.schede.length) {
       corpo.append(el("div", { className: "sc-vuoto" }, el("b", { textContent: "Nessuna scheda per ora" }),
         el("span", { textContent: "Crea la tua scheda oppure parti da una delle «Schede pronte»." })));
@@ -390,6 +668,7 @@ var JutaSchede = (function () {
     if (!g.esercizi.length) {
       corpo.append(el("div", { className: "sc-vuoto" }, el("b", { textContent: "Nessun esercizio" }), el("span", { textContent: "Aggiungi gli esercizi dal catalogo Juta." })));
     } else {
+      corpo.append(bottone("▶ Inizia allenamento", "btn primario sc-enorme", function () { iniziaAllenamento(s, g); }));
       var lista = el("div", { className: "sc-lista" });
       g.esercizi.forEach(function (e, i) {
         var su = bottone("▲", "sc-mini", function () { g.esercizi.splice(i, 1); g.esercizi.splice(i - 1, 0, e); salva(); ridisegna(); }, "Sposta su " + nomeEs(e));
@@ -529,7 +808,8 @@ var JutaSchede = (function () {
 
   function disegnaPagina() {
     return rotta.pagina === "scheda" ? paginaScheda() : rotta.pagina === "giorno" ? paginaGiorno()
-      : rotta.pagina === "aggiungi" ? paginaAggiungi() : rotta.pagina === "esercizio" ? paginaEsercizio() : paginaElenco();
+      : rotta.pagina === "aggiungi" ? paginaAggiungi() : rotta.pagina === "esercizio" ? paginaEsercizio()
+      : rotta.pagina === "allena" ? paginaAllena() : paginaElenco();
   }
   function disegna() {
     var v = vista();
@@ -540,7 +820,7 @@ var JutaSchede = (function () {
     // api: { $, mostraVista, esci, catalogo (id -> voce), elenco, normalizza, testoRicerca, apriCome(id),
     //        apriPronte(), avvisoPronte }
     avvia: function (a) { api = a; dati = carica(); },
-    apri: function () { dati = carica(); api.mostraVista("mie-schede"); vai({ pagina: "elenco" }); },
+    apri: function () { dati = carica(); api.mostraVista("mie-schede"); vai(al ? { pagina: "allena" } : { pagina: "elenco" }); },
     // ritorno da "Come si fa": ridisegna la pagina dove si era
     torna: function () { api.mostraVista("mie-schede"); ridisegna(); },
     // "Usa questa scheda" dalle Schede pronte: copia in "Le mie schede" e la apre
@@ -551,7 +831,8 @@ var JutaSchede = (function () {
       api.mostraVista("mie-schede"); vai({ pagina: "scheda", scheda: s.id });
     },
     conta: function () { return (dati || carica()).schede.length; },
-    _dati: function () { return dati; },          // per le prove automatiche
+    _dati: function () { return dati; },
+    _al: function () { return al; },          // per le prove automatiche
     _pulisci: pulisci,
     _importa: function (t) { importa(t); }
   };

@@ -93,6 +93,8 @@ canvas { display: block; width: 100%; height: 100%; }
 #riepilogo { position: absolute; left: 10px; right: 10px; bottom: 10px; background: var(--panel-2); border: 1px solid var(--line);
   border-radius: 14px; padding: 14px; display: grid; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 #riepilogo strong { font: 700 26px/1.05 var(--display); }
+#b-fine-serie { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; min-height: 60px; padding: 0 34px;
+  border: 0; border-radius: 999px; background: var(--verde); color: #06150d; font: 700 24px/1 var(--display); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
 #riepilogo p { margin: 0; color: var(--muted); }
 .fila { display: flex; gap: 8px; flex-wrap: wrap; }
 .fila .btn { flex: 1 1 140px; padding: 12px; }
@@ -257,6 +259,29 @@ canvas { display: block; width: 100%; height: 100%; }
 .sc-campo input:focus-visible, .sc-campo textarea:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
 .sc-titoletto { font: 700 20px/1.1 var(--display); }
 .sc-due { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sc-enorme { min-height: 72px; font-size: 26px !important; }
+.sc-tre { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.sc-tre .btn { padding: 8px 4px; font-size: 16px; }
+.sc-allena-testa { display: grid; gap: 8px; }
+.sc-allena-testa small { color: var(--muted); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+.sc-allena-testa h2 { margin: 0; font: 700 34px/1.02 var(--display); overflow-wrap: anywhere; }
+.sc-obiettivo { margin: 0; font: 600 19px/1.3 var(--body); }
+.sc-puntini { display: flex; gap: 6px; flex-wrap: wrap; }
+.sc-puntini span { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); }
+.sc-puntini span.fatta { background: var(--verde); border-color: var(--verde); }
+.sc-puntini span.ora { border-color: var(--verde); }
+.sc-passo-valore { display: grid; place-items: center; min-height: 52px; font: 700 26px/1 var(--display); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.sc-recupero { display: grid; justify-items: center; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.sc-recupero small { color: var(--muted); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.sc-recupero span { color: var(--muted); text-align: center; }
+.sc-timer { font: 700 96px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--fg); }
+.sc-timer-fine { color: var(--verde); }
+.sc-finito { display: grid; justify-items: center; gap: 4px; padding: 18px; border-radius: 16px; background: rgba(47,191,113,.15); border: 1px solid var(--verde); text-align: center; }
+.sc-finito b { font: 700 32px/1.05 var(--display); color: var(--verde); }
+.sc-riepilogo-es { display: grid; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.sc-riepilogo-es small { color: var(--muted); }
+.sc-riprendi { display: grid; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid var(--verde); background: rgba(47,191,113,.1); }
+.sc-riprendi b { font: 700 20px/1.1 var(--display); }
 .sc-avviso { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; max-width: 90%;
   background: var(--fg); color: var(--bg); font-weight: 700; padding: 12px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
 @media (prefers-reduced-motion: reduce) { #stato { transition: none; } }
@@ -311,6 +336,7 @@ canvas { display: block; width: 100%; height: 100%; }
       <div id="contatore"><small>Ripetizioni</small><div id="rip">0</div></div>
     </div>
     <div id="riepilogo" hidden></div>
+    <button id="b-fine-serie" type="button" hidden>Serie finita</button>
   </main>
   <nav id="comandi">
     <button id="b-voce" aria-pressed="true">Voce</button>
@@ -479,6 +505,8 @@ let flusso = null, fronte = false, voce = true, tecnico = false;
 let sessione = null, ultimaSessione = null, registratore = null;
 let bufferPose = [], fermo = null, ripetuti = {}, rivediDopoErrore = {};
 let ultimoTV = -1, ultimoTs = 0, timerConto = 0, wakeLock = null;
+let allena = null;               // serie avviata da "Le mie schede": { fine(sintesi, errore) }
+let ritornoRevisione = "inizio";
 const perf = { fps: 0, elab: 0, ritardo: null, tPrec: 0, fasi: null, modello: "full", delegate: "" };
 
 function mostraVista(nome) {
@@ -579,8 +607,44 @@ async function avviaLive() {
     attivo = true; bloccaSchermo();
     raf = requestAnimationFrame(ciclo);
     contoAllaRovescia();
-  } catch (e) { attivo = false; fermaCamera(); mostraVista("inizio"); mostraErrore(e); }
+  } catch (e) {
+    attivo = false; fermaCamera();
+    if (allena) { const a = allena; allena = null; $("b-fine-serie").hidden = true; a.fine(null, e); return; }
+    mostraVista("inizio"); mostraErrore(e);
+  }
 }
+
+// ---------------------------------------------------------------------------
+// Serie avviata da "Le mie schede" (web/schede.js): finita la serie si torna alla scheda col risultato
+// ---------------------------------------------------------------------------
+function avviaLiveScheda(id, sceltePre, fine) {
+  scegli(id);
+  scelte = Object.assign({}, sceltePre || {});
+  allena = { fine };
+  $("b-fine-serie").hidden = false;
+  avviaLive();
+}
+async function concludiSerieScheda() {
+  const a = allena; if (!a) return;
+  if (sessione && an) for (const ev of an.termina()) if (ev.tipo !== "serie") gestisciEvento(ev);
+  allena = null; $("b-fine-serie").hidden = true;
+  clearInterval(timerConto); $("conto").hidden = true;
+  attivo = false; cancelAnimationFrame(raf);
+  const s = sessione; sessione = null;
+  an?.reset();
+  if (s) s.pronta = fermaRegistrazione().then(b => { s.blob = b; return b; }); else await fermaRegistrazione();
+  fermaCamera();
+  try { await wakeLock?.release(); } catch {}
+  let sintesi = null;
+  if (s && s.eventi.some(e => e.tipo === "ripetizione")) {
+    ultimaSessione = s;
+    const r = riassunto(s);
+    sintesi = { rip: r.tot, corrette: r.corrette, tenuta: isometrico(s.esercizio) ? Math.round(r.migliore) : null,
+      errore: r.top ? erroreCfg(s.esercizio, r.top[0]).messaggio : null };
+  }
+  a.fine(sintesi, null);
+}
+$("b-fine-serie").addEventListener("click", concludiSerieScheda);
 
 function contoAllaRovescia() {
   clearInterval(timerConto);
@@ -752,6 +816,7 @@ function gestisciEvento(ev) {
     rivediDopoErrore = {}; fermo = null;
     parla(ESERCIZI[ev.esercizio].messaggio_non_chiusa || "Ripetizione non contata: torna fino alla posizione di partenza", true);
   }
+  if (ev.tipo === "serie" && modo === "live" && allena) { concludiSerieScheda(); return; }
   if (ev.tipo === "serie" && modo === "live") chiudiSerieLive();
   else if (ev.tipo === "serie") s.nSerie = (s.nSerie || 0) + 1;   // video: le serie successive restano nella stessa revisione
 }
@@ -774,6 +839,7 @@ function fineVideo() {
 }
 
 async function stop() {
+  if (allena) { concludiSerieScheda(); return; }
   clearInterval(timerConto); $("conto").hidden = true;
   attivo = false; cancelAnimationFrame(raf);
   try { speechSynthesis.cancel(); } catch {}
@@ -1608,6 +1674,7 @@ $("cerca").addEventListener("input", disegnaLista);
 $("b-come").addEventListener("click", () => apriCome(esercizio, "inizio"));
 $("rv-come").addEventListener("click", () => rv.s && apriCome(rv.s.esercizio, "revisione"));
 $("come-indietro").addEventListener("click", () => {
+  if (ritornoCome === "mie-schede") { JutaSchede.torna(); return; }
   mostraVista(ritornoCome);
   if (ritornoCome === "revisione") requestAnimationFrame(cicloRev); else aggiornaInizio();
 });
@@ -1636,7 +1703,9 @@ $("b-camera").addEventListener("click", async () => {
   } catch (e) { mostraStato("Fotocamera non disponibile", "grigio"); }
 });
 $("rv-indietro").addEventListener("click", () => {
-  orologio.pausa(); mostraVista("inizio"); aggiornaInizio();
+  orologio.pausa();
+  if (ritornoRevisione === "mie-schede") { ritornoRevisione = "inizio"; JutaSchede.torna(); return; }
+  mostraVista("inizio"); aggiornaInizio();
 });
 $("rv-play").addEventListener("click", () => { if (orologio.inPlay()) orologio.pausa(); else { rv.sel = -1; aggiornaNaviga(); orologio.suona(); } });
 $("rv-indietro-f").addEventListener("click", () => { orologio.pausa(); orologio.vai(orologio.ora() - 1 / 30); });
@@ -1719,7 +1788,14 @@ $("b-mie-schede").addEventListener("click", () => JutaSchede.apri());
 JutaSchede.avvia({ $, mostraVista, catalogo: VOCE_CATALOGO, elenco: CATALOGO.elenco, normalizza, testoRicerca,
   esci: () => { aggiornaContoMie(); mostraVista("inizio"); aggiornaInizio(); },
   apriCome: id => apriCome(id, "mie-schede"),
-  apriPronte: () => apriSchede("pronte"), avvisoPronte: SCHEDE_PRONTE.avviso });
+  apriPronte: () => apriSchede("pronte"), avvisoPronte: SCHEDE_PRONTE.avviso,
+  // allenamento guidato
+  live: DIST !== "artifact",                       // l'artifact in claude.ai non ha la camera live
+  impostazioni: id => (VOCE_CATALOGO[id]?.analizzabile && ESERCIZI_BASE[id]?.impostazioni) || [],
+  isometrico: id => VOCE_CATALOGO[id]?.analizzabile && isometrico(id),
+  avviaSerie: avviaLiveScheda,
+  rivediUltima: () => { if (!ultimaSessione) return; ritornoRevisione = "mie-schede"; apriRevisione(ultimaSessione, false); },
+  parla: t => parla(t, true), attivaVoce });
 $("sc-indietro").addEventListener("click", () => { if (ritornoSchede) ritornoSchede(); else { mostraVista("inizio"); aggiornaInizio(); } $("schede").scrollTo(0, 0); });
 aggiornaContoMie();
 
