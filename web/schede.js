@@ -358,9 +358,15 @@ var JutaSchede = (function () {
     al.i = Math.max(0, i); al.finito = false; salvaInCorso(); vai({ pagina: "allena" });
   }
   // serie fatta (dalla camera o a mano): si salva e parte il recupero
+  // il carico usato diventa il carico della scheda: la prossima volta si riparte da li'
+  function aggiornaKgScheda(e, kg) {
+    if (kg === null || kg === undefined || e.kg === kg) return;
+    e.kg = kg; salva();
+  }
   function serieFatta(serie) {
     var e = esercizioCorrente();
     var indice = registra(serie);
+    aggiornaKgScheda(e, serie.kg);
     var fatte = fatteDi(e.uid).length;
     if (fatte >= e.serie && al.i === giornoCorrente().esercizi.length - 1) {     // ultima serie dell'ultimo esercizio
       al.finito = true; al.ultima = indice; salvaInCorso(); vai({ pagina: "allena" }); return;
@@ -483,7 +489,7 @@ var JutaSchede = (function () {
           tempo && fatta.tenuta !== undefined && fatta.tenuta !== null
             ? passo("Secondi tenuti", fatta.tenuta, 5, 0, 900, function (x) { correggi(al.recupero.indice, "tenuta", x); }, String, "secondi")
             : passo(tempo ? "Secondi fatti" : "Ripetizioni fatte", fatta.rip === undefined ? null : fatta.rip, 1, 0, 300, function (x) { correggi(al.recupero.indice, "rip", x); }, String, "ripetizioni fatte"),
-          passo("Carico (kg)", fatta.kg === undefined ? null : fatta.kg, 2.5, 0, 999, function (x) { correggi(al.recupero.indice, "kg", x); al.kg = x; al.kgUid = e.uid; salvaInCorso(); }, virgola, "carico")),
+          passo("Carico (kg)", fatta.kg === undefined ? null : fatta.kg, 2.5, 0, 999, function (x) { correggi(al.recupero.indice, "kg", x); al.kg = x; al.kgUid = e.uid; salvaInCorso(); aggiornaKgScheda(e, x); }, virgola, "carico")),
         fatta.camera && api.rivediUltima ? bottone("Rivedi la serie", "btn sc-grande", function () { api.rivediUltima(); }) : null
       ]);
       setTimeout(aggiorna, 0);

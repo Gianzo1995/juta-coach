@@ -223,7 +223,8 @@ Ogni voce: `{ "id", "nome"?, "gruppo"?, "scheda", "config_app" }`.
   `juta-allenamento-in-corso` (si riprende entro 4 ore). Schermo acceso con `navigator.wakeLock` dove c'è (iOS 16.4+).
   **Storico** (`juta-storico`, `{versione, sessioni: [{id, data, fine, scheda, giorno, modo, esercizi: [{uid, id, nome,
   serie: [{rip, kg, corrette?, tenuta?, camera?}]}]}]}`): ogni serie salvata subito; pagina "Storico allenamenti" (apri,
-  elimina), "Ultima volta" durante l'allenamento, "Le ultime volte" nei dettagli dell'esercizio, kg proposti dall'ultima volta.
+  elimina), "Ultima volta" durante l'allenamento, "Le ultime volte" nei dettagli dell'esercizio, kg proposti dall'ultima volta;
+  il carico di ogni serie fatta (o corretto nel recupero) diventa il `kg` dell'esercizio nella scheda (`aggiornaKgScheda`).
   Prove Playwright (fuori dal repo): camera finta di Chrome + `__JUTA_PROVA` con uno squat simulato (3 ripetizioni contate).
   Da verificare su iPhone: permesso della camera a ogni serie (la camera si chiude durante il recupero), voce del timer
   con lo schermo bloccato, foglio di condivisione per l'esporta.
